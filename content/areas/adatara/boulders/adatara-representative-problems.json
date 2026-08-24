@@ -1,0 +1,16 @@
+{
+  "id": "adatara-representative-problems",
+  "nameJa": "代表的な課題",
+  "nameEn": "Representative Problems",
+  "photos": [],
+  "problems": [
+    {"id":"adatara-suika","nameJa":"スイカ","nameEn":"Suika","grade":"4級","gradeRaw":"4級","style":"slab","landing":"unknown","photoId":"","line":[],"sourceBoulder":"スイカ岩"},
+    {"id":"adatara-suika-sd","nameJa":"スイカSD","nameEn":"Suika SD","grade":"1段","gradeRaw":"SD 初段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"スイカ岩"},
+    {"id":"adatara-futsu-no-hito","nameJa":"普通の人","nameEn":"Futsu no Hito","grade":"1級","gradeRaw":"1級","style":"technical","landing":"unknown","photoId":"","line":[],"sourceBoulder":"普通の人の岩"},
+    {"id":"adatara-chotto-ii-hito","nameJa":"ちょっといい人","nameEn":"Chotto Ii Hito","grade":"1級","gradeRaw":"1級","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"普通の人の岩"},
+    {"id":"adatara-abnormal","nameJa":"アブノーマル","nameEn":"Abnormal","grade":"1段","gradeRaw":"初段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"普通の人の岩"},
+    {"id":"adatara-sokonashi","nameJa":"底無","nameEn":"Sokonashi","grade":"1級","gradeRaw":"1級（2級説あり）","style":"power","landing":"pads needed","photoId":"","line":[],"sourceBoulder":"底無の岩"},
+    {"id":"adatara-mocha","nameJa":"モカ","nameEn":"Mocha","grade":"1級","gradeRaw":"1級","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"モカ岩"},
+    {"id":"adatara-ishi-no-hito","nameJa":"石の人","nameEn":"Ishi no Hito","grade":"1段","gradeRaw":"初段","style":"mantle","landing":"unknown","photoId":"","line":[],"sourceBoulder":"ボルダー台地"}
+  ]
+}

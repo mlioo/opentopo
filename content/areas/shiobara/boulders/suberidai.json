@@ -1,0 +1,29 @@
+{
+  "id": "shiobara-suberidai",
+  "guideLetter": "C",
+  "nameJa": "すべり台",
+  "nameEn": "Suberidai",
+  "map": {
+    "x": 47.9,
+    "y": 50.4
+  },
+  "problems": [
+    {
+      "id": "shiobara-012",
+      "guideNumber": 12,
+      "nameJa": "男のトラバース",
+      "nameEn": "男のトラバース",
+      "grade": "3級",
+      "style": "traverse",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "越山克弘"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.969001,
+    "lng": 139.835862
+  }
+}

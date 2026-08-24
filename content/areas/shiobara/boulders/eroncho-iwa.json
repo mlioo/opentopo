@@ -1,0 +1,190 @@
+{
+  "id": "shiobara-eroncho-iwa",
+  "guideLetter": "B",
+  "nameJa": "エロンチョ岩",
+  "nameEn": "Eroncho Iwa",
+  "map": {
+    "x": 47.4,
+    "y": 49.6
+  },
+  "problems": [
+    {
+      "id": "shiobara-005",
+      "guideNumber": 5,
+      "nameJa": "岩際マントル",
+      "nameEn": "岩際マントル",
+      "grade": "4級",
+      "style": "mantle",
+      "landing": "unknown",
+      "photoId": "eroncho-rock-1",
+      "line": [],
+      "firstAscent": "石川悦啓",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-006",
+      "guideNumber": 6,
+      "nameJa": "エロンチョRR",
+      "nameEn": "エロンチョRR",
+      "grade": "2級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "eroncho-rock-1",
+      "line": [],
+      "firstAscent": "堀江佳一"
+    },
+    {
+      "id": "shiobara-007",
+      "guideNumber": 7,
+      "nameJa": "エロンチョRL",
+      "nameEn": "エロンチョRL",
+      "grade": "2級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "eroncho-rock-1",
+      "line": [],
+      "firstAscent": "堀江佳一"
+    },
+    {
+      "id": "shiobara-008",
+      "guideNumber": 8,
+      "nameJa": "エロンチョ",
+      "nameEn": "エロンチョ",
+      "grade": "4級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "eroncho-rock-1",
+      "line": [
+        [
+          61.9,
+          63.5
+        ],
+        [
+          53.2,
+          41.1
+        ]
+      ],
+      "firstAscent": "堀江佳一",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-009",
+      "guideNumber": 9,
+      "nameJa": "エロンチョLL",
+      "nameEn": "エロンチョLL",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "eroncho-rock-1",
+      "line": [
+        [
+          41.8,
+          56.4
+        ],
+        [
+          45.2,
+          53.2
+        ],
+        [
+          46.8,
+          49
+        ],
+        [
+          47.9,
+          42.5
+        ]
+      ],
+      "firstAscent": "小菅雅之",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-010",
+      "guideNumber": 10,
+      "nameJa": "エロンチョLR",
+      "nameEn": "エロンチョLR",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "eroncho-rock-1",
+      "line": [
+        [
+          46.7,
+          57.6
+        ],
+        [
+          50.6,
+          55.2
+        ],
+        [
+          51.1,
+          52.5
+        ],
+        [
+          51.1,
+          48.5
+        ],
+        [
+          50.6,
+          41.8
+        ]
+      ],
+      "firstAscent": "小菅雅之",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-011",
+      "guideNumber": 11,
+      "nameJa": "マントル職人",
+      "nameEn": "マントル職人",
+      "grade": "1段",
+      "style": "mantle",
+      "landing": "unknown",
+      "photoId": "eroncho-rock-1",
+      "line": [
+        [
+          38.7,
+          55
+        ],
+        [
+          37.2,
+          51.4
+        ],
+        [
+          39,
+          48.2
+        ],
+        [
+          42.6,
+          44.9
+        ]
+      ],
+      "gradeRaw": "初段",
+      "firstAscent": "小菅雅之",
+      "restrictionNote": ""
+    }
+  ],
+  "photos": [
+    {
+      "id": "eroncho-rock-1",
+      "src": "boulders/eroncho-iwa/rock-1.jpg",
+      "caption": "Eroncho-iwa photo 1.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Eroncho-iwa photo 1.",
+      "captionJa": "エロンチョ岩の写真1。"
+    },
+    {
+      "id": "eroncho-rock-2",
+      "src": "boulders/eroncho-iwa/rock-2.jpg",
+      "caption": "Eroncho-iwa photo 2.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Eroncho-iwa photo 2.",
+      "captionJa": "エロンチョ岩の写真2。"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.969063,
+    "lng": 139.835808
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "love-touch",
+  "nameJa": "ラブ岩",
+  "nameEn": "Love Rock",
+  "map": {
+    "x": 49,
+    "y": 34
+  },
+  "photos": [
+    {
+      "id": "love-touch-1",
+      "src": "boulders/love-touch/love-touch-1.jpg",
+      "caption": "Love Touch photo 1.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Love Touch photo 1.",
+      "captionJa": "ラブタッチの写真1。"
+    },
+    {
+      "id": "love-touch-2",
+      "src": "boulders/love-touch/love-touch-2.jpg",
+      "caption": "Love Touch photo 2.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Love Touch photo 2.",
+      "captionJa": "ラブタッチの写真2。"
+    },
+    {
+      "id": "love-touch-3",
+      "src": "boulders/love-touch/love-touch-3.jpg",
+      "caption": "Love Touch photo 3.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Love Touch photo 3.",
+      "captionJa": "ラブタッチの写真3。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-011-love-kante",
+      "guideNumber": 11,
+      "nameJa": "ラブカンテ",
+      "nameEn": "Love Kante",
+      "grade": "2級",
+      "style": "kante",
+      "landing": "unknown",
+      "line": [
+        [
+          30.1,
+          53.8
+        ],
+        [
+          23.4,
+          39.1
+        ],
+        [
+          23.9,
+          31
+        ],
+        [
+          25.8,
+          18
+        ],
+        [
+          32.6,
+          11.6
+        ]
+      ],
+      "sourceBoulder": "ラブ岩",
+      "photoId": "love-touch-1",
+      "startHolds": [
+        [
+          32.1,
+          55.8,
+          4.5
+        ]
+      ],
+      "restrictionNote": "Climb only the Arete"
+    },
+    {
+      "id": "kasama-012-love-touch",
+      "guideNumber": 12,
+      "nameJa": "ラブタッチ",
+      "nameEn": "Love Touch",
+      "grade": "3級",
+      "style": "compression",
+      "landing": "unknown",
+      "line": [
+        [
+          42.3,
+          56.4
+        ],
+        [
+          37.5,
+          10.9
+        ]
+      ],
+      "sourceBoulder": "ラブ岩",
+      "photoId": "love-touch-1",
+      "startHolds": [
+        [
+          50.2,
+          55.8
+        ],
+        [
+          28.4,
+          51.8
+        ]
+      ],
+      "restrictionNote": ""
+    }
+  ],
+  "coordinates": {
+    "lat": 36.38193512,
+    "lng": 140.2684616
+  }
+}

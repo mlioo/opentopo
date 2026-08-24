@@ -1,0 +1,121 @@
+{
+  "id": "shiobara-o-iwa",
+  "guideLetter": "K",
+  "nameJa": "大岩",
+  "nameEn": "O Iwa",
+  "map": {
+    "x": 49.2,
+    "y": 52.6
+  },
+  "problems": [
+    {
+      "id": "shiobara-045",
+      "guideNumber": 45,
+      "nameJa": "バラカ",
+      "nameEn": "バラカ",
+      "grade": "2段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "二段/四段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-046",
+      "guideNumber": 46,
+      "nameJa": "バラッド",
+      "nameEn": "バラッド",
+      "grade": "4段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "四段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-047",
+      "guideNumber": 47,
+      "nameJa": "ハイパーバラッド",
+      "nameEn": "ハイパーバラッド",
+      "grade": "5段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "五段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-048",
+      "guideNumber": 48,
+      "nameJa": "バラッドダイレクト",
+      "nameEn": "バラッドダイレクト",
+      "grade": "4段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "四段+/五段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-049",
+      "guideNumber": 49,
+      "nameJa": "aerial",
+      "nameEn": "aerial",
+      "grade": "3段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "三段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-050",
+      "guideNumber": 50,
+      "nameJa": "二段",
+      "nameEn": "二段",
+      "grade": "2段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "二段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-051",
+      "guideNumber": 51,
+      "nameJa": "初二段",
+      "nameEn": "初二段",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "初/二段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-052",
+      "guideNumber": 52,
+      "nameJa": "ヌエ",
+      "nameEn": "ヌエ",
+      "grade": "3段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "三段",
+      "firstAscent": "小山田大"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.968834,
+    "lng": 139.835985
+  }
+}

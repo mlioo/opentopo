@@ -1,0 +1,405 @@
+{
+  "id": "shiobara-koukai-iwa",
+  "guideLetter": "F",
+  "nameJa": "後梅岩",
+  "nameEn": "Koukai Iwa",
+  "map": {
+    "x": 49.2,
+    "y": 50.7
+  },
+  "problems": [
+    {
+      "id": "shiobara-025",
+      "guideNumber": 25,
+      "nameJa": "アップ",
+      "nameEn": "アップ",
+      "grade": "6級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          63.5,
+          69.1
+        ],
+        [
+          55.5,
+          48.6
+        ],
+        [
+          47.9,
+          30
+        ],
+        [
+          46.3,
+          23.6
+        ]
+      ],
+      "firstAscent": "小菅雅之",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-026",
+      "guideNumber": 26,
+      "nameJa": "KKSD",
+      "nameEn": "KKSD",
+      "grade": "1級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          58.9,
+          77.3
+        ],
+        [
+          42.1,
+          37.5
+        ],
+        [
+          40.4,
+          20.9
+        ]
+      ],
+      "gradeRaw": "SD 1級",
+      "firstAscent": "小菅雅之",
+      "restrictionNote": "",
+      "startHolds": [
+        [
+          60.8,
+          77.6
+        ],
+        [
+          56.4,
+          75.5
+        ]
+      ]
+    },
+    {
+      "id": "shiobara-027",
+      "guideNumber": 27,
+      "nameJa": "後梅カンテ",
+      "nameEn": "後梅カンテ",
+      "grade": "2級",
+      "style": "arete",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          53.4,
+          64.2
+        ],
+        [
+          42.3,
+          33.5
+        ],
+        [
+          42.4,
+          22
+        ]
+      ],
+      "firstAscent": "小菅雅之",
+      "restrictionNote": "",
+      "startHolds": [
+        [
+          55.4,
+          61.1
+        ],
+        [
+          56.4,
+          63.9
+        ]
+      ]
+    },
+    {
+      "id": "shiobara-028",
+      "guideNumber": 28,
+      "nameJa": "後梅",
+      "nameEn": "Kokai",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          79.5,
+          64.2
+        ],
+        [
+          83,
+          21.3
+        ]
+      ],
+      "firstAscent": "堀江佳一",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-029",
+      "guideNumber": 29,
+      "nameJa": "後梅SD",
+      "nameEn": "後梅SD",
+      "grade": "2級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          80.3,
+          76.1
+        ],
+        [
+          83.6,
+          20.1
+        ]
+      ],
+      "gradeRaw": "SD 2級",
+      "firstAscent": "小菅雅之",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-030",
+      "guideNumber": 30,
+      "nameJa": "後梅・センターマン",
+      "nameEn": "後梅・センターマン",
+      "grade": "2級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          81.8,
+          63
+        ],
+        [
+          61.5,
+          57.9
+        ],
+        [
+          65.6,
+          6.3
+        ]
+      ],
+      "firstAscent": "越山克弘",
+      "restrictedHolds": [
+        [
+          54,
+          18.5
+        ]
+      ],
+      "restrictedLines": [
+        [
+          [
+            60.6,
+            14.6
+          ],
+          [
+            53.1,
+            15.1
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-031",
+      "guideNumber": 31,
+      "nameJa": "センターマン",
+      "nameEn": "センターマン",
+      "grade": "2級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          57.8,
+          61.8
+        ],
+        [
+          65,
+          6.4
+        ]
+      ],
+      "firstAscent": "越山克弘",
+      "restrictedHolds": [
+        [
+          54.2,
+          18.9
+        ]
+      ],
+      "restrictedLines": [
+        [
+          [
+            60.6,
+            14.5
+          ],
+          [
+            52.5,
+            15.2
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-032",
+      "guideNumber": 32,
+      "nameJa": "センターマンSD",
+      "nameEn": "センターマンSD",
+      "grade": "1級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          56.5,
+          73.5
+        ],
+        [
+          64.7,
+          6.4
+        ]
+      ],
+      "gradeRaw": "SD 1級",
+      "firstAscent": "小山田大",
+      "restrictedHolds": [
+        [
+          53.6,
+          18.8
+        ]
+      ],
+      "restrictedLines": [
+        [
+          [
+            51.7,
+            15.4
+          ],
+          [
+            60,
+            14.3
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-033",
+      "guideNumber": 33,
+      "nameJa": "左",
+      "nameEn": "左",
+      "grade": "4級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [],
+      "firstAscent": "越山克弘"
+    },
+    {
+      "id": "shiobara-034",
+      "guideNumber": 34,
+      "nameJa": "トラップ",
+      "nameEn": "トラップ",
+      "grade": "5級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [],
+      "firstAscent": "越山克弘"
+    },
+    {
+      "id": "shiobara-035",
+      "guideNumber": 35,
+      "nameJa": "左カンテ",
+      "nameEn": "左カンテ",
+      "grade": "5級",
+      "style": "arete",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [],
+      "firstAscent": "石川悦啓"
+    },
+    {
+      "id": "shiobara-036",
+      "guideNumber": 36,
+      "nameJa": "ワラビー",
+      "nameEn": "ワラビー",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          6.3,
+          58.9
+        ],
+        [
+          80.4,
+          59.6
+        ],
+        [
+          81.5,
+          14.8
+        ]
+      ],
+      "gradeRaw": "初段",
+      "firstAscent": "堀江佳一",
+      "startHolds": [
+        [
+          5.3,
+          58.7
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-037",
+      "guideNumber": 37,
+      "nameJa": "逆ワラビー",
+      "nameEn": "逆ワラビー",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "koukai-main",
+      "line": [
+        [
+          93.1,
+          57.2
+        ],
+        [
+          5,
+          59.2
+        ],
+        [
+          8,
+          34.6
+        ]
+      ],
+      "gradeRaw": "初段",
+      "firstAscent": "堀江佳一",
+      "restrictionNote": ""
+    }
+  ],
+  "photos": [
+    {
+      "id": "koukai-main",
+      "src": "boulders/koukai-iwa/main.jpg",
+      "caption": "Kokai-iwa / Goubai-iwa main face.",
+      "width": 1200,
+      "height": 900,
+      "captionEn": "Kokai-iwa / Goubai-iwa main face.",
+      "captionJa": "後梅岩の正面。"
+    },
+    {
+      "id": "koukai-side",
+      "src": "boulders/koukai-iwa/side.jpg",
+      "caption": "Kokai-iwa / Goubai-iwa side view.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Kokai-iwa / Goubai-iwa side view.",
+      "captionJa": "後梅岩の側面。"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.968981,
+    "lng": 139.835985
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "adatara",
+  "nameJa": "安達太良ボルダー",
+  "nameEn": "Adatara Boulders",
+  "prefecture": "Fukushima",
+  "region": "Tohoku",
+  "coordinates": {
+    "lat": 37.628914,
+    "lng": 140.245888
+  },
+  "accessStatus": "sensitive",
+  "season": [
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "bestSeason": [
+    "spring",
+    "autumn"
+  ],
+  "approachMinutes": 40,
+  "trainFriendly": false,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Numajiri trailhead parking",
+      "type": "free",
+      "capacity": 30,
+      "coordinates": {
+        "lat": 37.628914,
+        "lng": 140.245888
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B2%BC%E5%B0%BB%E7%99%BB%E5%B1%B1%E5%8F%A3%E9%A7%90%E8%BB%8A%E5%A0%B4",
+      "notes": "Free public trailhead parking at the end of the unpaved road through Numajiri Ski Area, Inawashiro. Roughly 30 spaces. No toilet. Confirm current road and parking conditions before visiting.",
+      "notesEn": "Free public trailhead parking at the end of the unpaved road through Numajiri Ski Area, Inawashiro. Roughly 30 spaces. No toilet. Confirm current road and parking conditions before visiting.",
+      "notesJa": "猪苗代・沼尻スキー場内の未舗装林道の突き当たりにある無料の登山口駐車場。約30台。トイレなし。訪問前に最新の道路・駐車状況を確認してください。",
+      "warnings": [
+        "The forest road to the lot is unpaved and rutted. Low-clearance cars may have trouble.",
+        "Do not block the trailhead or local access.",
+        "There is no toilet at the parking lot."
+      ],
+      "warningsEn": [
+        "The forest road to the lot is unpaved and rutted. Low-clearance cars may have trouble.",
+        "Do not block the trailhead or local access.",
+        "There is no toilet at the parking lot."
+      ],
+      "warningsJa": [
+        "駐車場までの林道は未舗装で溝があるため、車高の低い車は注意。",
+        "登山口や地域の通行を妨げないでください。",
+        "駐車場にトイレはありません。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "andesite"
+  ],
+  "toilets": false,
+  "styles": [
+    "slab",
+    "power",
+    "technical",
+    "crack",
+    "arete"
+  ],
+  "gradeMin": "4級",
+  "gradeMax": "1段",
+  "updated": "2026-08-14",
+  "summary": "Mountain andesite on the Numajiri hiking trail, with slabs, lunges, and sit starts.",
+  "summaryEn": "Mountain andesite on the Numajiri hiking trail, with slabs, lunges, and sit starts.",
+  "summaryJa": "沼尻登山道沿いの安山岩。スラブ、ランジ、シットスタートがある。",
+  "accessNote": "About 40 minutes on the hiking trail from Numajiri trailhead, past Shiraito Falls. Numa-no-taira crater is closed for volcanic gas — stay on the trail and do not enter closed areas. Bears and other wildlife are present. Fragile andesite in places. Confirm current trail restrictions before visiting. There is no official topo; listed problems are community-reported names and grades only.",
+  "accessNoteEn": "About 40 minutes on the hiking trail from Numajiri trailhead, past Shiraito Falls. Numa-no-taira crater is closed for volcanic gas — stay on the trail and do not enter closed areas. Bears and other wildlife are present. Fragile andesite in places. Confirm current trail restrictions before visiting. There is no official topo; listed problems are community-reported names and grades only.",
+  "accessNoteJa": "沼尻登山口から登山道を徒歩約40分。途中に白糸の滝。沼ノ平火口は火山ガスのため立入禁止 — 登山道を外れず、規制区域に入らないこと。クマなどの野生動物に注意。脆い安山岩がある箇所あり。訪問前に最新の登山規制を確認してください。公式トポはなく、掲載課題はコミュニティで報告されている名前とグレードのみです。",
+  "rules": [
+    "No night climbing",
+    "Stay on the hiking trail; Numa-no-taira is closed for volcanic gas",
+    "Do not enter closed or off-trail thermal areas",
+    "Beware of bears and wild animals",
+    "Confirm current trail restrictions before visiting",
+    "Use accepted parking only",
+    "Share the trail with hikers and keep noise low",
+    "Avoid damaging fragile rock",
+    "Pack out trash"
+  ],
+  "rulesEn": [
+    "No night climbing",
+    "Stay on the hiking trail; Numa-no-taira is closed for volcanic gas",
+    "Do not enter closed or off-trail thermal areas",
+    "Beware of bears and wild animals",
+    "Confirm current trail restrictions before visiting",
+    "Use accepted parking only",
+    "Share the trail with hikers and keep noise low",
+    "Avoid damaging fragile rock",
+    "Pack out trash"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "登山道を外れない。沼ノ平は火山ガスのため立入禁止",
+    "規制区域や登山道外の温泉・湯の花採取場に入らない",
+    "クマなどの野生動物に注意",
+    "訪問前に最新の登山規制を確認",
+    "指定の駐車場のみ利用",
+    "登山者と道を共有し、騒音に注意",
+    "脆い岩を壊さない",
+    "ゴミは持ち帰る"
+  ],
+  "boulders": [
+    "boulders/adatara-representative-problems.json"
+  ]
+}

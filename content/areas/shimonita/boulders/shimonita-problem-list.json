@@ -1,0 +1,122 @@
+{
+  "id": "shimonita-problem-list",
+  "nameJa": "課題リスト",
+  "nameEn": "Problem List",
+  "photos": [],
+  "problems": [
+    {
+      "id": "shimonita-hashinoshita-002",
+      "guideNumber": 2,
+      "nameJa": "マンナン太郎",
+      "nameEn": "マンナン太郎",
+      "grade": "1段",
+      "gradeRaw": "初/二段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "橋の下"
+    },
+    {
+      "id": "shimonita-hashinoshita-012",
+      "guideNumber": 12,
+      "nameJa": "フルコンタクト",
+      "nameEn": "フルコンタクト",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "橋の下"
+    },
+    {
+      "id": "shimonita-hashinoshita-b",
+      "guideLetter": "B",
+      "nameJa": "テッド",
+      "nameEn": "テッド",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "橋の下"
+    },
+    {
+      "id": "shimonita-hashinoshita-c",
+      "guideLetter": "C",
+      "nameJa": "コネクテッド",
+      "nameEn": "コネクテッド",
+      "grade": "2段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "橋の下"
+    },
+    {
+      "id": "shimonita-jotou-001",
+      "guideNumber": 1,
+      "nameJa": "タッキー・トラバース",
+      "nameEn": "タッキー・トラバース",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "traverse",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "上等岩"
+    },
+    {
+      "id": "shimonita-dekai-001",
+      "guideNumber": 1,
+      "nameJa": "道化師",
+      "nameEn": "道化師",
+      "grade": "1級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "でかい岩"
+    },
+    {
+      "id": "shimonita-dekai-e",
+      "guideLetter": "E",
+      "nameJa": "バリエーション",
+      "nameEn": "バリエーション",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "でかい岩"
+    },
+    {
+      "id": "shimonita-crack-004",
+      "guideNumber": 4,
+      "nameJa": "抜歯",
+      "nameEn": "抜歯",
+      "grade": "2段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "クラック状岩"
+    },
+    {
+      "id": "shimonita-drumcan-003",
+      "guideNumber": 3,
+      "nameJa": "日野ランジ",
+      "nameEn": "日野ランジ",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "dyno",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "sourceBoulder": "ドラム缶岩"
+    }
+  ]
+}

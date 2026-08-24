@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenTopo Japan</title>
+    <script>
+      (() => {
+        const stored = localStorage.getItem("opentopo-theme");
+        const theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OpenTopo Japan</p>
+        <h1 data-i18n="hero.title">Open bouldering topo for Japan.</h1>
+        <p class="lede" data-i18n="hero.lede">Search areas, problems, access notes, and practical crag logistics from community-maintained data.</p>
+      </div>
+      <div class="hero-actions">
+        <div class="hero-toolbar">
+          <section class="site-disclaimer" aria-label="Disclaimer" data-i18n-aria-label="disclaimer.aria">
+            <details id="disclaimerDetails">
+              <summary class="hero-chip">
+                <span data-i18n="disclaimer.summary">Disclaimer</span>
+              </summary>
+              <div class="disclaimer-body">
+                <div>
+                  <h2 data-i18n="disclaimer.riskTitle">Climb at your own risk</h2>
+                  <p data-i18n="disclaimer.riskBody">Climbing, bouldering, and outdoor activities are inherently dangerous and may result in injury, illness, property damage, or death. OpenTopo Japan is an open-source community project and does not accept responsibility for your safety, decisions, actions, or use of the information shown here.</p>
+                </div>
+                <div>
+                  <h2 data-i18n="disclaimer.wildlifeTitle">Wildlife and outdoor hazards</h2>
+                  <p data-i18n="disclaimer.wildlifeBody">Bouldering is an outdoor sport. Depending on the area, you may encounter wild animals such as boar, bear, and monkeys. Always be prepared: check bear sighting information, carry bear mace, and look up guidance on how to handle a bear or boar encounter before visiting.</p>
+                </div>
+                <div>
+                  <h2 data-i18n="disclaimer.dataTitle">Use data as a reference only</h2>
+                  <p data-i18n="disclaimer.dataBody">GPS coordinates, topo lines, access notes, grades, and conditions may be inaccurate, incomplete, outdated, or approximate. Always rely on your own judgment, experience, current conditions, and common sense.</p>
+                </div>
+                <div>
+                  <h2 data-i18n="disclaimer.accessTitle">Respect access, land, and community</h2>
+                  <p data-i18n="disclaimer.accessBody">Access conditions can change at any time. You are responsible for confirming land ownership and permissions, respecting rules, closures, and local communities, and following Leave No Trace principles. A location appearing here does not mean it is legally or currently accessible.</p>
+                </div>
+                <div>
+                  <h2 data-i18n="disclaimer.contributionTitle">Contribute in good faith</h2>
+                  <p data-i18n="disclaimer.contributionBody">Only submit content you have the right to share. Do not copy photos, maps, text, or other resources from guidebooks, websites, apps, or other sources without permission. Contributions should be accurate, respectful, and made in good faith.</p>
+                </div>
+                <div class="disclaimer-community">
+                  <h2 data-i18n="community.title">Always support local guidebook developers</h2>
+                  <p data-i18n="community.body">OpenTopo is community driven and is provided only for convenience, including updated area information and newly added lines. It is not a replacement for locally developed guidebooks. Always purchase a physical guidebook when one is available to support its authors, local area maintenance, and the climbing community.</p>
+                </div>
+              </div>
+            </details>
+          </section>
+          <div class="site-settings">
+            <button class="hero-chip settings-toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsMenu" data-i18n-aria-label="settings.aria">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+              </svg>
+              <span class="visually-hidden" data-i18n="settings.title">Settings</span>
+            </button>
+            <div class="settings-menu" id="settingsMenu" hidden>
+              <div class="settings-section">
+                <span class="settings-label" data-i18n="settings.language">Language</span>
+                <div class="language-switcher" aria-label="Language" data-i18n-aria-label="settings.language">
+                  <button class="language-option active" id="langEn" type="button" data-lang="en" aria-pressed="true">EN</button>
+                  <button class="language-option" id="langJa" type="button" data-lang="ja" aria-pressed="false">日本語</button>
+                </div>
+              </div>
+              <div class="settings-section">
+                <span class="settings-label" data-i18n="settings.theme">Theme</span>
+                <div class="theme-switcher" aria-label="Theme" data-i18n-aria-label="settings.theme">
+                  <button class="theme-option active" id="themeLight" type="button" data-theme="light" aria-pressed="true" data-i18n-aria-label="settings.themeLight">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.64 5.64l1.56 1.56M16.8 16.8l1.56 1.56M5.64 18.36l1.56-1.56M16.8 7.2l1.56-1.56"></path>
+                    </svg>
+                    <span class="visually-hidden" data-i18n="settings.themeLight">Light</span>
+                  </button>
+                  <button class="theme-option" id="themeDark" type="button" data-theme="dark" aria-pressed="false" data-i18n-aria-label="settings.themeDark">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M15.8 3.4a8.2 8.2 0 1 0 4.8 14.5A9.2 9.2 0 1 1 15.8 3.4Z"></path>
+                    </svg>
+                    <span class="visually-hidden" data-i18n="settings.themeDark">Dark</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a class="hero-chip etiquette-link" href="etiquette.html" data-i18n="action.etiquette">Etiquette</a>
+          <a class="contribute" href="https://github.com/mlioo/opentopo" target="_blank" rel="noopener noreferrer" data-i18n="action.contribute">Contribute</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-shell" id="appShell">
+      <aside class="filters" id="filtersPanel" aria-label="Search filters">
+        <div class="mobile-filter-bar">
+          <div class="filter-search">
+            <label class="search-label" for="search" data-i18n="filters.search">Search</label>
+            <span class="rail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M16.5 16.5 21 21"></path>
+              </svg>
+            </span>
+            <input id="search" type="search" placeholder="Area, problem, prefecture, style" data-i18n-placeholder="search.placeholder">
+          </div>
+          <button class="secondary-action mobile-filter-toggle" id="mobileFiltersToggle" type="button" aria-controls="filterDrawer" aria-expanded="false" data-i18n="filters.title">Filters</button>
+        </div>
+
+        <div class="filter-drawer" id="filterDrawer">
+          <div class="filter-drawer-head">
+            <div>
+              <p class="eyebrow" data-i18n="filters.refine">Refine</p>
+              <h2 data-i18n="filters.title">Filters</h2>
+            </div>
+            <button class="secondary-action filter-drawer-close" id="mobileFiltersClose" type="button" data-i18n="action.close">Close</button>
+          </div>
+
+          <div class="filter-nav" aria-label="Discovery mode" data-i18n-aria-label="nav.discovery">
+            <button class="filter-nav-button active" id="listMode" type="button" data-i18n="nav.search">Search</button>
+            <button class="filter-nav-button" id="mapMode" type="button" data-i18n="nav.map">Map</button>
+          </div>
+
+          <div class="filter-group">
+            <span data-i18n="filters.access">Access</span>
+            <label><input type="checkbox" name="access" value="open"> <span data-i18n="access.open">Open</span></label>
+            <label><input type="checkbox" name="access" value="seasonal"> <span data-i18n="access.seasonal">Seasonal</span></label>
+            <label><input type="checkbox" name="access" value="sensitive"> <span data-i18n="access.sensitive">Sensitive</span></label>
+          </div>
+
+          <div class="filter-group">
+            <span data-i18n="filters.approach">Approach</span>
+            <label><input type="radio" name="approach" value="any" checked> <span data-i18n="filters.any">Any</span></label>
+            <label><input type="radio" name="approach" value="15"> <span data-i18n="filters.approach15">15 min or less</span></label>
+            <label><input type="radio" name="approach" value="30"> <span data-i18n="filters.approach30">30 min or less</span></label>
+          </div>
+
+          <div class="filter-group">
+            <span data-i18n="filters.logistics">Logistics</span>
+            <label><input type="checkbox" id="train"> <span data-i18n="filters.trainFriendly">Train friendly</span></label>
+            <label><input type="checkbox" id="toilets"> <span data-i18n="filters.toilets">Toilets</span></label>
+          </div>
+
+          <div class="filter-group">
+            <span data-i18n="filters.rock">Rock</span>
+            <label><input type="checkbox" name="rock" value="granite"> <span data-i18n="rock.granite">Granite</span></label>
+            <label><input type="checkbox" name="rock" value="chert"> <span data-i18n="rock.chert">Chert</span></label>
+            <label><input type="checkbox" name="rock" value="limestone"> <span data-i18n="rock.limestone">Limestone</span></label>
+          </div>
+
+          <div class="filter-group">
+            <span data-i18n="filters.style">Style</span>
+            <label><input type="checkbox" name="style" value="slab"> <span data-i18n="style.slab">Slab</span></label>
+            <label><input type="checkbox" name="style" value="steep"> <span data-i18n="style.steep">Steep</span></label>
+            <label><input type="checkbox" name="style" value="power"> <span data-i18n="style.power">Powerful</span></label>
+            <label><input type="checkbox" name="style" value="technical"> <span data-i18n="style.technical">Technical</span></label>
+            <label><input type="checkbox" name="style" value="crack"> <span data-i18n="style.crack">Crack</span></label>
+            <label><input type="checkbox" name="style" value="arete"> <span data-i18n="style.arete">Arete</span></label>
+            <label><input type="checkbox" name="style" value="crimp"> <span data-i18n="style.crimp">Crimp</span></label>
+            <label><input type="checkbox" name="style" value="pockets"> <span data-i18n="style.pockets">Pockets</span></label>
+            <label><input type="checkbox" name="style" value="highball"> <span data-i18n="style.highball">Highball</span></label>
+          </div>
+
+          <div class="filter-group">
+            <span data-i18n="filters.gradeScale">Grade scale</span>
+            <select id="gradeScale" data-grade-scale aria-label="Grade scale" data-i18n-aria-label="filters.gradeScale">
+              <option value="jp" data-i18n="grade.jp">Japanese</option>
+              <option value="v" data-i18n="grade.v">V-scale</option>
+              <option value="font" data-i18n="grade.font">Font</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span data-i18n="filters.parking">Parking</span>
+            <label><input type="radio" name="parking" value="any" checked> <span data-i18n="filters.any">Any</span></label>
+            <label><input type="radio" name="parking" value="available"> <span data-i18n="parking.available">Available</span></label>
+            <label><input type="radio" name="parking" value="limited"> <span data-i18n="parking.limited">Limited</span></label>
+          </div>
+
+          <div class="filter-drawer-actions">
+            <button class="secondary-action primary-lite" id="mobileFiltersDone" type="button" data-i18n="action.showResults">Show results</button>
+          </div>
+        </div>
+      </aside>
+      <button class="filter-backdrop" id="filterBackdrop" type="button" aria-label="Close filters" data-i18n-aria-label="filters.close"></button>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="focused-mode-nav" aria-label="Discovery mode" data-i18n-aria-label="nav.discovery">
+          <button class="filter-nav-button active" id="focusedListMode" type="button" data-i18n="nav.search">Search</button>
+          <button class="filter-nav-button" id="focusedMapMode" type="button" data-i18n="nav.map">Map</button>
+        </div>
+        <div class="results-head">
+          <div>
+            <p class="eyebrow" data-i18n="results.eyebrow">Search results</p>
+            <h2 id="resultCount">Areas</h2>
+          </div>
+          <select id="sort">
+            <option value="updated" data-i18n="sort.updated">Recently updated</option>
+            <option value="problems" data-i18n="sort.problems">Most problems</option>
+            <option value="approach" data-i18n="sort.approach">Shortest approach</option>
+          </select>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+
+      <section class="detail-panel" id="detail" aria-label="Area detail" data-i18n-aria-label="detail.area"></section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

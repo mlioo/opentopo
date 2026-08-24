@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Outdoor bouldering etiquette · OpenTopo Japan</title>
+    <script>
+      (() => {
+        const stored = localStorage.getItem("opentopo-theme");
+        const theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        const language = localStorage.getItem("opentopo-language") === "ja" ? "ja" : "en";
+        document.documentElement.lang = language;
+      })();
+    </script>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body class="etiquette-page">
+    <header class="hero etiquette-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OpenTopo Japan</p>
+        <h1 data-i18n="hero.title">Outdoor bouldering etiquette</h1>
+        <p class="etiquette-motto" data-i18n="footer.line">Climb kindly. Protect the rock. Leave the place better than you found it.</p>
+        <p class="lede" data-i18n="hero.lede">Respect the rock, the land, and the people you share it with. Bad habits ruin problems for everyone.</p>
+      </div>
+      <div class="hero-actions etiquette-hero-actions">
+        <div class="language-switcher" aria-label="Language" data-i18n-aria-label="settings.language">
+          <button class="language-option" id="langEn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="language-option" id="langJa" type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+        <a class="secondary-action" href="index.html" data-i18n="hero.back">Back to areas</a>
+      </div>
+    </header>
+
+    <main class="etiquette-shell">
+      <nav class="etiquette-toc" aria-label="On this page" data-i18n-aria-label="toc.aria">
+        <p class="etiquette-toc-label" data-i18n="toc.label">On this page</p>
+        <ol>
+          <li><a href="#chalk" data-i18n="toc.chalk">Chalk and rock damage</a></li>
+          <li><a href="#brush" data-i18n="toc.brush">Brushing and tick marks</a></li>
+          <li><a href="#wet" data-i18n="toc.wet">Never climb wet rock</a></li>
+          <li><a href="#social" data-i18n="toc.social">Sharing the area</a></li>
+          <li><a href="#trace" data-i18n="toc.trace">Leave No Trace</a></li>
+          <li><a href="#fire" data-i18n="toc.fire">Fire and dry seasons</a></li>
+        </ol>
+      </nav>
+
+      <article class="etiquette-article">
+        <section class="etiquette-section" id="chalk">
+          <p class="etiquette-kicker" data-i18n="chalk.kicker">Never use</p>
+          <h2 data-i18n="chalk.title">Rosin chalk destroys rock</h2>
+          <p data-i18n="chalk.intro">Chalk that contains rosin (also called resin or colophony) should never be used outdoors. It damages rock beyond repair and ruins the problem for everyone who comes after you.</p>
+
+          <div class="etiquette-callout etiquette-callout-danger" role="note">
+            <strong data-i18n="chalk.calloutTitle">Do not use rosin / resin chalk outdoors</strong>
+            <p data-i18n="chalk.calloutBody">Once it soaks into the rock, it cannot be brushed off. The hold is permanently changed.</p>
+          </div>
+
+          <figure class="etiquette-infographic" aria-labelledby="chalk-infographic-title">
+            <figcaption id="chalk-infographic-title" data-i18n="chalk.infographicTitle">What rosin chalk does to rock</figcaption>
+            <svg class="etiquette-svg" viewBox="0 0 720 280" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="rockFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9aa3ad"/>
+                  <stop offset="100%" stop-color="#6d757f"/>
+                </linearGradient>
+                <linearGradient id="rosinFilm" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c9a06a"/>
+                  <stop offset="100%" stop-color="#8a5a2b"/>
+                </linearGradient>
+              </defs>
+              <!-- Step 1 -->
+              <g transform="translate(24,36)">
+                <rect width="200" height="180" rx="14" fill="var(--panel)" stroke="var(--line-strong)"/>
+                <text x="100" y="28" text-anchor="middle" class="svg-label" data-i18n="chalk.step1Title">1. Clean rock</text>
+                <path d="M36 148 C58 96, 92 78, 118 92 C146 108, 168 128, 176 148 Z" fill="url(#rockFace)"/>
+                <circle cx="92" cy="108" r="7" fill="#dfe4ea"/>
+                <circle cx="118" cy="122" r="5" fill="#dfe4ea"/>
+                <text x="100" y="168" text-anchor="middle" class="svg-caption" data-i18n="chalk.step1Body">Open pores, natural friction</text>
+              </g>
+              <path d="M236 126 h36" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)"/>
+              <!-- Step 2 -->
+              <g transform="translate(260,36)">
+                <rect width="200" height="180" rx="14" fill="var(--panel)" stroke="var(--warning-border)"/>
+                <text x="100" y="28" text-anchor="middle" class="svg-label" data-i18n="chalk.step2Title">2. Rosin applied</text>
+                <path d="M36 148 C58 96, 92 78, 118 92 C146 108, 168 128, 176 148 Z" fill="url(#rockFace)"/>
+                <path d="M42 142 C60 104, 90 88, 116 98 C140 108, 160 128, 170 142" fill="none" stroke="url(#rosinFilm)" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+                <circle cx="78" cy="118" r="4" fill="#e8c48a"/>
+                <circle cx="108" cy="108" r="5" fill="#d4a35c"/>
+                <circle cx="132" cy="124" r="3.5" fill="#e8c48a"/>
+                <text x="100" y="168" text-anchor="middle" class="svg-caption" data-i18n="chalk.step2Body">Sticky binder fills pores</text>
+              </g>
+              <path d="M472 126 h36" stroke="var(--muted)" stroke-width="2"/>
+              <!-- Step 3 -->
+              <g transform="translate(496,36)">
+                <rect width="200" height="180" rx="14" fill="var(--danger-soft)" stroke="var(--danger-border)"/>
+                <text x="100" y="28" text-anchor="middle" class="svg-label" data-i18n="chalk.step3Title">3. Permanent glaze</text>
+                <path d="M36 148 C58 96, 92 78, 118 92 C146 108, 168 128, 176 148 Z" fill="url(#rockFace)"/>
+                <path d="M40 140 C58 102, 90 86, 116 96 C142 106, 162 126, 172 140 Z" fill="url(#rosinFilm)" opacity="0.85"/>
+                <path d="M48 132 Q100 100 164 132" fill="none" stroke="#f3e2c4" stroke-width="2" opacity="0.7"/>
+                <text x="100" y="168" text-anchor="middle" class="svg-caption" data-i18n="chalk.step3Body">Hard film — cannot brush off</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="etiquette-prose">
+            <p data-i18n="chalk.damage">Rosin is sticky. It pulls chalk deep into the rock’s pores and micro-cracks, then hardens into a glossy, sealed film. That film changes the hold’s texture and friction forever. Rain cannot wash it out cleanly; instead it drives more residue deeper into the stone. The rock is damaged beyond repair.</p>
+            <p>
+              <span data-i18n="chalk.brands">Some commercial products — including certain Mammut liquid chalks and other brands — add rosin or resin for longer adhesion. That may feel helpful indoors, but outdoors it permanently scars natural rock.</span>
+              <strong class="etiquette-emphasis" data-i18n="chalk.brandsNever"> Never bring it to the crag or use it on real rock.</strong>
+            </p>
+            <p data-i18n="chalk.sonota">Be careful with liquid chalk that lists ingredients only as “その他” (other). Vague labels can hide resins, binders, or additives that damage rock. If you cannot confirm the formula is pure chalk (magnesium carbonate) without resin, do not use it outdoors.</p>
+            <p data-i18n="chalk.respect">Using rosin chalk is not a personal preference — it steals the problem from every climber who follows and shows disregard for nature. Respect the rock.</p>
+          </div>
+        </section>
+
+        <section class="etiquette-section" id="brush">
+          <p class="etiquette-kicker" data-i18n="brush.kicker">Leave it better</p>
+          <h2 data-i18n="brush.title">Always bring a brush</h2>
+          <p data-i18n="brush.intro">A brush is part of outdoor kit, not optional. Keeping holds clean protects the rock and keeps problems climbable for the next person.</p>
+
+          <figure class="etiquette-infographic" aria-labelledby="brush-infographic-title">
+            <figcaption id="brush-infographic-title" data-i18n="brush.infographicTitle">Brush between tries — and before you leave</figcaption>
+            <svg class="etiquette-svg etiquette-svg-wide" viewBox="0 0 720 240" role="img" aria-hidden="true">
+              <defs>
+                <!-- Climbing brush: handle + ferrule + bristles -->
+                <symbol id="climbing-brush" viewBox="0 0 40 72">
+                  <rect x="14" y="2" width="12" height="34" rx="4" fill="var(--ink)"/>
+                  <rect x="12" y="34" width="16" height="8" rx="2" fill="var(--muted)"/>
+                  <path d="M10 42 h20 l4 28 h-28 z" fill="#c4a574"/>
+                  <path d="M12 46 v22 M16 44 v24 M20 44 v24 M24 44 v24 M28 46 v22" stroke="#8a6a3e" stroke-width="1.4" stroke-linecap="round"/>
+                </symbol>
+              </defs>
+
+              <!-- Between tries -->
+              <g transform="translate(16,24)">
+                <rect width="220" height="192" rx="14" fill="var(--panel)" stroke="var(--line-strong)"/>
+                <text x="110" y="28" text-anchor="middle" class="svg-label" data-i18n="brush.step1Title">Between tries</text>
+                <path d="M36 128 C58 78, 96 62, 128 78 C152 90, 172 112, 184 128 Z" fill="#8b939d"/>
+                <circle cx="72" cy="104" r="5" fill="#eef1f4" opacity="0.9"/>
+                <circle cx="98" cy="96" r="4" fill="#eef1f4" opacity="0.85"/>
+                <circle cx="118" cy="108" r="3.5" fill="#eef1f4" opacity="0.8"/>
+                <circle cx="88" cy="116" r="3" fill="#eef1f4" opacity="0.75"/>
+                <use href="#climbing-brush" width="36" height="64" transform="translate(148 58) rotate(-32 18 32)"/>
+                <path d="M132 98 q18 -10 36 -4" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 3"/>
+                <text x="110" y="168" text-anchor="middle" class="svg-caption" data-i18n="brush.step1Body">Brush chalk off the holds</text>
+              </g>
+
+              <!-- Before leaving -->
+              <g transform="translate(250,24)">
+                <rect width="220" height="192" rx="14" fill="var(--panel)" stroke="var(--success-border)"/>
+                <text x="110" y="28" text-anchor="middle" class="svg-label" data-i18n="brush.step2Title">Before leaving</text>
+                <path d="M36 128 C58 78, 96 62, 128 78 C152 90, 172 112, 184 128 Z" fill="#8b939d"/>
+                <use href="#climbing-brush" width="40" height="72" transform="translate(90 46)"/>
+                <circle cx="168" cy="78" r="18" fill="var(--success-soft)" stroke="var(--success-ink)" stroke-width="2.5"/>
+                <path d="M160 78 l6 6 12 -14" fill="none" stroke="var(--success-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="110" y="168" text-anchor="middle" class="svg-caption" data-i18n="brush.step2Body">Leave the rock clean</text>
+              </g>
+
+              <!-- Chalk buildup -->
+              <g transform="translate(484,24)">
+                <rect width="220" height="192" rx="14" fill="var(--warning-soft)" stroke="var(--warning-border)"/>
+                <text x="110" y="28" text-anchor="middle" class="svg-label" data-i18n="brush.step3Title">If chalk builds up</text>
+                <path d="M36 128 C58 78, 96 62, 128 78 C152 90, 172 112, 184 128 Z" fill="#7a828c"/>
+                <path d="M52 120 C70 90, 96 80, 122 90" fill="none" stroke="#f0f2f5" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+                <path d="M68 98 l4 22 M86 90 l3 26 M108 94 l-2 24" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+                <circle cx="70" cy="88" r="3" fill="var(--blue)" opacity="0.7"/>
+                <circle cx="88" cy="80" r="2.5" fill="var(--blue)" opacity="0.7"/>
+                <circle cx="108" cy="84" r="3" fill="var(--blue)" opacity="0.7"/>
+                <text x="110" y="168" text-anchor="middle" class="svg-caption" data-i18n="brush.step3Body">Cakes on · hard to clean · streaks</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="etiquette-prose">
+            <p data-i18n="brush.between">Brush holds between tries so chalk does not cake into the texture. Brushing also removes bits of shoe rubber left on the rock — that rubber polishes holds and makes them slicker over time. Clean rock climbs better and stays healthier.</p>
+            <p data-i18n="brush.shoes">Wipe your shoes and keep the soles clean between tries. Dirt, chalk, and rubber stuck to your shoes get ground into the holds and polish the rock further. Clean shoes protect the stone as much as a clean brush does.</p>
+            <p data-i18n="brush.leave">Before you leave, brush and clean the rock thoroughly — even if someone says they will clean it later. Own the mess you made. Do not leave chalked holds for the next party or for rain to work into the stone.</p>
+            <p data-i18n="brush.rain">Chalk buildup also damages rock over time. Left on the rock, it cakes into a hard crust that is much harder to clean later and leaves unpleasant white streaks across the stone. When it rains, water carries chalk into cracks and pores in the holds. As moisture cycles and residue expands and hardens, holds can glaze, polish, or weaken. Brushing is rock care, not just aesthetics.</p>
+            <p data-i18n="brush.ticks">Tick marks are fine when you need them — keep them small and precise. Brush them off completely when you are done with the problem or before you leave.</p>
+          </div>
+        </section>
+
+        <section class="etiquette-section" id="wet">
+          <p class="etiquette-kicker" data-i18n="wet.kicker">Wait for dry</p>
+          <h2 data-i18n="wet.title">Never climb on wet rock</h2>
+          <p data-i18n="wet.intro">Even rock that looks solid or non-porous weakens slightly when it is wet. Climbing on damp or wet holds can snap holds off and permanently change the problem.</p>
+
+          <div class="etiquette-callout etiquette-callout-warning" role="note">
+            <strong data-i18n="wet.calloutTitle">If the rock is wet, do not climb</strong>
+            <p data-i18n="wet.calloutBody">Wet rock is weaker rock. Holds can break under body weight that would be fine when dry.</p>
+          </div>
+
+          <figure class="etiquette-infographic" aria-labelledby="wet-infographic-title">
+            <figcaption id="wet-infographic-title" data-i18n="wet.infographicTitle">What happens on wet rock</figcaption>
+            <svg class="etiquette-svg" viewBox="0 0 720 220" role="img" aria-hidden="true">
+              <g transform="translate(20,28)">
+                <rect width="210" height="164" rx="14" fill="var(--panel)" stroke="var(--line-strong)"/>
+                <text x="105" y="28" text-anchor="middle" class="svg-label" data-i18n="wet.step1Title">Rock softens</text>
+                <path d="M40 120 C62 72, 98 56, 130 72 C154 84, 172 106, 182 120 Z" fill="#8b939d"/>
+                <path d="M70 70 q8 18 0 36 M96 62 q10 22 0 44 M122 70 q8 18 0 36" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+                <text x="105" y="148" text-anchor="middle" class="svg-caption" data-i18n="wet.step1Body">Even dense rock weakens</text>
+              </g>
+              <g transform="translate(255,28)">
+                <rect width="210" height="164" rx="14" fill="var(--danger-soft)" stroke="var(--danger-border)"/>
+                <text x="105" y="28" text-anchor="middle" class="svg-label" data-i18n="wet.step2Title">Holds can break</text>
+                <!-- Rock face -->
+                <path d="M32 128 C50 86, 78 66, 110 72 C142 78, 166 100, 182 128 Z" fill="#7a828c"/>
+                <!-- Hold left piece -->
+                <path d="M72 106 C78 84, 92 74, 104 78 L101 112 C92 110, 80 110, 72 106 Z" fill="#b0b8c0"/>
+                <!-- Hold right piece, cracked off -->
+                <g transform="translate(14 -12) rotate(22 124 88)">
+                  <path d="M108 76 C120 70, 136 76, 140 94 L124 114 C118 100, 112 88, 108 76 Z" fill="#a4adb6"/>
+                  <path d="M110 80 l2 12 4 10" fill="none" stroke="#5c6570" stroke-width="1.2" opacity="0.5"/>
+                </g>
+                <!-- Jagged crack -->
+                <path d="M102 74 l3 8 -4 7 5 8 -3 9 4 8" fill="none" stroke="var(--danger-ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M98 90 l-10 5 M108 98 l9 7 M104 82 l-7 -5" fill="none" stroke="var(--danger-ink)" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Break sparks -->
+                <path d="M150 62 l9 -9 M158 74 l11 -3 M154 86 l10 5" fill="none" stroke="var(--danger-ink)" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="105" y="148" text-anchor="middle" class="svg-caption" data-i18n="wet.step2Body">Broken holds ruin problems</text>
+              </g>
+              <g transform="translate(490,28)">
+                <rect width="210" height="164" rx="14" fill="var(--warning-soft)" stroke="var(--warning-border)"/>
+                <text x="105" y="28" text-anchor="middle" class="svg-label" data-i18n="wet.step3Title">Chalk + dirt enter</text>
+                <path d="M40 120 C62 72, 98 56, 130 72 C154 84, 172 106, 182 120 Z" fill="#7a828c"/>
+                <path d="M78 70 v52 M108 64 v58" stroke="#5c6570" stroke-width="3"/>
+                <circle cx="78" cy="86" r="3.5" fill="#eef1f4"/>
+                <circle cx="78" cy="102" r="3" fill="#d8c49a"/>
+                <circle cx="108" cy="82" r="3.5" fill="#eef1f4"/>
+                <circle cx="108" cy="98" r="3" fill="#d8c49a"/>
+                <circle cx="108" cy="112" r="2.5" fill="#eef1f4"/>
+                <text x="105" y="148" text-anchor="middle" class="svg-caption" data-i18n="wet.step3Body">Cracks loosen · residue stays</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="etiquette-prose">
+            <p data-i18n="wet.body">When rock is wet, chalk and dirt wash straight into cracks and seams. That residue can start to loosen holds, and as it dries it leaves a stubborn film that changes friction and texture. Wet climbing also polishes and loads weakened stone, so features that felt solid can fail. Wait until the rock is fully dry — for the rock, for access, and for the climbers who come after you.</p>
+          </div>
+        </section>
+
+        <section class="etiquette-section" id="social">
+          <p class="etiquette-kicker" data-i18n="social.kicker">People</p>
+          <h2 data-i18n="social.title">Share the area kindly</h2>
+          <p data-i18n="social.intro">Outdoor bouldering is a shared space. A few words go a long way toward a good session for everyone.</p>
+
+          <figure class="etiquette-infographic etiquette-phrase-grid" aria-labelledby="social-infographic-title">
+            <figcaption id="social-infographic-title" data-i18n="social.infographicTitle">Useful phrases at the crag</figcaption>
+            <div class="etiquette-phrases">
+              <div class="etiquette-phrase">
+                <span class="etiquette-phrase-ja" data-i18n="social.phrase1Ja">こんにちは</span>
+                <span class="etiquette-phrase-say" data-i18n="social.phrase1Say">kohn-nee-chee-wah</span>
+                <span class="etiquette-phrase-en" data-i18n="social.phrase1En">Hello / good afternoon</span>
+                <span class="etiquette-phrase-note" data-i18n="social.phrase1Note">Greet climbers when you arrive</span>
+              </div>
+              <div class="etiquette-phrase">
+                <span class="etiquette-phrase-ja" data-i18n="social.phrase2Ja">一緒にセッションしてもいいですか？</span>
+                <span class="etiquette-phrase-say" data-i18n="social.phrase2Say">ee-shoh nee seh-shon she-teh-mo ee-des-kah?</span>
+                <span class="etiquette-phrase-en" data-i18n="social.phrase2En">Mind if I session here too?</span>
+                <span class="etiquette-phrase-note" data-i18n="social.phrase2Note">Ask before joining the same boulder or landing</span>
+              </div>
+              <div class="etiquette-phrase">
+                <span class="etiquette-phrase-ja" data-i18n="social.phrase3Ja">マットお借りします</span>
+                <span class="etiquette-phrase-say" data-i18n="social.phrase3Say">mat-toh oh-kah-ree-shee-mahs</span>
+                <span class="etiquette-phrase-en" data-i18n="social.phrase3En">I’ll borrow your mat</span>
+                <span class="etiquette-phrase-note" data-i18n="social.phrase3Note">Say this the first time you step onto someone else’s crash pad</span>
+              </div>
+              <div class="etiquette-phrase">
+                <span class="etiquette-phrase-ja" data-i18n="social.phrase4Ja">ありがとうございます</span>
+                <span class="etiquette-phrase-say" data-i18n="social.phrase4Say">ah-ree-gah-toh go-zai-mahs</span>
+                <span class="etiquette-phrase-en" data-i18n="social.phrase4En">Thank you</span>
+                <span class="etiquette-phrase-note" data-i18n="social.phrase4Note">Thank people when you leave their pads or finish sharing</span>
+              </div>
+            </div>
+          </figure>
+
+          <div class="etiquette-prose">
+            <p data-i18n="social.body">Say hello when you arrive. If you want to climb in the same area or on the same boulder, ask to session rather than assuming space is free. When you are about to use another person’s mat for the first time, say 「マットお借りします」 (mat-toh oh-kah-ree-shee-mahs) — “I’ll borrow your mat.” Be aware of turn-taking, noise, and how many pads are already in play.</p>
+          </div>
+        </section>
+
+        <section class="etiquette-section" id="trace">
+          <p class="etiquette-kicker" data-i18n="trace.kicker">Land</p>
+          <h2 data-i18n="trace.title">Leave No Trace</h2>
+          <p data-i18n="trace.intro">Pack out everything you bring in. Trash, tape scraps, food wrappers, cigarette butts, and forgotten gear all belong back in your bag — not under the boulder. Pack out other people’s trash too when you can.</p>
+
+          <figure class="etiquette-infographic" aria-labelledby="trace-infographic-title">
+            <figcaption id="trace-infographic-title" data-i18n="trace.infographicTitle">Leave nothing behind</figcaption>
+            <svg class="etiquette-svg" viewBox="0 0 720 200" role="img" aria-hidden="true">
+              <g transform="translate(40,28)">
+                <rect width="300" height="144" rx="14" fill="var(--danger-soft)" stroke="var(--danger-border)"/>
+                <text x="150" y="32" text-anchor="middle" class="svg-label" data-i18n="trace.badTitle">Do not leave</text>
+                <!-- Wrapper / trash bag -->
+                <path d="M52 88 l8 -22 h36 l8 22 v18 h-52 z" fill="var(--panel)" stroke="var(--danger-ink)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M60 66 q18 -10 36 0" fill="none" stroke="var(--danger-ink)" stroke-width="2" stroke-linecap="round"/>
+                <!-- Tape scrap -->
+                <rect x="128" y="72" width="40" height="14" rx="3" fill="var(--panel)" stroke="var(--danger-ink)" stroke-width="2" transform="rotate(-18 148 79)"/>
+                <path d="M132 78 h32" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" transform="rotate(-18 148 79)"/>
+                <!-- Cigarette butt -->
+                <g transform="translate(196,70)">
+                  <rect x="0" y="8" width="36" height="10" rx="2" fill="var(--panel)" stroke="var(--danger-ink)" stroke-width="2"/>
+                  <rect x="28" y="8" width="8" height="10" fill="var(--amber)" stroke="var(--danger-ink)" stroke-width="2"/>
+                  <!-- Smoke rising from the lit tip (left) -->
+                  <path d="M2 6 q-4 -6 -2 -12 M6 5 q-2 -7 2 -13" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+                <!-- Ground + ban -->
+                <path d="M40 120 h220" stroke="var(--line-strong)" stroke-width="2"/>
+                <circle cx="150" cy="78" r="46" fill="none" stroke="var(--danger-ink)" stroke-width="3" opacity="0.35"/>
+                <path d="M120 48 l60 60" stroke="var(--danger-ink)" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+                <text x="150" y="138" text-anchor="middle" class="svg-caption" data-i18n="trace.badBody">Trash · tape · wrappers · butts</text>
+              </g>
+              <g transform="translate(380,28)">
+                <rect width="300" height="144" rx="14" fill="var(--success-soft)" stroke="var(--success-border)"/>
+                <text x="150" y="32" text-anchor="middle" class="svg-label" data-i18n="trace.goodTitle">Pack it out</text>
+                <!-- Backpack -->
+                <rect x="118" y="70" width="64" height="48" rx="8" fill="var(--panel)" stroke="var(--success-ink)" stroke-width="2.5"/>
+                <path d="M130 70 v-12 q20 -10 40 0 v12" fill="none" stroke="var(--success-ink)" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="138" y="84" width="24" height="18" rx="3" fill="none" stroke="var(--success-ink)" stroke-width="2"/>
+                <!-- Trash item going into pack -->
+                <g transform="translate(198,58)">
+                  <path d="M0 18 l6 -14 h20 l6 14 v12 h-32 z" fill="var(--panel)" stroke="var(--success-ink)" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M8 4 q10 -6 20 0" fill="none" stroke="var(--success-ink)" stroke-width="1.8"/>
+                </g>
+                <path d="M190 78 q-12 8 -28 12" fill="none" stroke="var(--success-ink)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 3"/>
+                <path d="M168 86 l-6 4 8 2" fill="none" stroke="var(--success-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="150" y="138" text-anchor="middle" class="svg-caption" data-i18n="trace.goodBody">Everything returns with you</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="etiquette-prose">
+            <p data-i18n="trace.body">Follow Leave No Trace principles: stay on established approaches where they exist, keep noise down near houses and trails, and leave plants, soil, and wildlife undisturbed.</p>
+            <p data-i18n="trace.others">Do not leave other people’s garbage behind either. Even if the trash is not yours, do nature a favor and pack it out when you can. Leaving it for “someone else” only means it stays in the woods.</p>
+          </div>
+        </section>
+
+        <section class="etiquette-section" id="fire">
+          <p class="etiquette-kicker" data-i18n="fire.kicker">Safety</p>
+          <h2 data-i18n="fire.title">No smoking or open flames in dry seasons</h2>
+          <p data-i18n="fire.body">In autumn and other extremely dry periods, many forest and mountain areas become highly flammable. Avoid smoking and open flames at the crag. A single spark can destroy habitat, close access for years, and endanger people. Check local fire restrictions before you go, and treat dry-season bans as absolute.</p>
+
+          <figure class="etiquette-infographic etiquette-fire-banner" aria-labelledby="fire-infographic-title">
+            <figcaption id="fire-infographic-title" class="visually-hidden" data-i18n="fire.infographicTitle">Dry season fire caution</figcaption>
+            <div class="etiquette-fire-panel">
+              <svg class="etiquette-fire-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 8 C28 22 18 26 18 38 A14 14 0 0 0 46 38 C46 26 36 22 32 8 Z" fill="var(--amber)"/>
+                <path d="M32 28 C30 34 26 36 26 42 A6 6 0 0 0 38 42 C38 36 34 34 32 28 Z" fill="var(--warning-soft-strong)"/>
+              </svg>
+              <p data-i18n="fire.banner">Autumn dry season: no cigarettes, stoves, or open flame at many outdoor areas.</p>
+            </div>
+          </figure>
+        </section>
+
+        <footer class="etiquette-footer">
+          <a class="contribute" href="index.html" data-i18n="footer.back">Back to OpenTopo Japan</a>
+        </footer>
+      </article>
+    </main>
+
+    <script src="src/etiquette.js"></script>
+  </body>
+</html>

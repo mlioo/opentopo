@@ -1,0 +1,200 @@
+{
+  "id": "mitake",
+  "nameJa": "御岳ボルダー",
+  "nameEn": "Mitake Boulders",
+  "prefecture": "Tokyo",
+  "region": "Kanto",
+  "accessStatus": "open",
+  "season": [
+    "autumn",
+    "winter",
+    "spring",
+    "summer"
+  ],
+  "bestSeason": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "coordinates": {
+    "lat": 35.8017,
+    "lng": 139.1838
+  },
+  "approachMinutes": 10,
+  "trainFriendly": true,
+  "station": {
+    "nameEn": "Mitake Station",
+    "nameJa": "御嶽駅"
+  },
+  "matRentals": [
+    {
+      "nameEn": "maunga",
+      "nameJa": "maunga（マウンガ）",
+      "url": "https://www.maunga.jp/?mode=f2",
+      "notesEn": "Crash pad rentals at the Mitake main store, about a 1-minute walk from JR Mitake Station. Confirm hours and availability before visiting.",
+      "notesJa": "JR御嶽駅から徒歩約1分の御岳本店でクラッシュパッドをレンタルできます。利用前に営業時間と在庫を確認してください。"
+    }
+  ],
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Kanzanji parking lot",
+      "nameJa": "寒山寺駐車場",
+      "nameEn": "Kanzanji parking lot",
+      "type": "free",
+      "capacity": "",
+      "coordinates": {
+        "lat": 35.8027307,
+        "lng": 139.1949283
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/6Vcxq3BytHgn1Cgh7",
+      "notes": "Free public parking near Kanzanji. Confirm current availability before visiting.",
+      "notesEn": "Free public parking near Kanzanji. Confirm current availability before visiting.",
+      "notesJa": "寒山寺近くの無料駐車場。利用前に空き状況を確認してください。",
+      "warnings": [
+        "Parking can fill on busy weekends.",
+        "Do not park on narrow residential roads or block local access."
+      ],
+      "warningsEn": [
+        "Parking can fill on busy weekends.",
+        "Do not park on narrow residential roads or block local access."
+      ],
+      "warningsJa": [
+        "混雑する週末は満車になることがあります。",
+        "細い生活道路や地域の通行を妨げる駐車はしないでください。"
+      ]
+    },
+    {
+      "name": "Mitake Station area parking",
+      "type": "paid",
+      "capacity": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%B6%BD%E9%A7%85%20%E9%A7%90%E8%BB%8A%E5%A0%B4",
+      "notes": "Use public paid parking around Mitake Station when arriving by car.",
+      "warnings": [
+        "Parking is limited on busy weekends.",
+        "Do not park on narrow residential roads or block local access."
+      ],
+      "notesEn": "Use public paid parking around Mitake Station when arriving by car.",
+      "notesJa": "車で訪れる場合は、御岳駅周辺の公営有料駐車場を利用してください。",
+      "warningsEn": [
+        "Parking is limited on busy weekends.",
+        "Do not park on narrow residential roads or block local access."
+      ],
+      "warningsJa": [
+        "混雑する週末は駐車スペースが限られます。",
+        "細い生活道路や地域の通行を妨げる駐車はしないでください。"
+      ]
+    },
+    {
+      "name": "1-chome public parking lot",
+      "nameJa": "一丁目公衆トイレ駐車場",
+      "nameEn": "1-chome public parking lot",
+      "type": "forbidden",
+      "capacity": "",
+      "googleMapsUrl": "https://maps.app.goo.gl/A3RY893wtU5iEHXs7",
+      "notes": "Do not park here for bouldering. This lot is for short stops to use the washroom only.",
+      "notesEn": "Do not park here for bouldering. This lot is for short stops to use the washroom only.",
+      "notesJa": "ボルダリングでの駐車は禁止です。トイレ利用のための短時間駐車専用です。",
+      "warnings": [
+        "FORBIDDEN for bouldering parking.",
+        "Intended only for people stopping to use the washroom."
+      ],
+      "warningsEn": [
+        "FORBIDDEN for bouldering parking.",
+        "Intended only for people stopping to use the washroom."
+      ],
+      "warningsJa": [
+        "ボルダリングでの駐車は禁止です。",
+        "トイレ利用のための短時間駐車専用です。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "chert"
+  ],
+  "toilets": true,
+  "washrooms": [
+    {
+      "name": "Mitake Station toilet",
+      "coordinates": {
+        "lat": 35.8014,
+        "lng": 139.1825
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%B6%BD%E9%A7%85%20%E3%83%88%E3%82%A4%E3%83%AC",
+      "notes": "Station-area toilet. Confirm current opening and access conditions.",
+      "notesEn": "Station-area toilet. Confirm current opening and access conditions.",
+      "notesJa": "駅周辺のトイレ。開館時間や利用可否は最新情報を確認してください。"
+    }
+  ],
+  "styles": [
+    "steep",
+    "power",
+    "technical",
+    "arete",
+    "crimp"
+  ],
+  "gradeMin": "9級",
+  "gradeMax": "4段",
+  "problemCount": 117,
+  "map": {
+    "x": 66,
+    "y": 62
+  },
+  "updated": "2026-06-17",
+  "summary": "Polished riverside chert with powerful, technical climbing.",
+  "accessNote": "Approach is about 5–15 minutes depending on parking. Keep noise low, pack out trash, and respect seasonal river conditions.",
+  "rules": [
+    "No night climbing",
+    "Keep noise low",
+    "Pack out trash",
+    "Respect river conditions"
+  ],
+  "mapNotes": "Boulder map positions are approximate and should be field-checked.",
+  "boulders": [
+    "boulders/dead-end-boulder.json",
+    "boulders/ninja-iwa.json",
+    "boulders/mami-iwa.json",
+    "boulders/pinch-overhang.json",
+    "boulders/rocky-boulder.json",
+    "boulders/mitake-problem-list.json"
+  ],
+  "summaryEn": "Polished riverside chert with powerful, technical climbing.",
+  "summaryJa": "磨き込まれた河原のチャート。パワーと技術が求められるラインが多い。",
+  "guidebooks": [
+    {
+      "nameJa": "御岳ボルダリングエリアガイド",
+      "nameEn": "Mitake Bouldering Area Guide",
+      "publisher": "ダイホールド",
+      "notesEn": "Color bilingual topo covering Mitake problems, including lines added after the classic black book.",
+      "notesJa": "御岳の課題を全編カラー・日英併記で紹介するトポ。黒本以降の課題も掲載。",
+      "sellers": [
+        {
+          "nameJa": "Edge and Sofa",
+          "nameEn": "Edge and Sofa",
+          "purchaseUrl": "https://www.edgeandsofa.jp/fs/edgeandsofa/gd13163"
+        },
+        {
+          "nameJa": "グッぼる",
+          "nameEn": "Good Bouldering",
+          "purchaseUrl": "https://goodbouldering.com/?pid=122053979"
+        }
+      ]
+    }
+  ],
+  "accessNoteEn": "Approach is about 5–15 minutes depending on parking. Keep noise low, pack out trash, and respect seasonal river conditions.",
+  "accessNoteJa": "駐車場によりアプローチは約5〜15分。騒音に注意し、ゴミは持ち帰り、季節による河川状況にも配慮してください。",
+  "mapNotesEn": "Boulder map positions are approximate and should be field-checked.",
+  "mapNotesJa": "ボルダーの地図上の位置はおおよそのものです。現地で確認してください。",
+  "rulesEn": [
+    "No night climbing",
+    "Keep noise low",
+    "Pack out trash",
+    "Respect river conditions"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "騒音に注意",
+    "ゴミは持ち帰る",
+    "河川状況に配慮する"
+  ]
+}

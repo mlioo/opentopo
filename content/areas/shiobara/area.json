@@ -1,0 +1,148 @@
+{
+  "id": "shiobara",
+  "nameJa": "塩原ボルダー",
+  "nameEn": "Shiobara Boulders",
+  "prefecture": "Tochigi",
+  "region": "Kanto",
+  "accessStatus": "sensitive",
+  "season": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "bestSeason": [
+    "autumn",
+    "winter"
+  ],
+  "coordinates": {
+    "lat": 36.969031,
+    "lng": 139.83606
+  },
+  "approachMinutes": 3,
+  "trainFriendly": false,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Municipal Fukuto Free Parking Lot",
+      "type": "free",
+      "capacity": "",
+      "coordinates": {
+        "lat": 36.9672576,
+        "lng": 139.8368397
+      },
+      "googleMapsUrl": "https://www.google.com/maps/place/Municipal+Fukuto+Free+Parking+Lot./@36.9674335,139.8355261,18.18z/data=!4m12!1m5!3m4!2zMzbCsDU4JzA4LjUiTiAxMznCsDUwJzA5LjgiRQ!8m2!3d36.969031!4d139.83606!3m5!1s0x601f90137f25e6fb:0x612a856131408674!8m2!3d36.9672576!4d139.8368397!16s%2Fg%2F11df0pr69d!5m1!1e4?entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D",
+      "notes": "Main free parking for the boulders. If this lot is full, park at the Shiobara Visitor Center and walk to the boulders.",
+      "warnings": [
+        "Use only accepted parking.",
+        "Do not block roads, gates, or local access."
+      ],
+      "notesEn": "Main free parking for the boulders. If this lot is full, park at the Shiobara Visitor Center and walk to the boulders.",
+      "notesJa": "ボルダー用の主な無料駐車場。満車の場合は塩原ビジターセンターに駐車し、歩いてボルダーへ向かってください。",
+      "warningsEn": [
+        "Use only accepted parking.",
+        "Do not block roads, gates, or local access."
+      ],
+      "warningsJa": [
+        "指定の駐車場のみ利用してください。",
+        "道路、ゲート、地域の通行を妨げないでください。"
+      ]
+    },
+    {
+      "name": "Shiobara Visitor Center",
+      "type": "free",
+      "capacity": "",
+      "notes": "Overflow parking when the Municipal Fukuto lot is full. Walk from here to the boulders.",
+      "warnings": [
+        "Use only when the main lot is full.",
+        "Do not block roads, gates, or local access."
+      ],
+      "notesEn": "Overflow parking when the Municipal Fukuto lot is full. Walk from here to the boulders.",
+      "notesJa": "市町村福渡無料駐車場が満車のときのオーバーフロー駐車場。ここから歩いてボルダーへ向かいます。",
+      "warningsEn": [
+        "Use only when the main lot is full.",
+        "Do not block roads, gates, or local access."
+      ],
+      "warningsJa": [
+        "メイン駐車場が満車のときのみ利用してください。",
+        "道路、ゲート、地域の通行を妨げないでください。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "volcanic"
+  ],
+  "toilets": true,
+  "washrooms": [
+    {
+      "name": "Municipal Fukuto Parking Toilet",
+      "coordinates": {
+        "lat": 36.9678886,
+        "lng": 139.8365988
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/tzGfynpQSFVcpRhD9",
+      "notes": "Public toilet beside the Municipal Fukuto parking area. Confirm current opening and access conditions.",
+      "notesEn": "Public toilet beside the Municipal Fukuto parking area. Confirm current opening and access conditions.",
+      "notesJa": "市町村福渡駐車場横の公衆トイレ。開館時間や利用可否は最新情報を確認してください。"
+    }
+  ],
+  "styles": [
+    "slab",
+    "steep",
+    "power",
+    "technical",
+    "arete"
+  ],
+  "gradeMin": "7級",
+  "gradeMax": "5段",
+  "problemCount": 98,
+  "map": {
+    "x": 73,
+    "y": 42
+  },
+  "updated": "2026-06-08",
+  "summary": "Volcanic riverside rock with steep and technical problems.",
+  "accessNote": "Approach is under 5 minutes from parking. Confirm current access, accepted parking, and river conditions before visiting.",
+  "rules": [
+    "No night climbing",
+    "Confirm local access before visiting",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "boulders": [
+    "boulders/same-iwa.json",
+    "boulders/eroncho-iwa.json",
+    "boulders/suberidai.json",
+    "boulders/daikon-iwa.json",
+    "boulders/mizu-iwa.json",
+    "boulders/koukai-iwa.json",
+    "boulders/anapower-iwa.json",
+    "boulders/table-iwa.json",
+    "boulders/ashipura-mantle.json",
+    "boulders/boro-iwa.json",
+    "boulders/o-iwa.json",
+    "boulders/nodate-iwa.json",
+    "boulders/ko-iwa.json",
+    "boulders/karasu-iwa.json",
+    "boulders/sakura-iwa.json",
+    "boulders/saru-iwa.json"
+  ],
+  "summaryEn": "Volcanic riverside rock with steep and technical problems.",
+  "summaryJa": "急傾斜とテクニカルな課題が多い火山岩の河原エリア。",
+  "accessNoteEn": "Approach is under 5 minutes from parking. Confirm current access, accepted parking, and river conditions before visiting.",
+  "accessNoteJa": "駐車場からアプローチは5分未満。訪問前に最新のアクセス、指定駐車場、河川状況を確認してください。",
+  "rulesEn": [
+    "No night climbing",
+    "Confirm local access before visiting",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "訪問前に最新のアクセスを確認",
+    "指定の駐車場のみ利用",
+    "騒音に注意",
+    "ゴミは持ち帰る"
+  ]
+}

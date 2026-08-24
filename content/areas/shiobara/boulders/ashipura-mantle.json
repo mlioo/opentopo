@@ -1,0 +1,30 @@
+{
+  "id": "shiobara-ashipura-mantle",
+  "guideLetter": "I",
+  "nameJa": "足ぷらマントル",
+  "nameEn": "Ashipura Mantle",
+  "map": {
+    "x": 50.2,
+    "y": 50.8
+  },
+  "problems": [
+    {
+      "id": "shiobara-043",
+      "guideNumber": 43,
+      "nameJa": "足ぷらマントル",
+      "nameEn": "足ぷらマントル",
+      "grade": "1級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 1級",
+      "firstAscent": "菊山克弘"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.968967,
+    "lng": 139.836082
+  }
+}

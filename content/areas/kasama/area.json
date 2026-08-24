@@ -1,0 +1,93 @@
+{
+  "id": "kasama",
+  "nameJa": "笠間ボルダー",
+  "nameEn": "Kasama Boulders",
+  "prefecture": "Ibaraki",
+  "region": "Kanto",
+  "accessStatus": "sensitive",
+  "season": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "bestSeason": [
+    "autumn",
+    "winter"
+  ],
+  "coordinates": {
+    "lat": 36.38179112199416,
+    "lng": 140.26847360237366
+  },
+  "approachMinutes": 15,
+  "trainFriendly": true,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Kasama area parking",
+      "type": "unknown",
+      "capacity": "",
+      "googleMapsUrl": "https://maps.app.goo.gl/xaCHcUTUwUfXDWAw6",
+      "notes": "Parking details need local confirmation before publishing exact capacity or GPS.",
+      "notesEn": "Parking details need local confirmation before publishing exact capacity or GPS.",
+      "notesJa": "正確な収容台数やGPSを公開する前に、現地での駐車情報の確認が必要です。"
+    }
+  ],
+  "rockTypes": [
+    "granite"
+  ],
+  "toilets": false,
+  "styles": [
+    "slab",
+    "power",
+    "technical",
+    "crack",
+    "arete"
+  ],
+  "gradeMin": "10級",
+  "gradeMax": "2段",
+  "problemCount": 56,
+  "map": {
+    "x": 72,
+    "y": 57
+  },
+  "updated": "2026-06-17",
+  "summary": "Granite with classic slabs, mantles, cracks, and traverses.",
+  "accessNote": "Use accepted parking only and confirm current approach details locally before visiting.",
+  "rules": [
+    "NO OPEN FLAMES/CIGARETTES",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "boulders": [
+    "boulders/bench.json",
+    "boulders/way-of-gill.json",
+    "boulders/poko-iwa.json",
+    "boulders/love-touch.json",
+    "boulders/fan-iwa.json",
+    "boulders/simple-iwa.json",
+    "boulders/sekijin.json",
+    "boulders/hip-iwa.json",
+    "boulders/hop-iwa.json",
+    "boulders/etsuko-iwa.json",
+    "boulders/boss-iwa.json",
+    "boulders/sunshine.json",
+    "boulders/sango-iwa.json"
+  ],
+  "summaryEn": "Granite with classic slabs, mantles, cracks, and traverses.",
+  "summaryJa": "スラブ、マントル、クラック、トラバースが揃う花崗岩。",
+  "accessNoteEn": "Use accepted parking only and confirm current approach details locally before visiting.",
+  "accessNoteJa": "指定の駐車場のみを利用し、訪問前に現地で最新のアプローチ情報を確認してください。",
+  "rulesEn": [
+    "NO OPEN FLAMES/CIGARETTES",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "rulesJa": [
+    "火気・タバコ禁止",
+    "指定の駐車場のみ利用",
+    "騒音に注意",
+    "ゴミは持ち帰る"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "fan-iwa",
+  "nameJa": "扇岩",
+  "nameEn": "Fan Iwa",
+  "map": {
+    "x": 51,
+    "y": 42
+  },
+  "photos": [],
+  "problems": [
+    {
+      "id": "kasama-014-spark-kante",
+      "guideNumber": 14,
+      "nameJa": "スパークカンテ",
+      "nameEn": "Spark Kante",
+      "grade": "1級",
+      "style": "kante",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "扇岩"
+    },
+    {
+      "id": "kasama-015-spark-traverse",
+      "guideNumber": 15,
+      "nameJa": "スパークトラ",
+      "nameEn": "Spark Traverse",
+      "grade": "4級",
+      "style": "traverse",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "扇岩"
+    },
+    {
+      "id": "kasama-016-magic-finger",
+      "guideNumber": 16,
+      "nameJa": "マジックフィンガー",
+      "nameEn": "Magic Finger",
+      "grade": "3級",
+      "style": "technical",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "扇岩"
+    },
+    {
+      "id": "kasama-017-heartbeat-kante",
+      "guideNumber": 17,
+      "nameJa": "ハートビート・カンテ",
+      "nameEn": "Heartbeat Kante",
+      "grade": "2級",
+      "gradeRaw": "2級/5級",
+      "style": "kante",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "扇岩"
+    },
+    {
+      "id": "kasama-018-mantle",
+      "guideNumber": 18,
+      "nameJa": "マントル",
+      "nameEn": "Mantle",
+      "grade": "8級",
+      "style": "mantle",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "扇岩"
+    },
+    {
+      "id": "kasama-019-mantle",
+      "guideNumber": 19,
+      "nameJa": "マントル",
+      "nameEn": "Mantle",
+      "grade": "10級",
+      "style": "mantle",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "扇岩"
+    }
+  ]
+}

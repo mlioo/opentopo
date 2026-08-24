@@ -1,0 +1,336 @@
+{
+  "id": "shiobara-sakura-iwa",
+  "guideLetter": "O",
+  "nameJa": "桜岩",
+  "nameEn": "Sakura Iwa",
+  "map": {
+    "x": 52.4,
+    "y": 58.9
+  },
+  "problems": [
+    {
+      "id": "shiobara-084",
+      "guideNumber": 84,
+      "nameJa": "O25（オーツーファイブ）",
+      "nameEn": "O25（オーツーファイブ）",
+      "grade": "1段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "sakura-rock-1",
+      "line": [
+        [
+          14.1,
+          84.8
+        ],
+        [
+          14.4,
+          74.7
+        ],
+        [
+          16.4,
+          67.6
+        ],
+        [
+          21.4,
+          54.1
+        ],
+        [
+          25.4,
+          40.6
+        ],
+        [
+          34.3,
+          28.7
+        ],
+        [
+          36.8,
+          20.7
+        ],
+        [
+          39.1,
+          8.1
+        ]
+      ],
+      "gradeRaw": "SD 初段",
+      "firstAscent": "平嶋元",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-085",
+      "guideNumber": 85,
+      "nameJa": "match",
+      "nameEn": "match",
+      "grade": "1段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "sakura-rock-1",
+      "line": [
+        [
+          46.8,
+          66.9
+        ],
+        [
+          51.3,
+          55.7
+        ],
+        [
+          52.8,
+          47.7
+        ],
+        [
+          52.1,
+          29.7
+        ],
+        [
+          46.3,
+          20.7
+        ],
+        [
+          44.8,
+          17.2
+        ],
+        [
+          45.8,
+          11.6
+        ],
+        [
+          47.1,
+          7.6
+        ]
+      ],
+      "gradeRaw": "SD 初段",
+      "firstAscent": "堀江佳一",
+      "startHolds": [
+        [
+          44.4,
+          66.9,
+          4
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-086",
+      "guideNumber": 86,
+      "nameJa": "桜",
+      "nameEn": "桜",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "sakura-rock-1",
+      "line": [
+        [
+          62.6,
+          60.1
+        ],
+        [
+          67.5,
+          13
+        ]
+      ],
+      "firstAscent": "松澤保",
+      "restrictionNote": "",
+      "startHolds": []
+    },
+    {
+      "id": "shiobara-087",
+      "guideNumber": 87,
+      "nameJa": "落ち葉",
+      "nameEn": "落ち葉",
+      "grade": "1段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "sakura-rock-2",
+      "line": [
+        [
+          37.5,
+          81.1
+        ],
+        [
+          28.6,
+          60.7
+        ],
+        [
+          24.1,
+          57.3
+        ],
+        [
+          21,
+          50.2
+        ],
+        [
+          20.3,
+          41.2
+        ],
+        [
+          21,
+          30.2
+        ],
+        [
+          23.5,
+          21.8
+        ]
+      ],
+      "gradeRaw": "SD 初/二段",
+      "firstAscent": "平嶋元",
+      "startHolds": [
+        [
+          38.6,
+          80.7
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-088",
+      "guideNumber": 88,
+      "nameJa": "光る方へ",
+      "nameEn": "光る方へ",
+      "grade": "1級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "sakura-rock-2",
+      "line": [
+        [
+          51.8,
+          72.9
+        ],
+        [
+          50.8,
+          49
+        ],
+        [
+          45.8,
+          40.1
+        ],
+        [
+          42.6,
+          30
+        ],
+        [
+          43.3,
+          14.9
+        ],
+        [
+          45.2,
+          10.8
+        ]
+      ],
+      "firstAscent": "狐塚修平",
+      "startHolds": [
+        [
+          49.8,
+          71.2
+        ],
+        [
+          53.6,
+          74
+        ]
+      ],
+      "restrictedLines": [
+        [
+          [
+            64.9,
+            47.3
+          ],
+          [
+            63.2,
+            38.4
+          ],
+          [
+            59.4,
+            31.3
+          ],
+          [
+            54.3,
+            16.3
+          ],
+          [
+            53.9,
+            11.1
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-089",
+      "guideNumber": 89,
+      "nameJa": "座算簿",
+      "nameEn": "座算簿",
+      "grade": "5級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 5級",
+      "firstAscent": "狐塚修平"
+    },
+    {
+      "id": "shiobara-090",
+      "guideNumber": 90,
+      "nameJa": "クエアガン",
+      "nameEn": "クエアガン",
+      "grade": "3段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "sakura-rock-2",
+      "line": [
+        [
+          15.2,
+          70.6
+        ],
+        [
+          51.6,
+          72.7
+        ],
+        [
+          49.9,
+          46.4
+        ],
+        [
+          42.9,
+          28.8
+        ],
+        [
+          45.1,
+          10.7
+        ]
+      ],
+      "gradeRaw": "SD 三段+",
+      "firstAscent": "小山田大",
+      "startHolds": [
+        [
+          13.6,
+          70.3,
+          3
+        ]
+      ],
+      "restrictionNote": ""
+    }
+  ],
+  "photos": [
+    {
+      "id": "sakura-rock-1",
+      "src": "boulders/sakura-iwa/rock-1.jpg",
+      "caption": "Sakura-iwa photo 1.",
+      "width": 1024,
+      "height": 768,
+      "captionEn": "Sakura-iwa photo 1.",
+      "captionJa": "桜岩の写真1。"
+    },
+    {
+      "id": "sakura-rock-2",
+      "src": "boulders/sakura-iwa/rock-2.jpg",
+      "caption": "Sakura-iwa photo 2.",
+      "width": 1024,
+      "height": 768,
+      "captionEn": "Sakura-iwa photo 2.",
+      "captionJa": "桜岩の写真2。"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.968358,
+    "lng": 139.836291
+  }
+}

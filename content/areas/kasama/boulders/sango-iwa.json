@@ -1,0 +1,36 @@
+{
+  "id": "sango-iwa",
+  "nameJa": "珊瑚岩 / 陰陽石",
+  "nameEn": "Sango Iwa / Inyoseki",
+  "map": {
+    "x": 5,
+    "y": 92
+  },
+  "photos": [],
+  "problems": [
+    {
+      "id": "kasama-055-uruma",
+      "guideNumber": 55,
+      "nameJa": "うるま",
+      "nameEn": "Uruma",
+      "grade": "1段",
+      "gradeRaw": "初段 SD",
+      "style": "sit start",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "珊瑚岩"
+    },
+    {
+      "id": "kasama-056-jukai",
+      "guideNumber": 56,
+      "nameJa": "樹海",
+      "nameEn": "Jukai",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "boulder",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "珊瑚岩"
+    }
+  ]
+}

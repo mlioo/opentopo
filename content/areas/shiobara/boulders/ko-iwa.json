@@ -1,0 +1,30 @@
+{
+  "id": "shiobara-ko-iwa",
+  "guideLetter": "M",
+  "nameJa": "小岩（仮称）",
+  "nameEn": "Ko Iwa",
+  "map": {
+    "x": 49.7,
+    "y": 53.1
+  },
+  "problems": [
+    {
+      "id": "shiobara-077",
+      "guideNumber": 77,
+      "nameJa": "タキオン",
+      "nameEn": "タキオン",
+      "grade": "3段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "三段/四段",
+      "firstAscent": "倉上慶大"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.969258,
+    "lng": 139.835808
+  }
+}

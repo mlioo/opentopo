@@ -1,0 +1,214 @@
+{
+  "id": "yamadera",
+  "nameJa": "山寺",
+  "nameEn": "Yamadera",
+  "prefecture": "Yamagata",
+  "region": "Tohoku",
+  "accessStatus": "sensitive",
+  "season": [],
+  "bestSeason": [],
+  "coordinates": {
+    "lat": 38.292788,
+    "lng": 140.464582
+  },
+  "approachMinutes": null,
+  "trainFriendly": null,
+  "parking": "available",
+  "parkingLots": [
+    {
+      "name": "Yamadera Climbing Area Parking",
+      "type": "unknown",
+      "capacity": "",
+      "coordinates": {
+        "lat": 38.292788,
+        "lng": 140.464582
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/Tp3ZiaTtk4TGXKJQ6",
+      "notes": "Use the established public climbing-area parking. Check the official topo for current access instructions and notices.",
+      "notesEn": "Use the established public climbing-area parking. Check the official topo for current access instructions and notices.",
+      "notesJa": "公開されているクライミングエリア駐車場を利用してください。最新のアクセス方法と注意事項は公式トポで確認してください。",
+      "warnings": [
+        "Purchase the official topo before visiting.",
+        "Follow all current parking and access instructions in the official topo."
+      ],
+      "warningsEn": [
+        "Purchase the official topo before visiting.",
+        "Follow all current parking and access instructions in the official topo."
+      ],
+      "warningsJa": [
+        "訪問前に公式トポを購入してください。",
+        "公式トポに記載された最新の駐車・アクセス案内に従ってください。"
+      ]
+    }
+  ],
+  "rockTypes": [],
+  "toilets": null,
+  "styles": [],
+  "gradeMin": "",
+  "gradeMax": "",
+  "problemCount": 0,
+  "problemsPublished": false,
+  "updated": "2026-08-08",
+  "summary": "Official topo required before visiting; OpenTopo lists access info only.",
+  "summaryEn": "Official topo required before visiting; OpenTopo lists access info only.",
+  "summaryJa": "訪問前に公式トポの購入が必要。OpenTopo ではアクセス情報のみ掲載。",
+  "accessNote": "Buying the official Yamadera topo is required before visiting the climbing area. OpenTopo only provides public parking information and current area notices, and will not publish problem names, grades, photos, or lines for this area.",
+  "accessNoteEn": "Buying the official Yamadera topo is required before visiting the climbing area. OpenTopo only provides public parking information and current area notices, and will not publish problem names, grades, photos, or lines for this area.",
+  "accessNoteJa": "山寺のクライミングエリアを訪れる前に、公式トポの購入が必要です。OpenTopo では公開済みの駐車場情報とエリアの注意事項のみを掲載し、課題名、グレード、写真、ラインは公開しません。",
+  "rules": [
+    "Purchase the official topo before visiting",
+    "Follow every access rule and notice in the official topo",
+    "Use only the established climbing-area parking",
+    "No problems or lines are published on OpenTopo"
+  ],
+  "rulesEn": [
+    "Purchase the official topo before visiting",
+    "Follow every access rule and notice in the official topo",
+    "Use only the established climbing-area parking",
+    "No problems or lines are published on OpenTopo"
+  ],
+  "rulesJa": [
+    "訪問前に公式トポを購入する",
+    "公式トポに記載されたすべてのアクセスルールと注意事項に従う",
+    "指定されたクライミングエリア駐車場のみを利用する",
+    "OpenTopo では課題やラインを公開しない"
+  ],
+  "guidebooks": [
+    {
+      "nameJa": "山寺トポ",
+      "nameEn": "Yamadera Topo",
+      "required": true,
+      "notesEn": "Purchase the official topo before visiting Yamadera. The following gyms and local businesses sell it.",
+      "notesJa": "山寺を訪れる前に公式トポを購入してください。以下のクライミングジムおよび山寺の店舗で販売されています。",
+      "sellers": [
+        {
+          "regionJa": "東京都",
+          "regionEn": "Tokyo",
+          "name": "ロッキー新宿曙橋店",
+          "handle": "@jyuku_rocky",
+          "purchaseUrl": "https://www.instagram.com/jyuku_rocky/"
+        },
+        {
+          "regionJa": "東京都",
+          "regionEn": "Tokyo",
+          "name": "アンダーグランド",
+          "handle": "@underground_bouldering_gym",
+          "purchaseUrl": "https://www.instagram.com/underground_bouldering_gym/"
+        },
+        {
+          "regionJa": "埼玉県",
+          "regionEn": "Saitama",
+          "name": "クライミングジムペンギン",
+          "handle": "@penguinclimb",
+          "purchaseUrl": "https://www.instagram.com/penguinclimb/"
+        },
+        {
+          "regionJa": "栃木県",
+          "regionEn": "Tochigi",
+          "name": "クライミングジムアーク",
+          "handle": "@climbinggym_arc",
+          "purchaseUrl": "https://www.instagram.com/climbinggym_arc/"
+        },
+        {
+          "regionJa": "茨城県",
+          "regionEn": "Ibaraki",
+          "name": "ボルダリングジムボルテックス",
+          "handle": "@climb.vortex",
+          "purchaseUrl": "https://www.instagram.com/climb.vortex/"
+        },
+        {
+          "regionJa": "茨城県",
+          "regionEn": "Ibaraki",
+          "name": "アオロククライミング",
+          "handle": "@ao_roc.climbing",
+          "purchaseUrl": "https://www.instagram.com/ao_roc.climbing/"
+        },
+        {
+          "regionJa": "茨城県",
+          "regionEn": "Ibaraki",
+          "name": "水戸シティロックジムアヴュー",
+          "handle": "@310_avue",
+          "purchaseUrl": "https://www.instagram.com/310_avue/"
+        },
+        {
+          "regionJa": "新潟県",
+          "regionEn": "Niigata",
+          "name": "クラウドナインボルダリングジム",
+          "handle": "@cloudnine.boulderinggym",
+          "purchaseUrl": "https://www.instagram.com/cloudnine.boulderinggym/"
+        },
+        {
+          "regionJa": "新潟県",
+          "regionEn": "Niigata",
+          "name": "クライミングジムジェイプラス",
+          "handle": "@jplusclimbing",
+          "purchaseUrl": "https://www.instagram.com/jplusclimbing/"
+        },
+        {
+          "regionJa": "岩手県",
+          "regionEn": "Iwate",
+          "name": "クラムポンクライミング",
+          "handle": "@clambon.climbing",
+          "purchaseUrl": "https://www.instagram.com/clambon.climbing/"
+        },
+        {
+          "regionJa": "秋田県",
+          "regionEn": "Akita",
+          "name": "トドクライミング",
+          "handle": "@todoclimbing",
+          "purchaseUrl": "https://www.instagram.com/todoclimbing/"
+        },
+        {
+          "regionJa": "宮城県",
+          "regionEn": "Miyagi",
+          "name": "クライミングジムコーティ",
+          "handle": "@kotihclimbing",
+          "purchaseUrl": "https://www.instagram.com/kotihclimbing/"
+        },
+        {
+          "regionJa": "宮城県",
+          "regionEn": "Miyagi",
+          "name": "クライミングジムビーナッツ仙台店",
+          "handle": "@bnuts_climbing",
+          "purchaseUrl": "https://www.instagram.com/bnuts_climbing/"
+        },
+        {
+          "regionJa": "宮城県",
+          "regionEn": "Miyagi",
+          "name": "クライミングジムビーナッツ古川店",
+          "handle": "@bnutsosakifurukawa",
+          "purchaseUrl": "https://www.instagram.com/bnutsosakifurukawa/"
+        },
+        {
+          "regionJa": "宮城県",
+          "regionEn": "Miyagi",
+          "name": "クライミングジム ボルズ",
+          "handle": "@bolz_climb",
+          "purchaseUrl": "https://www.instagram.com/bolz_climb/"
+        },
+        {
+          "regionJa": "山形県",
+          "regionEn": "Yamagata",
+          "name": "ペトリコールボルダリング",
+          "handle": "@petrichor_bouldering",
+          "purchaseUrl": "https://www.instagram.com/petrichor_bouldering/"
+        },
+        {
+          "regionJa": "山形県（山寺）",
+          "regionEn": "Yamadera, Yamagata",
+          "name": "endo yamadera",
+          "handle": "@endo_yamadera",
+          "purchaseUrl": "https://www.instagram.com/endo_yamadera/"
+        },
+        {
+          "regionJa": "山形県（山寺）",
+          "regionEn": "Yamadera, Yamagata",
+          "name": "ふもとや",
+          "handle": "@fumotoya_yamadera",
+          "purchaseUrl": "https://www.instagram.com/fumotoya_yamadera/"
+        }
+      ]
+    }
+  ],
+  "boulders": []
+}

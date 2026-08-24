@@ -1,0 +1,67 @@
+{
+  "id": "hop-iwa",
+  "nameJa": "ホップ岩",
+  "nameEn": "Hop Iwa",
+  "map": {
+    "x": 66,
+    "y": 76
+  },
+  "photos": [],
+  "problems": [
+    {
+      "id": "kasama-044-dangobu",
+      "guideNumber": 44,
+      "nameJa": "ダンゴブ",
+      "nameEn": "Dangobu",
+      "grade": "4級",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ホップ岩"
+    },
+    {
+      "id": "kasama-045-hop-mantle",
+      "guideNumber": 45,
+      "nameJa": "ホップマントル",
+      "nameEn": "Hop Mantle",
+      "grade": "6級",
+      "style": "mantle",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ホップ岩"
+    },
+    {
+      "id": "kasama-046-yoisho",
+      "guideNumber": 46,
+      "nameJa": "ヨイショ",
+      "nameEn": "Yoisho",
+      "grade": "9級",
+      "style": "boulder",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ホップ岩"
+    },
+    {
+      "id": "kasama-047-sunao",
+      "guideNumber": 47,
+      "nameJa": "素直",
+      "nameEn": "Sunao",
+      "grade": "8級",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ホップ岩"
+    },
+    {
+      "id": "kasama-048-kon",
+      "guideNumber": 48,
+      "nameJa": "昆",
+      "nameEn": "Kon",
+      "grade": "6級",
+      "style": "crack",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ホップ岩"
+    }
+  ]
+}

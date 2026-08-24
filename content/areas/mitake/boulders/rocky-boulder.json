@@ -1,0 +1,44 @@
+{
+  "id": "rocky-boulder",
+  "nameJa": "ロッキーボルダー",
+  "nameEn": "Rocky Boulder",
+  "photos": [
+    {
+      "id": "rocky-boulder-1",
+      "src": "boulders/rocky-boulder/rocky-boulder-1.jpg",
+      "caption": "Rocky Boulder photo 1.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Rocky Boulder photo 1.",
+      "captionJa": "ロッキーボルダーの写真1。"
+    },
+    {
+      "id": "rocky-boulder-2",
+      "src": "boulders/rocky-boulder/rocky-boulder-2.jpg",
+      "caption": "Rocky Boulder photo 2.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Rocky Boulder photo 2.",
+      "captionJa": "ロッキーボルダーの写真2。"
+    },
+    {
+      "id": "rocky-boulder-3",
+      "src": "boulders/rocky-boulder/rocky-boulder-3.jpg",
+      "caption": "Rocky Boulder photo 3.",
+      "width": 1200,
+      "height": 675,
+      "captionEn": "Rocky Boulder photo 3.",
+      "captionJa": "ロッキーボルダーの写真3。"
+    },
+    {
+      "id": "rocky-boulder-4",
+      "src": "boulders/rocky-boulder/rocky-boulder-4.jpg",
+      "caption": "Rocky Boulder photo 4.",
+      "width": 1200,
+      "height": 675,
+      "captionEn": "Rocky Boulder photo 4.",
+      "captionJa": "ロッキーボルダーの写真4。"
+    }
+  ],
+  "problems": []
+}

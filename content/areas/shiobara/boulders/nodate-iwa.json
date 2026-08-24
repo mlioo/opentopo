@@ -1,0 +1,432 @@
+{
+  "id": "shiobara-nodate-iwa",
+  "guideLetter": "L",
+  "nameJa": "野立岩",
+  "nameEn": "Nodate Iwa",
+  "map": {
+    "x": 50.6,
+    "y": 53.2
+  },
+  "problems": [
+    {
+      "id": "shiobara-053",
+      "guideNumber": 53,
+      "nameJa": "ハイドランジア",
+      "nameEn": "ハイドランジア",
+      "grade": "5段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 五段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-054",
+      "guideNumber": 54,
+      "nameJa": "ハイドラ",
+      "nameEn": "ハイドラ",
+      "grade": "4段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "四/四段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-055",
+      "guideNumber": 55,
+      "nameJa": "ヒドラ",
+      "nameEn": "ヒドラ",
+      "grade": "4段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "四/五段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-056",
+      "guideNumber": 56,
+      "nameJa": "カランバ",
+      "nameEn": "カランバ",
+      "grade": "3段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 三/四段-",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-057",
+      "guideNumber": 57,
+      "nameJa": "UMA（ユーマ）",
+      "nameEn": "UMA（ユーマ）",
+      "grade": "4段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 四/五段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-058",
+      "guideNumber": 58,
+      "nameJa": "バベル",
+      "nameEn": "バベル",
+      "grade": "5段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "五/五段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-059",
+      "guideNumber": 59,
+      "nameJa": "カタルシス",
+      "nameEn": "カタルシス",
+      "grade": "4段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "四段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-060",
+      "guideNumber": 60,
+      "nameJa": "アイワイス",
+      "nameEn": "アイワイス",
+      "grade": "2段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "二段-",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-061",
+      "guideNumber": 61,
+      "nameJa": "オモルグス",
+      "nameEn": "オモルグス",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "初段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-062",
+      "guideNumber": 62,
+      "nameJa": "オモルグスSD",
+      "nameEn": "オモルグスSD",
+      "grade": "4段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 四段",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-063",
+      "guideNumber": 63,
+      "nameJa": "オモルリス",
+      "nameEn": "オモルリス",
+      "grade": "3段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 三段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-064",
+      "guideNumber": 64,
+      "nameJa": "マンドラゴラ",
+      "nameEn": "マンドラゴラ",
+      "grade": "5段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 五段-",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-065",
+      "guideNumber": 65,
+      "nameJa": "ニブリス",
+      "nameEn": "ニブリス",
+      "grade": "2段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "二段/三段",
+      "firstAscent": "保科宏太郎"
+    },
+    {
+      "id": "shiobara-066",
+      "guideNumber": 66,
+      "nameJa": "Long Day",
+      "nameEn": "Long Day",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "初段",
+      "firstAscent": "ジェイン・キール"
+    },
+    {
+      "id": "shiobara-067",
+      "guideNumber": 67,
+      "nameJa": "Never More",
+      "nameEn": "Never More",
+      "grade": "2段+",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "nodate-main",
+      "line": [
+        [
+          27.4,
+          75.2
+        ],
+        [
+          30,
+          46.9
+        ],
+        [
+          35,
+          39.6
+        ],
+        [
+          38.7,
+          35.5
+        ],
+        [
+          44.4,
+          30.4
+        ],
+        [
+          45.8,
+          27.8
+        ]
+      ],
+      "gradeRaw": "二段+",
+      "firstAscent": "ジェイン・キール",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-068",
+      "guideNumber": 68,
+      "nameJa": "野立岩正面",
+      "nameEn": "野立岩正面",
+      "grade": "",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "nodate-main",
+      "line": [
+        [
+          78,
+          72.1
+        ],
+        [
+          78.2,
+          68.2
+        ],
+        [
+          74.9,
+          63.8
+        ],
+        [
+          69.6,
+          62
+        ],
+        [
+          62.2,
+          61.5
+        ],
+        [
+          61.7,
+          56.6
+        ],
+        [
+          62.1,
+          50.6
+        ],
+        [
+          62.4,
+          45
+        ],
+        [
+          66.1,
+          40.7
+        ],
+        [
+          65.8,
+          35.1
+        ],
+        [
+          65.6,
+          29.6
+        ]
+      ],
+      "gradeRaw": "不明",
+      "firstAscent": "大原秋彦",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-069",
+      "guideNumber": 69,
+      "nameJa": "ブリ",
+      "nameEn": "ブリ",
+      "grade": "4段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 四段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-070",
+      "guideNumber": 70,
+      "nameJa": "沙羅",
+      "nameEn": "沙羅",
+      "grade": "2段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 二段/三段",
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-071",
+      "guideNumber": 71,
+      "nameJa": "スラブ",
+      "nameEn": "スラブ",
+      "grade": "5級",
+      "style": "slab",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-072",
+      "guideNumber": 72,
+      "nameJa": "スラブ",
+      "nameEn": "スラブ",
+      "grade": "6級",
+      "style": "slab",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-073",
+      "guideNumber": 73,
+      "nameJa": "スラブ",
+      "nameEn": "スラブ",
+      "grade": "7級",
+      "style": "slab",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-074",
+      "guideNumber": 74,
+      "nameJa": "野立たか",
+      "nameEn": "野立たか",
+      "grade": "2級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-075",
+      "guideNumber": 75,
+      "nameJa": "野立のこころ",
+      "nameEn": "野立のこころ",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-076",
+      "guideNumber": 76,
+      "nameJa": "蜉蝣",
+      "nameEn": "蜉蝣",
+      "grade": "2段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 二段",
+      "firstAscent": "倉上慶大"
+    },
+    {
+      "id": "shiobara-097",
+      "guideNumber": 97,
+      "nameJa": "Birth of the Cool",
+      "nameEn": "Birth of the Cool",
+      "grade": "5段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "五段",
+      "firstAscent": "村井隆一"
+    },
+    {
+      "id": "shiobara-098",
+      "guideNumber": 98,
+      "nameJa": "ユミル",
+      "nameEn": "ユミル",
+      "grade": "4段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "四/五段",
+      "firstAscent": "村井隆一"
+    }
+  ],
+  "photos": [
+    {
+      "id": "nodate-main",
+      "src": "boulders/nodate-iwa/main.jpg",
+      "caption": "Nodate-iwa main face.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Nodate-iwa main face.",
+      "captionJa": "野立岩の正面。"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.968789,
+    "lng": 139.836117
+  }
+}

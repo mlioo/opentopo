@@ -1,0 +1,169 @@
+{
+  "id": "ryozen",
+  "nameJa": "霊山ボルダーランド",
+  "nameEn": "Ryozen Boulderland",
+  "prefecture": "Fukushima",
+  "region": "Tohoku",
+  "coordinates": {
+    "lat": 37.775371,
+    "lng": 140.674497
+  },
+  "accessStatus": "sensitive",
+  "season": [
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "bestSeason": [
+    "spring",
+    "autumn"
+  ],
+  "approachMinutes": 20,
+  "trainFriendly": false,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Ryozen trailhead parking",
+      "type": "limited",
+      "capacity": 20,
+      "coordinates": {
+        "lat": 37.774999,
+        "lng": 140.669237
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/QsRBu23pqMPqb87e9",
+      "notes": "Roughly 20 parking spaces near the trailhead. Confirm current parking and access locally before visiting.",
+      "warnings": [
+        "Do not block roads or local access."
+      ],
+      "notesEn": "Roughly 20 parking spaces near the trailhead. Confirm current parking and access locally before visiting.",
+      "notesJa": "登山口付近に約20台分の駐車スペース。訪問前に現地で最新の駐車・アクセスを確認してください。",
+      "warningsEn": [
+        "Do not block roads or local access."
+      ],
+      "warningsJa": [
+        "道路や地域の通行を妨げないでください。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "granite"
+  ],
+  "toilets": true,
+  "styles": [
+    "boulder",
+    "sit start",
+    "slab",
+    "crack"
+  ],
+  "gradeMin": "8級",
+  "gradeMax": "2段",
+  "updated": "2026-08-08",
+  "summary": "Mountain granite on a local R grading scale, with slabs and cracks.",
+  "accessNote": "Roughly 20-minute walk from the trailhead. Temporary public toilets near the Ryozen ruins. Confirm current access and facilities before visiting.",
+  "rules": [
+    "No night climbing",
+    "No pets allowed",
+    "Confirm current access before visiting",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "boulders": [
+    "boulders/ryozen-representative-problems.json"
+  ],
+  "summaryEn": "Mountain granite on a local R grading scale, with slabs and cracks.",
+  "summaryJa": "独自のRグレードを使う山岳花崗岩。スラブとクラックが中心。",
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "ペット同伴禁止",
+    "訪問前に最新のアクセスを確認",
+    "指定の駐車場のみ利用",
+    "騒音に注意",
+    "ゴミは持ち帰る"
+  ],
+  "rulesEn": [
+    "No night climbing",
+    "No pets allowed",
+    "Confirm current access before visiting",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "guidebooks": [
+    {
+      "nameJa": "霊山ボルダーランド トポ",
+      "nameEn": "Ryozen Boulderland Topo",
+      "publisher": "Ryozen BoulderLand Project",
+      "purchaseUrl": "https://lowryclimber.wixsite.com/ryozen-boulderland/topo",
+      "notesEn": "¥2,000. Buy at local lodging near Ryozen, or ask one of the shops and gyms below. Seller list from the official topo page.",
+      "notesJa": "価格2,000円。現地の宿泊施設、または下記のショップ・クライミングジムで購入・お問い合わせください。販売場所は公式トポページに基づきます。",
+      "sellers": [
+        {
+          "regionJa": "福島県",
+          "regionEn": "Fukushima",
+          "name": "道の駅 伊達の郷りょうぜん",
+          "handle": "024-5873-4880",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%90%20%E4%BC%8A%E9%81%94%E3%81%AE%E9%83%B7%E3%82%8A%E3%82%87%E3%81%86%E3%81%9C%E3%82%93%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E4%BC%8A%E9%81%94%E5%B8%82%E9%9C%8A%E5%B1%B1%E7%94%BA%E4%B8%8B%E5%B0%8F%E5%9B%BD%E5%AD%97%E6%A1%9C%E7%94%BA3-1"
+        },
+        {
+          "regionJa": "福島県",
+          "regionEn": "Fukushima",
+          "name": "りょうぜん紅彩館",
+          "handle": "024-589-2233",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%8A%E3%82%87%E3%81%86%E3%81%9C%E3%82%93%E7%B4%85%E5%BD%A9%E9%A4%A8%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E4%BC%8A%E9%81%94%E5%B8%82%E9%9C%8A%E5%B1%B1%E7%94%BA%E7%9F%B3%E7%94%B0%E5%AD%97%E5%AE%9D%E5%8F%B8%E6%B2%A29-1"
+        },
+        {
+          "regionJa": "福島県",
+          "regionEn": "Fukushima",
+          "name": "りょうぜん里山がっこう",
+          "handle": "024-587-1032",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%8A%E3%82%87%E3%81%86%E3%81%9C%E3%82%93%E9%87%8C%E5%B1%B1%E3%81%8C%E3%81%A3%E3%81%93%E3%81%86%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E4%BC%8A%E9%81%94%E5%B8%82%E9%9C%8A%E5%B1%B1%E7%94%BA%E5%A4%A7%E7%9F%B3%E7%B4%B0%E5%80%8917"
+        },
+        {
+          "regionJa": "宮城県",
+          "regionEn": "Miyagi",
+          "name": "B'nuts",
+          "handle": "022-216-1015",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=B%27nuts%20%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E5%9B%BD%E5%88%86%E7%94%BA3-3-5"
+        },
+        {
+          "regionJa": "宮城県",
+          "regionEn": "Miyagi",
+          "name": "moment",
+          "handle": "022-348-8830",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=moment%20%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E6%B3%89%E5%8C%BA%E5%B0%86%E7%9B%A33%E4%B8%81%E7%9B%AE2-18"
+        },
+        {
+          "regionJa": "宮城県",
+          "regionEn": "Miyagi",
+          "name": "コーティ",
+          "handle": "070-5322-4919",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%BC%E3%83%86%E3%82%A3%20%E5%AE%AE%E5%9F%8E%E7%9C%8C%E5%90%8D%E5%8F%96%E5%B8%82%E6%9C%AC%E9%83%B7%E5%AD%97%E7%84%BC%E9%87%8E92-1"
+        },
+        {
+          "regionJa": "福島県",
+          "regionEn": "Fukushima",
+          "name": "Diveres Rock Climbing",
+          "handle": "024-546-8822",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=Diveres%20Rock%20Climbing%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E7%A6%8F%E5%B3%B6%E5%B8%82%E5%A4%AA%E5%B9%B3%E5%AF%BA%E5%AD%97%E4%B8%80%E6%9C%AC%E6%9F%B373-2"
+        },
+        {
+          "regionJa": "福島県",
+          "regionEn": "Fukushima",
+          "name": "TRAIL ROCK",
+          "handle": "024-901-9588",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=TRAIL%20ROCK%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E9%83%A1%E5%B1%B1%E5%B8%82%E8%8B%A5%E8%91%89%E7%94%BA5-22"
+        },
+        {
+          "regionJa": "福島県",
+          "regionEn": "Fukushima",
+          "name": "NANASHINO",
+          "handle": "024-983-4662",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=NANASHINO%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E9%83%A1%E5%B1%B1%E5%B8%82%E5%A4%A7%E6%A7%BB%E7%94%BA%E5%AD%97%E5%B0%8F%E5%89%B2%E6%9E%971"
+        }
+      ]
+    }
+  ],
+  "accessNoteEn": "Roughly 20-minute walk from the trailhead. Temporary public toilets near the Ryozen ruins. Confirm current access and facilities before visiting.",
+  "accessNoteJa": "登山口から徒歩約20分。霊山跡付近に仮設の公衆トイレあり。訪問前に最新のアクセスと設備を確認してください。"
+}

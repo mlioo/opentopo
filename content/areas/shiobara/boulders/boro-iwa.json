@@ -1,0 +1,72 @@
+{
+  "id": "shiobara-boro-iwa",
+  "guideLetter": "J",
+  "nameJa": "ボロ岩",
+  "nameEn": "Boro Iwa",
+  "map": {
+    "x": 52,
+    "y": 53.4
+  },
+  "problems": [
+    {
+      "id": "shiobara-044",
+      "guideNumber": 44,
+      "nameJa": "ボロ",
+      "nameEn": "ボロ",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "boro-main",
+      "line": [
+        [
+          52.2,
+          54
+        ],
+        [
+          54.2,
+          14
+        ]
+      ],
+      "firstAscent": "菊山克弘",
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-boro-iwa-2",
+      "nameJa": "ボロSD",
+      "nameEn": "ボロSD",
+      "grade": "1級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "boro-main",
+      "line": [
+        [
+          51.2,
+          70.1
+        ],
+        [
+          53.9,
+          13.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ],
+  "photos": [
+    {
+      "id": "boro-main",
+      "src": "boulders/boro-iwa/main.jpg",
+      "caption": "Boro-iwa main face.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Boro-iwa main face.",
+      "captionJa": "ボロ岩の正面。"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.968774,
+    "lng": 139.836248
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "sunshine",
+  "nameJa": "サン・シャイン",
+  "nameEn": "Sunshine",
+  "map": {
+    "x": 25,
+    "y": 86
+  },
+  "photos": [],
+  "problems": [
+    {
+      "id": "kasama-053-sunshine",
+      "guideNumber": 53,
+      "nameJa": "サンシャイン",
+      "nameEn": "Sunshine",
+      "grade": "2段",
+      "gradeRaw": "二段",
+      "style": "boulder",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "サン・シャイン"
+    }
+  ]
+}

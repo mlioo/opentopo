@@ -1,0 +1,34 @@
+{
+  "id": "etsuko-iwa",
+  "nameJa": "恵津子岩",
+  "nameEn": "Etsuko Iwa",
+  "map": {
+    "x": 20,
+    "y": 45
+  },
+  "photos": [],
+  "problems": [
+    {
+      "id": "kasama-049-kante",
+      "guideNumber": 49,
+      "nameJa": "カンテ",
+      "nameEn": "Kante",
+      "grade": "5級",
+      "style": "kante",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "恵津子岩"
+    },
+    {
+      "id": "kasama-050-etsuko-no-xxxxx",
+      "guideNumber": 50,
+      "nameJa": "恵津子のXXXXX",
+      "nameEn": "Etsuko no XXXXX",
+      "grade": "5級",
+      "style": "kante",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "恵津子岩"
+    }
+  ]
+}

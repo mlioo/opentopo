@@ -1,0 +1,117 @@
+{
+  "id": "sekijin",
+  "nameJa": "石器人岩",
+  "nameEn": "Sekijin",
+  "map": {
+    "x": 78,
+    "y": 39
+  },
+  "photos": [
+    {
+      "id": "sekijin-main",
+      "src": "boulders/sekijin/main.jpg",
+      "caption": "Sekijin photo.",
+      "width": 1200,
+      "height": 675,
+      "captionEn": "Sekijin photo.",
+      "captionJa": "石人の写真。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-027-sekijin-slab-left",
+      "guideNumber": 27,
+      "nameJa": "石器人スラブ左",
+      "nameEn": "Sekijin Slab Left",
+      "grade": "6級",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    },
+    {
+      "id": "kasama-028-sekijin-slab-center",
+      "guideNumber": 28,
+      "nameJa": "石器人スラブ中央",
+      "nameEn": "Sekijin Slab Center",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    },
+    {
+      "id": "kasama-029-sekijin-slab-right",
+      "guideNumber": 29,
+      "nameJa": "石器人スラブ右",
+      "nameEn": "Sekijin Slab Right",
+      "grade": "9級",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    },
+    {
+      "id": "kasama-030-jump-club",
+      "guideNumber": 30,
+      "nameJa": "ジャンプ倶楽部",
+      "nameEn": "Jump Club",
+      "grade": "5級",
+      "style": "jump",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    },
+    {
+      "id": "kasama-031-washington-club",
+      "guideNumber": 31,
+      "nameJa": "ワシントン倶楽部",
+      "nameEn": "Washington Club",
+      "grade": "2級",
+      "style": "technical",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    },
+    {
+      "id": "kasama-032-boston-club",
+      "guideNumber": 32,
+      "nameJa": "ボストン倶楽部",
+      "nameEn": "Boston Club",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "technical",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    },
+    {
+      "id": "kasama-033-hangman",
+      "guideNumber": 33,
+      "nameJa": "ハングマン",
+      "nameEn": "Hangman",
+      "grade": "2級",
+      "style": "mantle",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    },
+    {
+      "id": "kasama-034-q-ban",
+      "guideNumber": 34,
+      "nameJa": "Q番",
+      "nameEn": "Q Ban",
+      "grade": "2段",
+      "gradeRaw": "SD 二段",
+      "style": "sit start",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "石器人岩"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.38189012,
+    "lng": 140.2688096
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "shimonita",
+  "nameJa": "下仁田ボルダー",
+  "nameEn": "Shimonita Boulders",
+  "prefecture": "Gunma",
+  "region": "Kanto",
+  "coordinates": {
+    "lat": 36.219388506411285,
+    "lng": 138.79841999648505
+  },
+  "accessStatus": "sensitive",
+  "season": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "bestSeason": [
+    "winter",
+    "spring"
+  ],
+  "approachMinutes": 5,
+  "trainFriendly": false,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "下仁田ボルダー parking",
+      "type": "limited",
+      "capacity": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E4%BB%81%E7%94%B0%E3%83%9C%E3%83%AB%E3%83%80%E3%83%BC",
+      "notes": "Parking and current access should be confirmed locally before visiting.",
+      "warnings": [
+        "Use accepted parking only.",
+        "Do not block roads or local access."
+      ],
+      "notesEn": "Parking and current access should be confirmed locally before visiting.",
+      "notesJa": "訪問前に現地で駐車場と最新のアクセスを確認してください。",
+      "warningsEn": [
+        "Use accepted parking only.",
+        "Do not block roads or local access."
+      ],
+      "warningsJa": [
+        "指定の駐車場のみ利用してください。",
+        "道路や地域の通行を妨げないでください。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "sedimentary"
+  ],
+  "toilets": false,
+  "styles": [
+    "slab",
+    "power",
+    "technical",
+    "crack"
+  ],
+  "gradeMin": "8級",
+  "gradeMax": "2段",
+  "problemCount": 9,
+  "updated": "2026-06-30",
+  "summary": "Sedimentary blocs with cracks, technical faces, and powerful lines.",
+  "accessNote": "Confirm parking, road conditions, and current local access before visiting.",
+  "rules": [
+    "No night climbing",
+    "Confirm local access before visiting",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "boulders": [
+    "boulders/shimonita-problem-list.json"
+  ],
+  "summaryEn": "Sedimentary blocs with cracks, technical faces, and powerful lines.",
+  "summaryJa": "クラックやテクニカルなフェイス、パワフルなラインがある堆積岩。",
+  "guidebooks": [
+    {
+      "nameJa": "日本ボルダリングエリア 上",
+      "nameEn": "Japan Bouldering Areas Vol. 1",
+      "publisher": "山と渓谷社",
+      "purchaseUrl": "https://www.amazon.co.jp/%E6%97%A5%E6%9C%AC%E3%83%9C%E3%83%AB%E3%83%80%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%A8%E3%83%AA%E3%82%A2-%E4%B8%8A-%E5%8C%97%E5%B1%B1%E7%9C%9F/dp/4635160165",
+      "notesEn": "The main printed topo covering this area.",
+      "notesJa": "このエリアを掲載している主な紙のトポ。"
+    }
+  ],
+  "accessNoteEn": "Confirm parking, road conditions, and current local access before visiting.",
+  "accessNoteJa": "訪問前に駐車場、道路状況、最新のアクセスを確認してください。",
+  "rulesEn": [
+    "No night climbing",
+    "Confirm local access before visiting",
+    "Use accepted parking only",
+    "Keep noise low",
+    "Pack out trash"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "訪問前に最新のアクセスを確認",
+    "指定の駐車場のみ利用",
+    "騒音に注意",
+    "ゴミは持ち帰る"
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenTopo Japan Editor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body class="editor-page">
+    <header class="hero editor-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OpenTopo Japan</p>
+        <h1>Topo line editor</h1>
+        <p class="lede">Edit one boulder at a time and copy its JSON into a pull request.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="secondary-action" href="index.html">Back to areas</a>
+      </div>
+    </header>
+
+    <main class="editor-shell" id="editorApp"></main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="src/editor.js"></script>
+  </body>
+</html>

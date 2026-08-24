@@ -1,0 +1,104 @@
+{
+  "id": "mitsumine",
+  "nameJa": "三峰ボルダー",
+  "nameEn": "Mitsumine Boulders",
+  "prefecture": "Saitama",
+  "region": "Kanto",
+  "coordinates": {
+    "lat": 35.949004,
+    "lng": 138.969842
+  },
+  "accessStatus": "sensitive",
+  "season": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "bestSeason": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "approachMinutes": 15,
+  "trainFriendly": false,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "三峰ボルダー parking",
+      "type": "limited",
+      "capacity": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%B3%B0%E3%83%9C%E3%83%AB%E3%83%80%E3%83%BC",
+      "notes": "Parking and current access should be confirmed locally before visiting.",
+      "warnings": [
+        "Use accepted parking only.",
+        "River conditions and landings can change."
+      ],
+      "notesEn": "Parking and current access should be confirmed locally before visiting.",
+      "notesJa": "訪問前に現地で駐車場と最新のアクセスを確認してください。",
+      "warningsEn": [
+        "Use accepted parking only.",
+        "River conditions and landings can change."
+      ],
+      "warningsJa": [
+        "指定の駐車場のみ利用してください。",
+        "河川状況やランディングは変化することがあります。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "chert",
+    "limestone"
+  ],
+  "toilets": false,
+  "styles": [
+    "slab",
+    "steep",
+    "power",
+    "technical",
+    "arete"
+  ],
+  "gradeMin": "9級",
+  "gradeMax": "4段",
+  "problemCount": 85,
+  "updated": "2026-06-30",
+  "summary": "Riverside chert and limestone with a wide mix of slabs and steep problems.",
+  "accessNote": "Confirm parking, river conditions, and current local access before visiting.",
+  "rules": [
+    "No night climbing",
+    "Confirm local access before visiting",
+    "Use accepted parking only",
+    "Check river levels before climbing",
+    "Pack out trash"
+  ],
+  "boulders": [
+    "boulders/mitsumine-problem-list.json"
+  ],
+  "summaryEn": "Riverside chert and limestone with a wide mix of slabs and steep problems.",
+  "summaryJa": "河原のチャートと石灰岩。スラブから急傾斜まで幅広い課題。",
+  "guidebooks": [
+    {
+      "nameJa": "日本ボルダリングエリア 上",
+      "nameEn": "Japan Bouldering Areas Vol. 1",
+      "publisher": "山と渓谷社",
+      "purchaseUrl": "https://www.amazon.co.jp/%E6%97%A5%E6%9C%AC%E3%83%9C%E3%83%AB%E3%83%80%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%A8%E3%83%AA%E3%82%A2-%E4%B8%8A-%E5%8C%97%E5%B1%B1%E7%9C%9F/dp/4635160165",
+      "notesEn": "The main printed topo covering this area.",
+      "notesJa": "このエリアを掲載している主な紙のトポ。"
+    }
+  ],
+  "accessNoteEn": "Confirm parking, river conditions, and current local access before visiting.",
+  "accessNoteJa": "訪問前に駐車場、河川状況、最新のアクセスを確認してください。",
+  "rulesEn": [
+    "No night climbing",
+    "Confirm local access before visiting",
+    "Use accepted parking only",
+    "Check river levels before climbing",
+    "Pack out trash"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "訪問前に最新のアクセスを確認",
+    "指定の駐車場のみ利用",
+    "登る前に水位を確認",
+    "ゴミは持ち帰る"
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "way-of-gill",
+  "nameJa": "石倉岩 / ギル岩",
+  "nameEn": "Ishikura / Gill Rocks",
+  "map": {
+    "x": 52,
+    "y": 18
+  },
+  "photos": [
+    {
+      "id": "way-of-gill-main",
+      "src": "boulders/way-of-gill/main.jpg",
+      "caption": "Way of Gill photo.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Way of Gill photo.",
+      "captionJa": "Way of Gillの写真。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-004-way-of-gill",
+      "guideNumber": 4,
+      "nameJa": "Way of Gill",
+      "nameEn": "Way of Gill",
+      "grade": "1級",
+      "style": "crack",
+      "landing": "unknown",
+      "line": [
+        [
+          59.6,
+          61.4
+        ],
+        [
+          62.8,
+          53.2
+        ],
+        [
+          64.2,
+          44.3
+        ],
+        [
+          65,
+          34.6
+        ],
+        [
+          66.6,
+          30.8
+        ],
+        [
+          76.6,
+          26.6
+        ],
+        [
+          76.2,
+          23.9
+        ]
+      ],
+      "sourceBoulder": "ギル岩",
+      "restrictionNote": "",
+      "photoId": "way-of-gill-main"
+    },
+    {
+      "id": "kasama-005-super-star",
+      "guideNumber": 5,
+      "nameJa": "スーパー・スター",
+      "nameEn": "Super Star",
+      "grade": "1級",
+      "style": "kante",
+      "landing": "unknown",
+      "line": [
+        [
+          22.9,
+          57.8
+        ],
+        [
+          54.9,
+          30.9
+        ],
+        [
+          64,
+          29.6
+        ],
+        [
+          72.1,
+          25.9
+        ],
+        [
+          73.3,
+          23.8
+        ]
+      ],
+      "sourceBoulder": "プラクティス岩",
+      "photoId": "way-of-gill-main",
+      "restrictedLines": [
+        [
+          [
+            61.6,
+            25
+          ],
+          [
+            70,
+            25.4
+          ],
+          [
+            70.5,
+            22.4
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-ishikura-gill-rocks-9",
+      "nameJa": "Way of Gill Variation",
+      "nameEn": "Way of Gill Variation",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "way-of-gill-main",
+      "line": [
+        [
+          37.1,
+          55.9
+        ],
+        [
+          61.8,
+          37.1
+        ],
+        [
+          73.3,
+          29.2
+        ],
+        [
+          73,
+          23.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            31.5,
+            75.1
+          ],
+          [
+            50.3,
+            62.2
+          ],
+          [
+            57.2,
+            60.4
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-ishikura-gill-rocks-10",
+      "nameJa": "Way of Gill SD",
+      "nameEn": "Way of Gill SD",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "way-of-gill-main",
+      "line": [
+        [
+          29.3,
+          61.3
+        ],
+        [
+          73.5,
+          29.5
+        ],
+        [
+          73.4,
+          22.8
+        ]
+      ],
+      "startHolds": [
+        [
+          20.8,
+          59.3,
+          2.9
+        ],
+        [
+          41.6,
+          63.6,
+          2.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ],
+  "coordinates": {
+    "lat": 36.38207912,
+    "lng": 140.2684976
+  }
+}

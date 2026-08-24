@@ -1,0 +1,127 @@
+{
+  "id": "hip-iwa",
+  "nameJa": "ヒップ岩",
+  "nameEn": "Hip Iwa",
+  "map": {
+    "x": 51,
+    "y": 73
+  },
+  "photos": [
+    {
+      "id": "hip-iwa-2",
+      "src": "boulders/hip-iwa/hip-iwa-2.jpg",
+      "caption": "Hip Iwa photo 2.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Hip Iwa photo 2.",
+      "captionJa": "ヒップ岩の写真2。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-035-unclad-slab",
+      "guideNumber": 35,
+      "nameJa": "アンクラスラブ",
+      "nameEn": "Unclad Slab",
+      "grade": "7級",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-036-aero-dancer",
+      "guideNumber": 36,
+      "nameJa": "エアロダンサー",
+      "nameEn": "Aero Dancer",
+      "grade": "4級",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-037-fist-crack",
+      "guideNumber": 37,
+      "nameJa": "フィストクラック",
+      "nameEn": "Fist Crack",
+      "grade": "6級",
+      "style": "crack",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-038-under-traverse",
+      "guideNumber": 38,
+      "nameJa": "アンダートラヴァース",
+      "nameEn": "Under Traverse",
+      "grade": "4級",
+      "style": "traverse",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-039-slab",
+      "guideNumber": 39,
+      "nameJa": "スラブ",
+      "nameEn": "Slab",
+      "grade": "8級",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-040-face-man",
+      "guideNumber": 40,
+      "nameJa": "フェイス・マン",
+      "nameEn": "Face Man",
+      "grade": "10級",
+      "style": "face",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-041-black-dis-man",
+      "guideNumber": 41,
+      "nameJa": "ブラックディス・マン",
+      "nameEn": "Black Dis Man",
+      "grade": "10級",
+      "style": "boulder",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-042-foot-traverse",
+      "guideNumber": 42,
+      "nameJa": "フット・トラヴァース",
+      "nameEn": "Foot Traverse",
+      "grade": "",
+      "gradeRaw": "?",
+      "style": "traverse",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    },
+    {
+      "id": "kasama-043-slab",
+      "guideNumber": 43,
+      "nameJa": "スラブ",
+      "nameEn": "Slab",
+      "grade": "",
+      "gradeRaw": "?",
+      "style": "slab",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ヒップ岩"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.38158412,
+    "lng": 140.2684856
+  }
+}

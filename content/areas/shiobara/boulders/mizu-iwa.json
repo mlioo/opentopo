@@ -1,0 +1,297 @@
+{
+  "id": "shiobara-mizu-iwa",
+  "guideLetter": "E",
+  "nameJa": "水岩",
+  "nameEn": "Mizu Iwa",
+  "map": {
+    "x": 49.4,
+    "y": 51.3
+  },
+  "problems": [
+    {
+      "id": "shiobara-017",
+      "guideNumber": 17,
+      "nameJa": "破壊王ニョル",
+      "nameEn": "破壊王ニョル",
+      "grade": "3段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "mizu-rock-2",
+      "line": [
+        [
+          44.7,
+          68
+        ],
+        [
+          39.6,
+          56.3
+        ],
+        [
+          33.9,
+          52.5
+        ],
+        [
+          30,
+          42.1
+        ],
+        [
+          32.9,
+          31.6
+        ]
+      ],
+      "gradeRaw": "SD 三段/四段",
+      "firstAscent": "小山田大",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-018",
+      "guideNumber": 18,
+      "nameJa": "ナラク",
+      "nameEn": "ナラク",
+      "grade": "4段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "mizu-rock-1",
+      "line": [],
+      "gradeRaw": "SD 四段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-019",
+      "guideNumber": 19,
+      "nameJa": "ドボン",
+      "nameEn": "ドボン",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "mizu-rock-2",
+      "line": [
+        [
+          60.6,
+          60.5
+        ],
+        [
+          61,
+          46.7
+        ],
+        [
+          55.5,
+          33.5
+        ],
+        [
+          49.9,
+          29.3
+        ],
+        [
+          44.6,
+          18.9
+        ],
+        [
+          46.8,
+          10.1
+        ]
+      ],
+      "gradeRaw": "初段",
+      "firstAscent": "小山田大",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-020",
+      "guideNumber": 20,
+      "nameJa": "ナラト",
+      "nameEn": "ナラト",
+      "grade": "4段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "mizu-rock-1",
+      "line": [],
+      "gradeRaw": "SD 四段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-021",
+      "guideNumber": 21,
+      "nameJa": "水short",
+      "nameEn": "水short",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "mizu-rock-1",
+      "line": [
+        [
+          40.3,
+          67.2
+        ],
+        [
+          32.8,
+          53.4
+        ],
+        [
+          25.2,
+          37.8
+        ],
+        [
+          29.3,
+          25.6
+        ],
+        [
+          32.7,
+          13.3
+        ]
+      ],
+      "firstAscent": "小菅雅之",
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-022",
+      "guideNumber": 22,
+      "nameJa": "水long",
+      "nameEn": "水long",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "mizu-rock-1",
+      "line": [
+        [
+          66.6,
+          75.8
+        ],
+        [
+          68,
+          60.5
+        ],
+        [
+          64.2,
+          56.9
+        ],
+        [
+          55.2,
+          56.1
+        ],
+        [
+          46.7,
+          58.9
+        ],
+        [
+          35.2,
+          57.3
+        ],
+        [
+          25.2,
+          37.8
+        ],
+        [
+          32.9,
+          13.1
+        ]
+      ],
+      "gradeRaw": "初段",
+      "firstAscent": "小菅雅之",
+      "startHolds": [
+        [
+          63.9,
+          64.2
+        ],
+        [
+          69.1,
+          80.4
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-023",
+      "guideNumber": 23,
+      "nameJa": "千",
+      "nameEn": "sen",
+      "grade": "1段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "mizu-rock-1",
+      "line": [
+        [
+          66.6,
+          80.4
+        ],
+        [
+          68.5,
+          60.8
+        ],
+        [
+          63.4,
+          57.2
+        ],
+        [
+          50.1,
+          45.3
+        ],
+        [
+          41.6,
+          27.3
+        ],
+        [
+          38.3,
+          23
+        ],
+        [
+          37.9,
+          19.2
+        ],
+        [
+          44.6,
+          5.5
+        ]
+      ],
+      "gradeRaw": "SD 初段",
+      "firstAscent": "三由野",
+      "startHolds": [
+        [
+          63.9,
+          80.7
+        ],
+        [
+          69.2,
+          80.4
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-024",
+      "guideNumber": 24,
+      "nameJa": "岩の間",
+      "nameEn": "岩の間",
+      "grade": "3級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "mizu-rock-1",
+      "line": [],
+      "gradeRaw": "SD 3級",
+      "firstAscent": "小菅雅之"
+    }
+  ],
+  "photos": [
+    {
+      "id": "mizu-rock-1",
+      "src": "boulders/mizu-iwa/rock-1.jpg",
+      "caption": "Mizu-iwa photo 1.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Mizu-iwa photo 1.",
+      "captionJa": "水岩の写真1。"
+    },
+    {
+      "id": "mizu-rock-2",
+      "src": "boulders/mizu-iwa/rock-2.jpg",
+      "caption": "Mizu-iwa photo 2.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Mizu-iwa photo 2.",
+      "captionJa": "水岩の写真2。"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.968929,
+    "lng": 139.835999
+  }
+}

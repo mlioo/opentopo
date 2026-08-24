@@ -1,0 +1,108 @@
+{
+  "id": "okura",
+  "nameJa": "大倉ボルダー",
+  "nameEn": "Okura Boulders",
+  "prefecture": "Miyagi",
+  "region": "Tohoku",
+  "coordinates": {
+    "lat": 38.359551,
+    "lng": 140.677977
+  },
+  "accessStatus": "sensitive",
+  "season": [
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "bestSeason": [
+    "spring",
+    "autumn"
+  ],
+  "approachMinutes": 15,
+  "trainFriendly": false,
+  "parking": "available",
+  "parkingLots": [
+    {
+      "name": "Jogi public parking",
+      "type": "free",
+      "capacity": "",
+      "coordinates": {
+        "lat": 38.362713,
+        "lng": 140.671692
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/boEmjZhHYZVvZgop9",
+      "notes": "Large public parking at Jogi. Confirm current parking rules before visiting.",
+      "notesEn": "Large public parking at Jogi. Confirm current parking rules before visiting.",
+      "notesJa": "定義の広い公営駐車場。訪問前に最新の駐車ルールを確認してください。"
+    },
+    {
+      "name": "Jogi approach plaza",
+      "type": "free",
+      "capacity": "",
+      "coordinates": {
+        "lat": 38.361231,
+        "lng": 140.671609
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/XwKWJsU6rPm2agZ18",
+      "notes": "Smaller plaza parking closer to the approach. Confirm current parking rules before visiting.",
+      "notesEn": "Smaller plaza parking closer to the approach. Confirm current parking rules before visiting.",
+      "notesJa": "アプローチ寄りの広場駐車場。訪問前に最新の駐車ルールを確認してください。"
+    }
+  ],
+  "rockTypes": [
+    "andesite"
+  ],
+  "toilets": true,
+  "styles": [
+    "slab",
+    "mantle",
+    "sit start",
+    "traverse"
+  ],
+  "gradeMin": "9級",
+  "gradeMax": "4段",
+  "updated": "2026-08-08",
+  "summary": "Andesite riverside circuit with slabs, mantles, and sit starts.",
+  "accessNote": "Roughly 10–15 minute walk from parking, depending on where you park. Public toilets near the bus stop. Fragile rock in places, and nearby homes along the approach. Confirm current access before visiting.",
+  "rules": [
+    "No night climbing",
+    "Confirm current access before visiting",
+    "Use accepted parking only",
+    "Greet residents and keep noise low",
+    "Avoid damaging fragile rock",
+    "Pack out trash"
+  ],
+  "boulders": [
+    "boulders/okura-problem-list.json"
+  ],
+  "summaryEn": "Andesite riverside circuit with slabs, mantles, and sit starts.",
+  "summaryJa": "スラブ、マントル、シットスタートが多い安山岩の河原エリア。",
+  "guidebooks": [
+    {
+      "nameJa": "日本ボルダリングエリア 上",
+      "nameEn": "Japan Bouldering Areas Vol. 1",
+      "publisher": "山と渓谷社",
+      "purchaseUrl": "https://www.amazon.co.jp/%E6%97%A5%E6%9C%AC%E3%83%9C%E3%83%AB%E3%83%80%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%A8%E3%83%AA%E3%82%A2-%E4%B8%8A-%E5%8C%97%E5%B1%B1%E7%9C%9F/dp/4635160165",
+      "notesEn": "The main printed topo covering this area.",
+      "notesJa": "このエリアを掲載している主な紙のトポ。"
+    }
+  ],
+  "accessNoteEn": "Roughly 10–15 minute walk from parking, depending on where you park. Public toilets near the bus stop. Fragile rock in places, and nearby homes along the approach. Confirm current access before visiting.",
+  "accessNoteJa": "駐車場所により徒歩約10〜15分。バス停付近に公衆トイレあり。脆い岩がある箇所や、アプローチ沿いの民家に注意。訪問前に最新のアクセスを確認してください。",
+  "rulesEn": [
+    "No night climbing",
+    "Confirm current access before visiting",
+    "Use accepted parking only",
+    "Greet residents and keep noise low",
+    "Avoid damaging fragile rock",
+    "Pack out trash"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "訪問前に最新のアクセスを確認",
+    "指定の駐車場のみ利用",
+    "住民に挨拶し騒音に注意",
+    "脆い岩を壊さない",
+    "ゴミは持ち帰る"
+  ]
+}

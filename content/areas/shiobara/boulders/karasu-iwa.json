@@ -1,0 +1,93 @@
+{
+  "id": "shiobara-karasu-iwa",
+  "guideLetter": "N",
+  "nameJa": "烏岩",
+  "nameEn": "Karasu Iwa",
+  "map": {
+    "x": 51.6,
+    "y": 55.3
+  },
+  "problems": [
+    {
+      "id": "shiobara-078",
+      "guideNumber": 78,
+      "nameJa": "Dライン",
+      "nameEn": "Dライン",
+      "grade": "3級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "三由野"
+    },
+    {
+      "id": "shiobara-079",
+      "guideNumber": 79,
+      "nameJa": "烏",
+      "nameEn": "烏",
+      "grade": "2級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 2級",
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-080",
+      "guideNumber": 80,
+      "nameJa": "タンニャバード",
+      "nameEn": "タンニャバード",
+      "grade": "2級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 2級",
+      "firstAscent": "辻原聖久"
+    },
+    {
+      "id": "shiobara-081",
+      "guideNumber": 81,
+      "nameJa": "ヒナ",
+      "nameEn": "ヒナ",
+      "grade": "2段+",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 二段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-082",
+      "guideNumber": 82,
+      "nameJa": "クダマ",
+      "nameEn": "クダマ",
+      "grade": "4段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 四段+",
+      "firstAscent": "小山田大"
+    },
+    {
+      "id": "shiobara-083",
+      "guideNumber": 83,
+      "nameJa": "ホモゴロシ3",
+      "nameEn": "ホモゴロシ3",
+      "grade": "2級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "横地勇介"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.968632,
+    "lng": 139.836216
+  }
+}

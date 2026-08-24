@@ -1,0 +1,17 @@
+dist/
+public/
+node_modules/
+.DS_Store
+.pnpm-store/
+
+# Full-resolution photo masters (optimized copies live under assets/areas/)
+assets/raw/
+
+# Local experiments and generated samples
+tmp/
+generated/
+assets/branding/*-source.png
+assets/branding/icon-resize*.png
+
+# Compiled native helpers
+scripts/bin/

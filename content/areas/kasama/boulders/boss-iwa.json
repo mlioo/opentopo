@@ -1,0 +1,36 @@
+{
+  "id": "boss-iwa",
+  "nameJa": "ボス岩",
+  "nameEn": "Boss Iwa",
+  "map": {
+    "x": 10,
+    "y": 20
+  },
+  "photos": [],
+  "problems": [
+    {
+      "id": "kasama-051-unknown",
+      "guideNumber": 51,
+      "nameJa": "?",
+      "nameEn": "?",
+      "grade": "",
+      "gradeRaw": "?",
+      "style": "unknown",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ボス岩"
+    },
+    {
+      "id": "kasama-052-the-big-boss",
+      "guideNumber": 52,
+      "nameJa": "The Big Boss",
+      "nameEn": "The Big Boss",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "boulder",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ボス岩"
+    }
+  ]
+}

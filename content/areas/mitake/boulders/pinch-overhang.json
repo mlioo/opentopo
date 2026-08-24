@@ -1,0 +1,58 @@
+{
+  "id": "pinch-overhang",
+  "guideNumber": 34,
+  "nameJa": "フィット岩",
+  "nameEn": "Fit Iwa / Pinch Overhang",
+  "photos": [
+    {
+      "id": "pinch-overhang-main",
+      "src": "boulders/pinch-overhang/main.jpg",
+      "caption": "Original photo for Pinch Overhang.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Original photo for Pinch Overhang.",
+      "captionJa": "ピンチオーバーハングのオリジナル写真。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "mitake-034-d",
+      "guideNumber": 34,
+      "guideLetter": "d",
+      "nameJa": "ピンチ・オーバーハング",
+      "nameEn": "ピンチ・オーバーハング",
+      "grade": "2段",
+      "style": "overhang",
+      "landing": "unknown",
+      "photoId": "pinch-overhang-main",
+      "line": [],
+      "sourceBoulder": "フィット岩"
+    },
+    {
+      "id": "mitake-034-b",
+      "guideNumber": 34,
+      "guideLetter": "b",
+      "nameJa": "フィット・アタッカー",
+      "nameEn": "フィット・アタッカー",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "pinch-overhang-main",
+      "line": [],
+      "sourceBoulder": "フィット岩"
+    },
+    {
+      "id": "mitake-034-fit-blocker",
+      "guideNumber": 34,
+      "guideLetter": "d",
+      "nameJa": "フィット・ブロッカー",
+      "nameEn": "フィット・ブロッカー",
+      "grade": "1段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "pinch-overhang-main",
+      "line": [],
+      "sourceBoulder": "フィット岩"
+    }
+  ]
+}

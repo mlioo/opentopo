@@ -1,0 +1,31 @@
+{
+  "id": "ryozen-representative-problems",
+  "nameJa": "代表的な課題",
+  "nameEn": "Representative Problems",
+  "photos": [],
+  "problems": [
+    {"id":"ryozen-a-arare","guideLetter":"A","nameJa":"arare","nameEn":"arare","grade":"5級","gradeRaw":"R2sd","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"あられ岩","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-b-chotto-blow","guideLetter":"B","nameJa":"ちょっとブロー","nameEn":"ちょっとブロー","grade":"2級","gradeRaw":"R3","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"ブロー岩","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-c-kosumi","guideLetter":"C","nameJa":"コスミ","nameEn":"コスミ","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"つの岩","firstAscensionist":"室井登喜男"},
+    {"id":"ryozen-d-ohmu","guideLetter":"D","nameJa":"王蟲","nameEn":"王蟲","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"巨神兵頭","firstAscensionist":"川村直之"},
+    {"id":"ryozen-e-yamagaeru","guideLetter":"E","nameJa":"山蛙","nameEn":"山蛙","grade":"2級","gradeRaw":"R3sd","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"巨神兵頭","firstAscensionist":"松澤 保"},
+    {"id":"ryozen-f-nintama","guideLetter":"F","nameJa":"忍魂","nameEn":"忍魂","grade":"2級","gradeRaw":"R3","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"魂岩","firstAscensionist":"金子隆夫"},
+    {"id":"ryozen-f-kentama","guideLetter":"F","nameJa":"拳魂","nameEn":"拳魂","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"魂岩","firstAscensionist":"室井登喜男"},
+    {"id":"ryozen-g-ot","guideLetter":"G","nameJa":"OT","nameEn":"OT","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"出勤岩","firstAscensionist":"長谷川勘太郎"},
+    {"id":"ryozen-h-takara-no-yama","guideLetter":"H","nameJa":"宝の山","nameEn":"宝の山","grade":"2級","gradeRaw":"R3","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"たかお岩","firstAscensionist":"宮脇岳雄"},
+    {"id":"ryozen-i-yami-no-yuwaku","guideLetter":"I","nameJa":"闇の誘惑","nameEn":"闇の誘惑","grade":"2級","gradeRaw":"R3sd","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"蛇の尾根エリア","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-j-tsundere","guideLetter":"J","nameJa":"つんでれ","nameEn":"つんでれ","grade":"8級","gradeRaw":"R1","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"蛇の尾根エリア","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-k-drifter","guideLetter":"K","nameJa":"ドリフター","nameEn":"ドリフター","grade":"2級","gradeRaw":"R3","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"蛇の尾根エリア","firstAscensionist":"松澤 保"},
+    {"id":"ryozen-l-tsumugi","guideLetter":"L","nameJa":"紡","nameEn":"紡","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"新芸岩","firstAscensionist":"室井登喜男"},
+    {"id":"ryozen-m-psycho-crack","guideLetter":"M","nameJa":"サイコクラック","nameEn":"Psycho Crack","grade":"5級","gradeRaw":"R2","style":"crack","landing":"unknown","photoId":"","line":[],"sourceBoulder":"谷底エリア","firstAscensionist":"長谷川勘太郎"},
+    {"id":"ryozen-n-tongari-corn","guideLetter":"N","nameJa":"トンガリコーン","nameEn":"トンガリコーン","grade":"5級","gradeRaw":"R2","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"トンガリ岩","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-n-mamador","guideLetter":"N","nameJa":"ままどおる","nameEn":"ままどおる","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"トンガリ岩","firstAscensionist":"青山勝也"},
+    {"id":"ryozen-o-kyujitsu-shukkin","guideLetter":"O","nameJa":"休日出勤","nameEn":"休日出勤","grade":"2級","gradeRaw":"R3sd","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"谷底エリア","firstAscensionist":"五十嵐一貴"},
+    {"id":"ryozen-p-shirohige","guideLetter":"P","nameJa":"白ひげ","nameEn":"白ひげ","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"ぬり壁岩","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-q-shonai-slab","guideLetter":"Q","nameJa":"庄内スラブ","nameEn":"Shonai Slab","grade":"2級","gradeRaw":"R3","style":"slab","landing":"unknown","photoId":"","line":[],"sourceBoulder":"庄内岩"},
+    {"id":"ryozen-r-yashiro","guideLetter":"R","nameJa":"Yashiro","nameEn":"Yashiro","grade":"5級","gradeRaw":"R2","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"谷底エリア","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-s-ashitaka","guideLetter":"S","nameJa":"アシタカ","nameEn":"アシタカ","grade":"2段","gradeRaw":"R4sd","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"壺の尾根エリア","firstAscensionist":"斎藤 暁"},
+    {"id":"ryozen-t-ilori","guideLetter":"T","nameJa":"ILORI","nameEn":"ILORI","grade":"2段","gradeRaw":"R4sd","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"囲炉裏岩","firstAscensionist":"中嶋拓哉"},
+    {"id":"ryozen-u-hoorin","guideLetter":"U","nameJa":"Hoorin","nameEn":"Hoorin","grade":"2段","gradeRaw":"R4","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"グリーン岩","firstAscensionist":"斎藤 暁"}
+  ]
+}

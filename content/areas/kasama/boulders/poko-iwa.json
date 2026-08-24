@@ -1,0 +1,34 @@
+{
+  "id": "poko-iwa",
+  "nameJa": "ポコ岩",
+  "nameEn": "Poko Iwa",
+  "map": {
+    "x": 32,
+    "y": 58
+  },
+  "photos": [],
+  "problems": [
+    {
+      "id": "kasama-010-grico",
+      "guideNumber": 10,
+      "nameJa": "グリコ",
+      "nameEn": "Glico",
+      "grade": "9級",
+      "style": "boulder",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ポコ岩"
+    },
+    {
+      "id": "kasama-054-lipless-traverse",
+      "guideNumber": 54,
+      "nameJa": "リップ無しトラバース",
+      "nameEn": "Lipless Traverse",
+      "grade": "1級",
+      "style": "traverse",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ポコ岩"
+    }
+  ]
+}

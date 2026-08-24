@@ -1,0 +1,95 @@
+{
+  "id": "shiobara-saru-iwa",
+  "guideLetter": "P",
+  "nameJa": "猿岩",
+  "nameEn": "Saru Iwa",
+  "map": {
+    "x": 56.7,
+    "y": 46.8
+  },
+  "problems": [
+    {
+      "id": "shiobara-091",
+      "guideNumber": 91,
+      "nameJa": "グリーン",
+      "nameEn": "グリーン",
+      "grade": "6級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 6級",
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-092",
+      "guideNumber": 92,
+      "nameJa": "負けるな",
+      "nameEn": "負けるな",
+      "grade": "3級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 3級",
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-093",
+      "guideNumber": 93,
+      "nameJa": "スズメバチ",
+      "nameEn": "スズメバチ",
+      "grade": "1段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 初段-",
+      "firstAscent": "堀江佳一"
+    },
+    {
+      "id": "shiobara-094",
+      "guideNumber": 94,
+      "nameJa": "さる",
+      "nameEn": "さる",
+      "grade": "3級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 3級",
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-095",
+      "guideNumber": 95,
+      "nameJa": "木靈",
+      "nameEn": "木靈",
+      "grade": "2段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 二段",
+      "firstAscent": "平嶋元"
+    },
+    {
+      "id": "shiobara-096",
+      "guideNumber": 96,
+      "nameJa": "ヒューミッド",
+      "nameEn": "ヒューミッド",
+      "grade": "4段",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "四段",
+      "firstAscent": "村井隆一"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.969271,
+    "lng": 139.836699
+  }
+}

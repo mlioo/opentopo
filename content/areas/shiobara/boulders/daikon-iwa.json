@@ -1,0 +1,65 @@
+{
+  "id": "shiobara-daikon-iwa",
+  "guideLetter": "D",
+  "nameJa": "大根岩",
+  "nameEn": "Daikon Iwa",
+  "map": {
+    "x": 48.2,
+    "y": 51.1
+  },
+  "problems": [
+    {
+      "id": "shiobara-013",
+      "guideNumber": 13,
+      "nameJa": "マントル",
+      "nameEn": "マントル",
+      "grade": "1級",
+      "style": "mantle",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "越山克弘"
+    },
+    {
+      "id": "shiobara-014",
+      "guideNumber": 14,
+      "nameJa": "つるつるスラブ",
+      "nameEn": "つるつるスラブ",
+      "grade": "6級",
+      "style": "slab",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-015",
+      "guideNumber": 15,
+      "nameJa": "マントル",
+      "nameEn": "マントル",
+      "grade": "4級",
+      "style": "mantle",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "小菅雅之"
+    },
+    {
+      "id": "shiobara-016",
+      "guideNumber": 16,
+      "nameJa": "マントル",
+      "nameEn": "マントル",
+      "grade": "4級",
+      "style": "mantle",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "firstAscent": "不明"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.96895,
+    "lng": 139.835889
+  }
+}

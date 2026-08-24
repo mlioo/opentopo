@@ -1,0 +1,182 @@
+{
+  "id": "shiobara-anapower-iwa",
+  "guideLetter": "G",
+  "nameJa": "穴パワー岩",
+  "nameEn": "Anapower Iwa",
+  "map": {
+    "x": 49.7,
+    "y": 50.1
+  },
+  "problems": [
+    {
+      "id": "shiobara-038",
+      "guideNumber": 38,
+      "nameJa": "穴パワー直上",
+      "nameEn": "穴パワー直上",
+      "grade": "4級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "anapower-main",
+      "line": [
+        [
+          23.8,
+          66.9
+        ],
+        [
+          16.1,
+          49.1
+        ]
+      ],
+      "gradeRaw": "SD 4級",
+      "firstAscent": "小菅雅之",
+      "startHolds": [
+        [
+          24,
+          67.3
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-039",
+      "guideNumber": 39,
+      "nameJa": "穴パワーSD",
+      "nameEn": "穴パワーSD",
+      "grade": "2級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "anapower-main",
+      "line": [
+        [
+          23.6,
+          66.6
+        ],
+        [
+          43.9,
+          50.8
+        ],
+        [
+          49.6,
+          37.7
+        ]
+      ],
+      "gradeRaw": "SD 2級",
+      "firstAscent": "小菅雅之",
+      "startHolds": [
+        [
+          23.5,
+          66.9
+        ]
+      ],
+      "restrictedLines": [
+        [
+          [
+            19.3,
+            51.9
+          ],
+          [
+            23.8,
+            46.9
+          ],
+          [
+            26.9,
+            40.7
+          ],
+          [
+            36.2,
+            41.9
+          ],
+          [
+            38.1,
+            36
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "shiobara-040",
+      "guideNumber": 40,
+      "nameJa": "穴パワー全開",
+      "nameEn": "穴パワー全開",
+      "grade": "1段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "anapower-main",
+      "line": [
+        [
+          24.1,
+          66.7
+        ],
+        [
+          37.5,
+          56.3
+        ],
+        [
+          64,
+          58.7
+        ],
+        [
+          78.5,
+          59.4
+        ],
+        [
+          86.3,
+          44.9
+        ],
+        [
+          85.3,
+          42
+        ]
+      ],
+      "gradeRaw": "SD 初段",
+      "firstAscent": "小菅雅之",
+      "startHolds": [
+        [
+          23.8,
+          66.7
+        ]
+      ],
+      "restrictedLines": [
+        [
+          [
+            70.7,
+            43.1
+          ],
+          [
+            65.4,
+            43.2
+          ],
+          [
+            59.6,
+            38.8
+          ],
+          [
+            52.7,
+            37.1
+          ],
+          [
+            37.7,
+            36.2
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    }
+  ],
+  "photos": [
+    {
+      "id": "anapower-main",
+      "src": "boulders/anapower-iwa/main.jpg",
+      "caption": "Anapower-iwa main face.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Anapower-iwa main face.",
+      "captionJa": "穴パワー岩の正面。"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.969026,
+    "lng": 139.836031
+  }
+}

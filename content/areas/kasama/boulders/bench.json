@@ -1,0 +1,46 @@
+{
+  "id": "bench",
+  "nameJa": "ベンチ周辺",
+  "nameEn": "Bench Area",
+  "map": {
+    "x": 62,
+    "y": 8
+  },
+  "photos": [
+    {
+      "id": "bench-1",
+      "src": "boulders/bench/bench-1.jpg",
+      "caption": "Bench photo 1.",
+      "width": 900,
+      "height": 1200,
+      "captionEn": "Bench photo 1.",
+      "captionJa": "ベンチの写真1。"
+    },
+    {
+      "id": "bench-2",
+      "src": "boulders/bench/bench-2.jpg",
+      "caption": "Bench photo 2.",
+      "width": 1200,
+      "height": 675,
+      "captionEn": "Bench photo 2.",
+      "captionJa": "ベンチの写真2。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-001-sd",
+      "guideNumber": 1,
+      "nameJa": "SD",
+      "nameEn": "SD",
+      "grade": "2級",
+      "style": "sit start",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ベンチ周辺"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.38216912,
+    "lng": 140.2686176
+  }
+}

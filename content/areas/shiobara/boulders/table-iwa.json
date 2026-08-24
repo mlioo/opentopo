@@ -1,0 +1,43 @@
+{
+  "id": "shiobara-table-iwa",
+  "guideLetter": "H",
+  "nameJa": "テーブル岩",
+  "nameEn": "Table Iwa",
+  "map": {
+    "x": 48.7,
+    "y": 49
+  },
+  "problems": [
+    {
+      "id": "shiobara-041",
+      "guideNumber": 41,
+      "nameJa": "テーブル岩トラバース",
+      "nameEn": "テーブル岩トラバース",
+      "grade": "2段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 二段",
+      "firstAscent": "堀江佳一"
+    },
+    {
+      "id": "shiobara-042",
+      "guideNumber": 42,
+      "nameJa": "ハング",
+      "nameEn": "ハング",
+      "grade": "5級",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "",
+      "line": [],
+      "gradeRaw": "SD 5級",
+      "firstAscent": "石川悦啓"
+    }
+  ],
+  "photos": [],
+  "coordinates": {
+    "lat": 36.96911,
+    "lng": 139.835934
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "okura-problem-list",
+  "nameJa": "課題リスト",
+  "nameEn": "Problem List",
+  "photos": [],
+  "problems": [
+    {"id":"okura-006","guideNumber":6,"nameJa":"流星","nameEn":"流星","grade":"3級","gradeRaw":"SD 3級","style":"sit start, slab","landing":"unknown","photoId":"","line":[],"sourceBoulder":"中州岩"},
+    {"id":"okura-007","guideNumber":7,"nameJa":"緑（ゆかり）","nameEn":"緑（ゆかり）","grade":"4段","gradeRaw":"SD 四段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"汁岩"},
+    {"id":"okura-008","guideNumber":8,"nameJa":"無心","nameEn":"無心","grade":"2段","gradeRaw":"SD 二段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"汁岩"},
+    {"id":"okura-009","guideNumber":9,"nameJa":"除念","nameEn":"除念","grade":"1段","gradeRaw":"SD 初段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"汁岩"},
+    {"id":"okura-010","guideNumber":10,"nameJa":"汁","nameEn":"汁","grade":"1段","gradeRaw":"SD 初段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"汁岩"},
+    {"id":"okura-012","guideNumber":12,"nameJa":"おやじスラブ","nameEn":"おやじスラブ","grade":"2級","style":"slab","landing":"unknown","photoId":"","line":[],"sourceBoulder":"おやじ岩"},
+    {"id":"okura-020","guideNumber":20,"nameJa":"玉蟲","nameEn":"玉蟲","grade":"3級","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"汁岩周辺"},
+    {"id":"okura-021","guideNumber":21,"nameJa":"星","nameEn":"星","grade":"1段","gradeRaw":"SD 初段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"星岩"},
+    {"id":"okura-023","guideNumber":23,"nameJa":"犬","nameEn":"犬","grade":"4級","gradeRaw":"SD 4級","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"犬岩"},
+    {"id":"okura-024","guideNumber":24,"nameJa":"異端児","nameEn":"異端児","grade":"2級","gradeRaw":"SD 2級","style":"sit start, mantle","landing":"unknown","photoId":"","line":[],"sourceBoulder":"犬岩周辺"},
+    {"id":"okura-025","guideNumber":25,"nameJa":"放流者（ホルモン）","nameEn":"放流者（ホルモン）","grade":"2級","gradeRaw":"SD 2級","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"犬岩周辺"},
+    {"id":"okura-026","guideNumber":26,"nameJa":"テキサスチェーンソー","nameEn":"テキサスチェーンソー","grade":"2級","gradeRaw":"SD 2級","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"犬岩周辺"},
+    {"id":"okura-036","guideNumber":36,"nameJa":"MNO","nameEn":"MNO","grade":"1段","gradeRaw":"初段","style":"sit start","landing":"unknown","photoId":"","line":[],"sourceBoulder":"林道岩"},
+    {"id":"okura-037","guideNumber":37,"nameJa":"くノ一返し","nameEn":"くノ一返し","grade":"2級","style":"boulder","landing":"unknown","photoId":"","line":[],"sourceBoulder":"林道岩"},
+    {"id":"okura-a-satori","guideLetter":"a","nameJa":"悟り","nameEn":"悟り","grade":"1段","gradeRaw":"初段/二段 OTS","style":"kante","landing":"unknown","photoId":"","line":[],"sourceBoulder":"汁岩"},
+    {"id":"okura-b-kugyo","guideLetter":"b","nameJa":"苦行","nameEn":"苦行","grade":"2段","gradeRaw":"二段","style":"sit start, mantle","landing":"unknown","photoId":"","line":[],"sourceBoulder":"汁岩"},
+    {"id":"okura-d-gudan","guideLetter":"d","nameJa":"愚断","nameEn":"愚断","grade":"1段","gradeRaw":"SD 初段 / stand 4級","style":"sit start, mantle","landing":"unknown","photoId":"","line":[],"sourceBoulder":"犬岩周辺"}
+  ]
+}
