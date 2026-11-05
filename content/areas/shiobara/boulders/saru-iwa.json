@@ -3,6 +3,10 @@
   "guideLetter": "P",
   "nameJa": "猿岩",
   "nameEn": "Saru Iwa",
+  "accessStatus": "closed",
+  "accessNote": "Not accessible because of rock-slide danger. Do not approach.",
+  "accessNoteEn": "Not accessible because of rock-slide danger. Do not approach.",
+  "accessNoteJa": "落石・崩落の危険があるためアクセスできません。近づかないでください。",
   "map": {
     "x": 56.7,
     "y": 46.8
@@ -87,9 +91,5 @@
       "firstAscent": "村井隆一"
     }
   ],
-  "photos": [],
-  "coordinates": {
-    "lat": 36.969271,
-    "lng": 139.836699
-  }
+  "photos": []
 }

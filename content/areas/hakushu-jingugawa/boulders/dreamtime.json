@@ -1,0 +1,112 @@
+{
+  "id": "dreamtime",
+  "nameJa": "ドリームタイム",
+  "nameEn": "Dreamtime",
+  "coordinates": {
+    "lat": 35.812732,
+    "lng": 138.276736
+  },
+  "map": {
+    "x": 0,
+    "y": 100
+  },
+  "photos": [
+    {
+      "id": "dreamtime-main",
+      "src": "boulders/dreamtime/main.jpg",
+      "caption": "Dreamtime boulder beside Jingugawa. Also known locally as アイガー.",
+      "width": 1024,
+      "height": 576,
+      "captionEn": "Dreamtime boulder beside Jingugawa. Also known locally as アイガー.",
+      "captionJa": "神宮川沿いのドリームタイム。地元ではアイガーとも呼ばれる。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "jingugawa-dreamtime",
+      "nameJa": "白州ドリームタイム",
+      "nameEn": "Hakushu Dreamtime",
+      "grade": "1段",
+      "style": "traverse",
+      "landing": "uneven",
+      "photoId": "dreamtime-main",
+      "line": [
+        [
+          74.8,
+          72.3
+        ],
+        [
+          69.4,
+          56.9
+        ],
+        [
+          51,
+          58.7
+        ],
+        [
+          51,
+          21.2
+        ]
+      ],
+      "gradeRaw": "初段",
+      "restrictedHolds": [
+        [
+          29.6,
+          90.8
+        ]
+      ]
+    },
+    {
+      "id": "jingugawa-dreamtime-direct",
+      "nameJa": "無題",
+      "nameEn": "Untitled",
+      "grade": "2級",
+      "style": "boulder",
+      "landing": "uneven",
+      "photoId": "dreamtime-main",
+      "line": [
+        [
+          51.1,
+          60.7
+        ],
+        [
+          50.8,
+          21.4
+        ]
+      ],
+      "gradeRaw": "2級 ※白州ドリームタイム後半の直上"
+    },
+    {
+      "id": "jingugawa-nightmare",
+      "nameJa": "白州ナイトメア",
+      "nameEn": "Hakushu Nightmare",
+      "grade": "3段",
+      "style": "boulder",
+      "landing": "uneven",
+      "photoId": "dreamtime-main",
+      "line": [
+        [
+          20,
+          49.2
+        ],
+        [
+          41.1,
+          57.3
+        ],
+        [
+          59.8,
+          55.1
+        ],
+        [
+          67.4,
+          49.5
+        ]
+      ],
+      "gradeRaw": "三段",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

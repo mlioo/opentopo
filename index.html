@@ -4,6 +4,33 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OpenTopo Japan</title>
+    <meta name="description" content="OpenTopo Japan is a GitHub community project. Search bouldering areas, problems, grades, and access notes in Japan.">
+    <meta name="keywords" content="bouldering, boulder, Japan, free topo, community topo, ボルダー, ボルダリング, 外岩, 無料, コミュニティ, topo, climbing areas, OpenTopo">
+    <link rel="canonical" href="https://opentopo.rocks/">
+    <meta property="og:title" content="OpenTopo Japan">
+    <meta property="og:description" content="OpenTopo Japan is a GitHub community project for bouldering areas, problems, grades, and access notes.">
+    <meta property="og:url" content="https://opentopo.rocks/">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "OpenTopo Japan",
+        "url": "https://opentopo.rocks/",
+        "description": "OpenTopo Japan is a GitHub community project. OpenTopo Japan は、GitHubのコミュニティプロジェクトです。",
+        "inLanguage": ["en", "ja"],
+        "isAccessibleForFree": true
+      }
+    </script>
+    <script>
+      (() => {
+        const ua = navigator.userAgent || "";
+        const crawler = /googlebot|google-inspectiontool|storebot-google|bingbot|duckduckbot|baiduspider|yandex|slurp|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|anthropic-ai|perplexitybot|applebot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|embedly|bytespider|petalbot|semrush|ahrefs|mj12bot|dotbot|sogou|ia_archiver|ccbot|cohere-ai|meta-externalagent|diffbot/i;
+        if (!crawler.test(ua)) return;
+        const area = new URLSearchParams(location.search).get("area") || "";
+        location.replace(/^[a-z0-9-]+$/i.test(area) ? `/areas/${area}/` : "/areas/");
+      })();
+    </script>
     <script>
       (() => {
         const stored = localStorage.getItem("opentopo-theme");
@@ -22,6 +49,7 @@
         <p class="eyebrow">OpenTopo Japan</p>
         <h1 data-i18n="hero.title">Open bouldering topo for Japan.</h1>
         <p class="lede" data-i18n="hero.lede">Search areas, problems, access notes, and practical crag logistics from community-maintained data.</p>
+        <noscript><p class="home-areas-link"><a href="/areas/">Bouldering areas</a></p></noscript>
       </div>
       <div class="hero-actions">
         <div class="hero-toolbar">
@@ -94,7 +122,7 @@
               </div>
             </div>
           </div>
-          <a class="hero-chip etiquette-link" href="etiquette.html" data-i18n="action.etiquette">Etiquette</a>
+          <a class="hero-chip etiquette-link" href="/etiquette.html" data-i18n="action.etiquette">Etiquette</a>
           <a class="contribute" href="https://github.com/mlioo/opentopo" target="_blank" rel="noopener noreferrer" data-i18n="action.contribute">Contribute</a>
         </div>
       </div>

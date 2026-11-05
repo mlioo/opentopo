@@ -5,8 +5,10 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const contentRoot = path.join(repoRoot, "content", "areas");
 
-const allowedGrades = new Set(["", "10級", "9級", "8級", "7級", "6級", "5級", "4級", "3級", "2級", "1級", "1段", "1段+", "2段", "2段+", "3段", "4段-", "4段", "5段"]);
+const allowedGrades = new Set(["", "ungraded", "10級", "9級", "8級", "7級", "6級", "5級", "4級", "3級", "2級", "1級", "1段", "1段+", "2段", "2段+", "3段", "4段-", "4段", "5段"]);
 const allowedLandings = new Set(["", "unknown", "flat", "rocky", "uneven", "pads needed"]);
+const allowedAccess = new Set(["open", "seasonal", "sensitive", "restricted", "closed", "unknown"]);
+const allowedAttractionTypes = new Set(["food", "onsen", "cafe", "shop", "viewpoint", "other"]);
 
 async function readJson(filePath) {
   return JSON.parse(await readFile(filePath, "utf8"));
@@ -119,6 +121,57 @@ async function validateArea(areaId, errors) {
       fail(errors, `${areaId}: guidebooks[${index}] needs a purchaseUrl or at least one seller`);
     }
   }
+  if (area.attractions !== undefined) {
+    if (typeof area.attractions !== "string" || !area.attractions.trim()) {
+      fail(errors, `${areaId}: attractions must be a relative path string like "attractions.json"`);
+    } else {
+      const attractionsPath = path.join(areaDir, area.attractions);
+      let attractions;
+      try {
+        attractions = await readJson(attractionsPath);
+      } catch {
+        fail(errors, `${areaId}: missing attractions file ${area.attractions}`);
+        attractions = null;
+      }
+      if (attractions) {
+        if (attractions.places !== undefined && !Array.isArray(attractions.places)) {
+          fail(errors, `${areaId}: attractions.places must be an array`);
+        }
+        if (attractions.maps !== undefined && !Array.isArray(attractions.maps)) {
+          fail(errors, `${areaId}: attractions.maps must be an array`);
+        }
+        const placeIds = new Set();
+        for (const [index, place] of (attractions.places ?? []).entries()) {
+          if (!place.id) fail(errors, `${areaId}: attractions.places[${index}] needs an id`);
+          else if (placeIds.has(place.id)) fail(errors, `${areaId}: duplicate attraction place id ${place.id}`);
+          else placeIds.add(place.id);
+          if (!place.nameEn && !place.nameJa && !place.name) {
+            fail(errors, `${areaId}: attractions.places[${index}] needs a name`);
+          }
+          if (!allowedAttractionTypes.has(place.type ?? "")) {
+            fail(errors, `${areaId}: attractions.places[${index}] has invalid type ${place.type}`);
+          }
+          if (place.coordinates !== undefined && !isMapCoordinates(place.coordinates)) {
+            fail(errors, `${areaId}: attractions.places[${index}] has invalid coordinates`);
+          }
+          if (place.googleMapsUrl !== undefined && !isHttpUrl(place.googleMapsUrl)) {
+            fail(errors, `${areaId}: attractions.places[${index}] has an invalid googleMapsUrl`);
+          }
+        }
+        for (const [index, map] of (attractions.maps ?? []).entries()) {
+          if (!map.nameEn && !map.nameJa && !map.name) {
+            fail(errors, `${areaId}: attractions.maps[${index}] needs a name`);
+          }
+          if (map.type !== undefined && !allowedAttractionTypes.has(map.type)) {
+            fail(errors, `${areaId}: attractions.maps[${index}] has invalid type ${map.type}`);
+          }
+          if (!isHttpUrl(map.url)) {
+            fail(errors, `${areaId}: attractions.maps[${index}] needs a valid HTTP url`);
+          }
+        }
+      }
+    }
+  }
 
   for (const boulderRef of area.boulders ?? []) {
     const boulderPath = path.join(areaDir, boulderRef);
@@ -126,6 +179,9 @@ async function validateArea(areaId, errors) {
 
     if (boulderIds.has(boulder.id)) fail(errors, `${areaId}: duplicate boulder id ${boulder.id}`);
     boulderIds.add(boulder.id);
+    if (boulder.accessStatus !== undefined && !allowedAccess.has(boulder.accessStatus)) {
+      fail(errors, `${areaId}/${boulder.id}: invalid accessStatus ${boulder.accessStatus}`);
+    }
 
     for (const photo of boulder.photos ?? []) {
       if (areaPhotoIds.has(photo.id)) fail(errors, `${areaId}: duplicate photo id ${photo.id}`);

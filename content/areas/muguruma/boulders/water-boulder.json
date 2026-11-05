@@ -1,0 +1,172 @@
+{
+  "id": "water-boulder",
+  "nameJa": "ウォーターボルダー",
+  "nameEn": "Water Boulder",
+  "landing": "uneven",
+  "coordinates": {
+    "lat": 36.157537,
+    "lng": 138.702736
+  },
+  "map": {
+    "x": 48.6,
+    "y": 38.8
+  },
+  "photos": [
+    {
+      "id": "water-boulder-main",
+      "src": "boulders/water-boulder/main.jpg",
+      "caption": "Water Boulder at the edge of the Nanmoku River. The landing is in the water.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Water Boulder at the edge of the Nanmoku River. The landing is in the water.",
+      "captionJa": "南牧川の水際にあるウォーターボルダー。着地は水の中。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "muguruma-water-001-jump",
+      "guideNumber": 1,
+      "nameJa": "六車ジャンプ",
+      "nameEn": "Muguruma Jump",
+      "grade": "ungraded",
+      "gradeRaw": "no grade",
+      "style": "boulder",
+      "landing": "uneven",
+      "photoId": "water-boulder-main",
+      "line": [
+        [
+          56.3,
+          77.3
+        ],
+        [
+          55.4,
+          69.5
+        ],
+        [
+          46.9,
+          59.7
+        ],
+        [
+          48.8,
+          50.1
+        ],
+        [
+          65.3,
+          21
+        ]
+      ],
+      "restrictionNote": "Ungraded because the left-hand start hold is unstable.",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": []
+    },
+    {
+      "id": "muguruma-water-002-shizuka",
+      "guideNumber": 2,
+      "nameJa": "しずか",
+      "nameEn": "Shizuka",
+      "grade": "3級",
+      "gradeRaw": "3級",
+      "style": "boulder",
+      "landing": "uneven",
+      "photoId": "water-boulder-main",
+      "line": [
+        [
+          56.6,
+          77.1
+        ],
+        [
+          56,
+          69.3
+        ],
+        [
+          66.6,
+          58.5
+        ],
+        [
+          68.5,
+          48.9
+        ],
+        [
+          72.5,
+          33.5
+        ],
+        [
+          72.4,
+          21.7
+        ]
+      ],
+      "restrictionNote": "Watch for cracks and flakes with tree roots growing in them.",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": []
+    },
+    {
+      "id": "muguruma-water-003-kaori",
+      "guideNumber": 3,
+      "nameJa": "香り",
+      "nameEn": "Kaori",
+      "grade": "3級",
+      "gradeRaw": "3級",
+      "style": "boulder",
+      "landing": "uneven",
+      "photoId": "water-boulder-main",
+      "line": [
+        [
+          27.1,
+          71.8
+        ],
+        [
+          22.9,
+          63.5
+        ],
+        [
+          31.2,
+          52.8
+        ],
+        [
+          39.4,
+          49.1
+        ],
+        [
+          48.5,
+          49.3
+        ]
+      ]
+    },
+    {
+      "id": "muguruma-water-004-sakasa-kagami",
+      "guideNumber": 4,
+      "nameJa": "逆さ鏡",
+      "nameEn": "Sakasa Kagami",
+      "grade": "5級",
+      "gradeRaw": "5～6級",
+      "style": "boulder",
+      "landing": "uneven",
+      "photoId": "water-boulder-main",
+      "line": [
+        [
+          77.7,
+          70.5
+        ],
+        [
+          77.7,
+          59.2
+        ],
+        [
+          86.1,
+          43.7
+        ],
+        [
+          82.8,
+          31.3
+        ],
+        [
+          76.4,
+          22.3
+        ]
+      ],
+      "restrictionNote": "Dangerous landing; do not climb out as far as the solid bedrock base."
+    }
+  ]
+}

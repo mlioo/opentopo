@@ -1,0 +1,18 @@
+# Project brief for AI assistants: https://opentopo.rocks/llms.txt
+
+User-agent: *
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+# Contributor tool. Meta noindex on editor.html is the reliable block
+# for project Pages URLs; this path matches a custom domain or user site.
+Disallow: /editor.html
+
+Sitemap: https://opentopo.rocks/sitemap.xml

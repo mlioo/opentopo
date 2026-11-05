@@ -32,7 +32,8 @@
       "startHolds": [
         [
           24,
-          67.3
+          67.3,
+          4
         ]
       ],
       "restrictionNote": ""
@@ -65,7 +66,8 @@
       "startHolds": [
         [
           23.5,
-          66.9
+          66.9,
+          4
         ]
       ],
       "restrictedLines": [
@@ -105,7 +107,7 @@
       "photoId": "anapower-main",
       "line": [
         [
-          24.1,
+          23.8,
           66.7
         ],
         [
@@ -134,7 +136,8 @@
       "startHolds": [
         [
           23.8,
-          66.7
+          66.7,
+          4
         ]
       ],
       "restrictedLines": [

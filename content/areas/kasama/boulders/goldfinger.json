@@ -1,0 +1,37 @@
+{
+  "id": "goldfinger",
+  "nameJa": "ゴールドフィンガー",
+  "nameEn": "Goldfinger",
+  "map": {
+    "x": 54,
+    "y": 20
+  },
+  "photos": [
+    {
+      "id": "goldfinger-1",
+      "src": "boulders/goldfinger/goldfinger-1.jpg",
+      "caption": "Goldfinger photo 1.",
+      "width": 1024,
+      "height": 576,
+      "captionEn": "Goldfinger photo 1.",
+      "captionJa": "ゴールドフィンガーの写真1。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-057-goldfinger",
+      "nameJa": "ゴールドフィンガー",
+      "nameEn": "Goldfinger",
+      "grade": "ungraded",
+      "style": "unknown",
+      "landing": "unknown",
+      "line": [],
+      "sourceBoulder": "ゴールドフィンガー",
+      "photoId": "goldfinger-1"
+    }
+  ],
+  "coordinates": {
+    "lat": 36.3825571,
+    "lng": 140.2683541
+  }
+}

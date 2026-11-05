@@ -75,5 +75,9 @@
       "line": [],
       "sourceBoulder": "扇岩"
     }
-  ]
+  ],
+  "coordinates": {
+    "lat": 36.3823686,
+    "lng": 140.2683171
+  }
 }

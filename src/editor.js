@@ -4,27 +4,51 @@ const editorState = {
   photo: null,
   selectedProblemId: null,
   drawing: false,
-  drawingToolsExpanded: false,
+  editing: true,
   draftMode: "line",
+  draftHydratedProblemId: null,
   draftPoints: [],
   draftStartHolds: [],
   draftRestrictedHolds: [],
   draftRestrictedLines: [],
   selectedStartHoldIndex: null,
-  restrictionNote: ""
+  restrictionNote: "",
+  canvasToolsPosition: null,
+  problemQuery: "",
+  areaBouldersOpen: false,
+  dirtyBoulderIds: new Set(),
+  jsonScope: "current"
 };
 
 const DEFAULT_START_AREA_RADIUS = 4;
 const MAX_START_AREA_RADIUS = 16;
+const VERTEX_HIT_DISTANCE = 2.4;
+const LINE_INSERT_DISTANCE = 2.6;
 const RESTRICTED_SECTION_DOUBLE_CLICK_MS = 350;
 const RESTRICTED_SECTION_DOUBLE_CLICK_DISTANCE = 0.8;
 
 let lastRestrictedLineClick = null;
+let lastSeededLineOrigin = null;
+let ignoreMapClickUntil = 0;
+let ignorePhotoClickUntil = 0;
+let editorBoulderMapView = null;
+
+const EDITOR_TOOL_ICONS = {
+  line: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 16.2 7.8 8.4l4.1 3.7 4.7-8.3"/></svg>`,
+  start: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><circle cx="10" cy="10" r="2.15" fill="currentColor" stroke="none"/></svg>`,
+  restricted: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="M5.6 14.4 14.4 5.6"/></svg>`,
+  "restricted-line": `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-dasharray="3 2.4" aria-hidden="true"><path d="M3.5 14.6 16.5 5.4"/></svg>`,
+  delete: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 7.4h10.8M8.2 7.4V5.7a1 1 0 0 1 1-1h1.6a1 1 0 0 1 1 1v1.7M7.4 7.4l.6 8.2h4l.6-8.2"/></svg>`,
+  undo: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 8.8H3.4A6.4 6.4 0 1 0 4.6 6.4"/><path d="M4.8 8.8 2.6 6.2M4.8 8.8l2-2.7"/></svg>`,
+  plus: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M10 4.6v10.8M4.6 10h10.8"/></svg>`,
+  clear: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="m6.2 6.2 7.6 7.6M13.8 6.2l-7.6 7.6"/></svg>`,
+  drag: `<svg viewBox="0 0 12 20" fill="currentColor" aria-hidden="true"><circle cx="3.4" cy="4" r="1.25"/><circle cx="8.6" cy="4" r="1.25"/><circle cx="3.4" cy="10" r="1.25"/><circle cx="8.6" cy="10" r="1.25"/><circle cx="3.4" cy="16" r="1.25"/><circle cx="8.6" cy="16" r="1.25"/></svg>`
+};
 
 const app = document.querySelector("#editorApp");
 let editorBoulderMapInstance = null;
 let editorBoulderMarkers = new Map();
-const GRADE_OPTIONS = ["", "10級", "9級", "8級", "7級", "6級", "5級", "4級", "3級", "2級", "1級", "1段", "1段+", "2段", "2段+", "3段", "4段-", "4段", "5段"];
+const GRADE_OPTIONS = ["", "ungraded", "10級", "9級", "8級", "7級", "6級", "5級", "4級", "3級", "2級", "1級", "1段", "1段+", "2段", "2段+", "3段", "4段-", "4段", "5段"];
 const LANDING_OPTIONS = ["", "unknown", "flat", "rocky", "uneven", "pads needed"];
 const STYLE_OPTIONS = ["slab", "steep", "power", "technical", "crack", "arete", "crimp", "pockets", "highball"];
 const STYLE_CATEGORY_ALIASES = {
@@ -104,6 +128,97 @@ function startHoldPoint(hold) {
   return normalized ? [normalized.x, normalized.y] : null;
 }
 
+function clonePoint(point) {
+  const hold = normalizeStartHold(point);
+  if (hold) return serializeStartHold(hold);
+  if (Array.isArray(point) && point.length >= 2) return [Number(point[0]), Number(point[1])];
+  return null;
+}
+
+function clonePointList(points) {
+  return (points ?? []).map(clonePoint).filter(Boolean);
+}
+
+function cloneLineList(lines) {
+  return (lines ?? []).map((line) => clonePointList(line)).filter((line) => line.length > 0);
+}
+
+function geometryEqual(left, right) {
+  return JSON.stringify(left ?? []) === JSON.stringify(right ?? []);
+}
+
+function hydrateDraftFromProblem(problem) {
+  editorState.draftPoints = clonePointList(problem?.line);
+  editorState.draftStartHolds = clonePointList(problem?.startHolds);
+  editorState.draftRestrictedHolds = clonePointList(problem?.restrictedHolds);
+  editorState.draftRestrictedLines = cloneLineList(problem?.restrictedLines);
+  editorState.selectedStartHoldIndex = null;
+  lastRestrictedLineClick = null;
+  editorState.restrictionNote = problem?.restrictionNote ?? "";
+  editorState.draftHydratedProblemId = problem?.id ?? null;
+  const origin = startHoldLineOrigin();
+  const first = editorState.draftPoints[0];
+  lastSeededLineOrigin = origin && first && Math.hypot(first[0] - origin[0], first[1] - origin[1]) <= VERTEX_HIT_DISTANCE
+    ? origin
+    : null;
+}
+
+function ensureDraftHydrated() {
+  const problem = selectedProblem();
+  if (!problem || !problemIsEditableOnPhoto(problem)) {
+    if (editorState.draftHydratedProblemId) resetDraft();
+    return;
+  }
+  if (editorState.draftHydratedProblemId === problem.id) return;
+  hydrateDraftFromProblem(problem);
+}
+
+function pointFromStageEvent(event, stage) {
+  const rect = stage.getBoundingClientRect();
+  const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+  const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+  return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+}
+
+function currentToolPointCount() {
+  if (editorState.draftMode === "start") return editorState.draftStartHolds.length;
+  if (editorState.draftMode === "restricted") return editorState.draftRestrictedHolds.length;
+  if (editorState.draftMode === "restricted-line") return draftRestrictedLinePointCount();
+  if (editorState.draftMode === "delete") return draftPointCount();
+  return editorState.draftPoints.length;
+}
+
+function editorModeHelp() {
+  if (!editorState.editing) {
+    return "Line kept on this photo. Choose a tool to edit again.";
+  }
+  const lineCount = editorState.draftPoints.length;
+  if (editorState.draftMode === "start") {
+    return editorState.draftStartHolds.length
+      ? "Drag a start to move it, or click the rock to add another. Resize matched starts with the handle."
+      : "Click the rock to place a start hold. Drag to move it, then optionally expand it into a matched area.";
+  }
+  if (editorState.draftMode === "restricted") {
+    return "Click to mark an off-limits hold. Drag to move, or switch to Erase to remove.";
+  }
+  if (editorState.draftMode === "restricted-line") {
+    return "Click along an off-limits section. Double-click or tap + to start another disconnected section.";
+  }
+  if (editorState.draftMode === "delete") {
+    return "Click any point to remove it. Switch back to Line to keep drawing from the last remaining point.";
+  }
+  if (lineCount) {
+    return `Click to extend · drag to move · click a segment to insert · ${lineCount} pts`;
+  }
+  if (editorState.draftStartHolds.length > 1) {
+    return "Click the rock to extend the line from between the start holds.";
+  }
+  if (editorState.draftStartHolds.length === 1) {
+    return "Click the rock to extend the line from the start hold.";
+  }
+  return "Click from the start toward the topout to draw the line.";
+}
+
 function escapeHtml(value = "") {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -155,6 +270,22 @@ function selectedProblem() {
   return editorState.boulder?.problems?.find((problem) => problem.id === editorState.selectedProblemId) ?? null;
 }
 
+function problemIsEditableOnPhoto(problem, photo = editorState.photo) {
+  if (!problem || !photo) return false;
+  if (!problem.photoId) return true;
+  return problem.photoId === photo.id;
+}
+
+function problemMatchesQuery(problem, query = editorState.problemQuery) {
+  const needle = String(query ?? "").trim().toLowerCase();
+  if (!needle) return true;
+  return [problem?.nameJa, problem?.nameEn, problem?.grade, problem?.gradeRaw, problem?.style, problem?.id]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+    .includes(needle);
+}
+
 function uniqueBoulderId(base) {
   const boulderBase = slugify(base).replace(/^new-problem$/, "new-boulder");
   let id = boulderBase;
@@ -179,6 +310,7 @@ function createNewBoulder() {
   const id = uniqueBoulderId(`${editorState.area.id}-new-boulder`);
   const boulder = {
     id,
+    sourceFile: `boulders/${id}.json`,
     guideLetter: nextGuideLetter(),
     nameJa: "新しい岩",
     nameEn: "New Boulder",
@@ -189,10 +321,12 @@ function createNewBoulder() {
 
   editorState.area.boulders ??= [];
   editorState.area.boulders.push(boulder);
+  markBoulderDirty(boulder);
   editorState.boulder = boulder;
   editorState.photo = null;
   editorState.selectedProblemId = null;
   editorState.drawing = false;
+  editorBoulderMapView = null;
   resetDraft();
   renderEditor();
 }
@@ -212,11 +346,9 @@ function currentRestrictedDraftLine() {
   return editorState.draftRestrictedLines[editorState.draftRestrictedLines.length - 1];
 }
 
-function restrictedLineGroupAt(problem, groupIndex) {
+function restrictedLineGroupAt(_problem, groupIndex) {
   if (!Number.isInteger(groupIndex) || groupIndex < 0) return undefined;
-  const committed = problem?.restrictedLines ?? [];
-  if (groupIndex < committed.length) return committed[groupIndex];
-  return editorState.draftRestrictedLines[groupIndex - committed.length];
+  return editorState.draftRestrictedLines[groupIndex];
 }
 
 function startNewRestrictedSection() {
@@ -281,8 +413,140 @@ function draftPointCount() {
 }
 
 function editablePoints(problem, field, draftPoints) {
-  if (draftPoints.length > 0) return draftPoints;
+  if (editorState.draftHydratedProblemId === problem?.id) return draftPoints;
   return Array.isArray(problem?.[field]) ? problem[field] : [];
+}
+
+function getPointGroup(kind, groupIndex) {
+  if (kind === "line") return editorState.draftPoints;
+  if (kind === "start") return editorState.draftStartHolds;
+  if (kind === "restricted") return editorState.draftRestrictedHolds;
+  if (kind === "restricted-line") return editorState.draftRestrictedLines[groupIndex];
+  return null;
+}
+
+function setPointAt(kind, index, point, groupIndex) {
+  const group = getPointGroup(kind, groupIndex);
+  if (!group || !Number.isInteger(index) || !group[index]) return;
+  if (kind === "start") {
+    const existing = normalizeStartHold(group[index]);
+    group[index] = serializeStartHold({
+      x: point[0],
+      y: point[1],
+      r: existing?.r ?? 0
+    });
+    return;
+  }
+  if (kind === "line" && index === 0) lastSeededLineOrigin = null;
+  group[index] = point;
+}
+
+function pruneRestrictedLines() {
+  editorState.draftRestrictedLines = editorState.draftRestrictedLines.filter((line, index, lines) => {
+    if (line.length > 1) return true;
+    return line.length === 1 && index === lines.length - 1 && editorState.draftMode === "restricted-line";
+  });
+}
+
+function deleteDraftPoint(kind, index, groupIndex) {
+  const group = getPointGroup(kind, groupIndex);
+  if (!group || !Number.isInteger(index) || index < 0 || index >= group.length) return false;
+  group.splice(index, 1);
+  if (kind === "start") {
+    editorState.selectedStartHoldIndex = editorState.draftStartHolds.length
+      ? Math.min(index, editorState.draftStartHolds.length - 1)
+      : null;
+    ensureLineStartsFromHolds();
+  }
+  pruneRestrictedLines();
+  return true;
+}
+
+function nearestVertexIndex(point, points, maxDistance = VERTEX_HIT_DISTANCE) {
+  let nearest = null;
+  (points ?? []).forEach((candidate, index) => {
+    const candidatePoint = startHoldPoint(candidate) ?? candidate;
+    if (!Array.isArray(candidatePoint) || candidatePoint.length < 2) return;
+    const distance = Math.hypot(candidatePoint[0] - point[0], candidatePoint[1] - point[1]);
+    if (distance <= maxDistance && (!nearest || distance < nearest.distance)) nearest = { index, distance };
+  });
+  return nearest?.index ?? null;
+}
+
+function closestPointOnSegment(point, start, end) {
+  const dx = end[0] - start[0];
+  const dy = end[1] - start[1];
+  const lengthSquared = dx * dx + dy * dy;
+  if (lengthSquared === 0) {
+    return { point: [...start], t: 0, distance: Math.hypot(point[0] - start[0], point[1] - start[1]) };
+  }
+  const t = Math.max(0, Math.min(1, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / lengthSquared));
+  const x = start[0] + t * dx;
+  const y = start[1] + t * dy;
+  return { point: [x, y], t, distance: Math.hypot(point[0] - x, point[1] - y) };
+}
+
+function startHoldLineOrigin() {
+  const holds = editorState.draftStartHolds.map((hold) => normalizeStartHold(hold)).filter(Boolean);
+  if (holds.length === 0) return null;
+  const x = holds.reduce((sum, hold) => sum + hold.x, 0) / holds.length;
+  const y = holds.reduce((sum, hold) => sum + hold.y, 0) / holds.length;
+  return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+}
+
+function pointsNear(left, right, distance = VERTEX_HIT_DISTANCE) {
+  return Boolean(left && right && Math.hypot(left[0] - right[0], left[1] - right[1]) <= distance);
+}
+
+function ensureLineStartsFromHolds() {
+  const origin = startHoldLineOrigin();
+  if (!origin) return false;
+
+  const line = editorState.draftPoints;
+  if (line.length === 0) {
+    line.push([...origin]);
+    lastSeededLineOrigin = origin;
+    return true;
+  }
+
+  const first = line[0];
+  const matchesSeed = pointsNear(first, lastSeededLineOrigin, 0.6);
+  const matchesOrigin = pointsNear(first, origin);
+  const matchesAHold = editorState.draftStartHolds.some((hold) => {
+    const normalized = normalizeStartHold(hold);
+    return normalized && pointsNear(first, [normalized.x, normalized.y]);
+  });
+
+  if (line.length === 1 || matchesSeed || matchesOrigin || matchesAHold) {
+    line[0] = [...origin];
+    lastSeededLineOrigin = origin;
+    return true;
+  }
+
+  return false;
+}
+
+function insertOrAppendLinePoint(point) {
+  const line = editorState.draftPoints;
+  ensureLineStartsFromHolds();
+  if (line.length === 0) {
+    line.push(point);
+    return "append";
+  }
+  if (nearestVertexIndex(point, line, VERTEX_HIT_DISTANCE) !== null) return "vertex";
+
+  let best = null;
+  for (let index = 0; index < line.length - 1; index += 1) {
+    const hit = closestPointOnSegment(point, line[index], line[index + 1]);
+    if (!best || hit.distance < best.distance) best = { ...hit, index };
+  }
+  if (best && best.distance <= LINE_INSERT_DISTANCE && best.t > 0.08 && best.t < 0.92) {
+    line.splice(best.index + 1, 0, [Number(best.point[0].toFixed(1)), Number(best.point[1].toFixed(1))]);
+    return "insert";
+  }
+
+  line.push(point);
+  return "append";
 }
 
 function removeNearestPoint(point) {
@@ -293,8 +557,7 @@ function removeNearestPoint(point) {
     editablePoints(problem, "line", editorState.draftPoints),
     editablePoints(problem, "startHolds", editorState.draftStartHolds),
     editablePoints(problem, "restrictedHolds", editorState.draftRestrictedHolds),
-    ...editorState.draftRestrictedLines,
-    ...(problem.restrictedLines ?? [])
+    ...editorState.draftRestrictedLines
   ];
   let nearest = null;
 
@@ -352,11 +615,14 @@ function photoForBoulderJson(photo) {
   };
 }
 
-function problemForBoulderJson(problem) {
+function problemForBoulderJson(problem, boulder = editorState.boulder) {
   if (!problem) return null;
+  const fallbackPhotoId = boulder?.id === editorState.boulder?.id
+    ? (editorState.photo?.id ?? "")
+    : "";
   const sourceProblem = {
     ...problem,
-    photoId: problem.photoId ?? editorState.photo?.id ?? "",
+    photoId: problem.photoId ?? fallbackPhotoId,
     line: problem.line ?? []
   };
 
@@ -364,36 +630,198 @@ function problemForBoulderJson(problem) {
   return sourceProblem;
 }
 
-function boulderJson() {
-  const problem = selectedProblem();
-  const problems = (editorState.boulder?.problems ?? []).map((item) => {
-    const sourceProblem = problemForBoulderJson(item);
+function markBoulderDirty(boulder = editorState.boulder) {
+  if (!boulder?.id) return;
+  const wasMultiple = editorState.dirtyBoulderIds.size > 1;
+  editorState.dirtyBoulderIds.add(boulder.id);
+  if (!wasMultiple && editorState.dirtyBoulderIds.size > 1) {
+    editorState.jsonScope = "updated";
+  }
+  if (boulder.id !== editorState.boulder?.id) {
+    editorState.jsonScope = "updated";
+  }
+}
+
+function dirtyBoulders() {
+  return (editorState.area?.boulders ?? []).filter((boulder) => editorState.dirtyBoulderIds.has(boulder.id));
+}
+
+function boulderLabel(boulder) {
+  if (!boulder) return "";
+  return boulder.guideLetter ? `${boulder.guideLetter}. ${boulder.nameJa}` : (boulder.nameJa ?? boulder.id);
+}
+
+function boulderSourcePath(boulder) {
+  if (!boulder || !editorState.area) return "";
+  const relative = boulder.sourceFile || `boulders/${boulder.id}.json`;
+  return `content/areas/${editorState.area.id}/${relative}`;
+}
+
+function serializeBoulder(boulder) {
+  if (!boulder) return null;
+  const isSelected = boulder.id === editorState.boulder?.id;
+  const problem = isSelected ? selectedProblem() : null;
+  const problems = (boulder.problems ?? []).map((item) => {
+    const sourceProblem = problemForBoulderJson(item, boulder);
     if (!problem || item.id !== problem.id) return sourceProblem;
+
+    if (editorState.draftHydratedProblemId !== problem.id) return sourceProblem;
 
     return {
       ...sourceProblem,
-      line: editorState.draftPoints.length > 0 ? editorState.draftPoints : sourceProblem.line,
-      startHolds: editorState.draftStartHolds.length > 0
-        ? editorState.draftStartHolds.map((hold) => serializeStartHold(hold)).filter(Boolean)
-        : sourceProblem.startHolds,
-      restrictedHolds: editorState.draftRestrictedHolds.length > 0 ? editorState.draftRestrictedHolds : sourceProblem.restrictedHolds,
-      restrictedLines: (() => {
-        const draftLines = completeDraftRestrictedLines();
-        return draftLines.length > 0
-          ? [...(sourceProblem.restrictedLines ?? []), ...draftLines]
-          : sourceProblem.restrictedLines;
-      })(),
+      line: editorState.draftPoints.map((point) => [...point]),
+      startHolds: editorState.draftStartHolds.map((hold) => serializeStartHold(hold)).filter(Boolean),
+      restrictedHolds: editorState.draftRestrictedHolds.map((point) => [...point]),
+      restrictedLines: completeDraftRestrictedLines(),
       restrictionNote: editorState.restrictionNote
     };
   });
 
-  const sourceBoulder = {
-    ...editorState.boulder,
-    photos: (editorState.boulder?.photos ?? []).map(photoForBoulderJson),
+  const {
+    sourceFile: _sourceFile,
+    photos: _photos,
+    problems: _problems,
+    ...rest
+  } = boulder;
+
+  return {
+    ...rest,
+    photos: (boulder.photos ?? []).map(photoForBoulderJson),
     problems
   };
+}
 
-  return JSON.stringify(sourceBoulder, null, 2);
+function updatedBouldersPayload() {
+  return {
+    areaId: editorState.area?.id ?? "",
+    updates: dirtyBoulders().map((boulder) => ({
+      path: boulderSourcePath(boulder),
+      boulder: serializeBoulder(boulder)
+    }))
+  };
+}
+
+function exportJsonText() {
+  if (editorState.jsonScope === "updated") {
+    return JSON.stringify(updatedBouldersPayload(), null, 2);
+  }
+  return JSON.stringify(serializeBoulder(editorState.boulder), null, 2);
+}
+
+function dirtyChipLabel() {
+  const dirty = editorState.dirtyBoulderIds.size;
+  if (dirty > 0) return `${dirty} updated`;
+  return String(editorState.area?.boulders?.length ?? 0);
+}
+
+function boulderMarkerClass(boulder) {
+  const isActive = boulder.id === editorState.boulder?.id;
+  const isDirty = editorState.dirtyBoulderIds.has(boulder.id);
+  return `boulder-map-marker${isActive ? " active" : ""}${isDirty ? " dirty" : ""}`;
+}
+
+function boulderMarkerIcon(boulder) {
+  return window.L.divIcon({
+    className: boulderMarkerClass(boulder),
+    html: `<span>${escapeHtml(boulder.guideLetter ?? "")}</span><strong>${escapeHtml(boulder.nameJa)}</strong>`,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+  });
+}
+
+function setBoulderMarkerAppearance(boulder) {
+  const marker = editorBoulderMarkers.get(boulder?.id);
+  if (!marker || !window.L) return;
+  marker.setIcon(boulderMarkerIcon(boulder));
+}
+
+function refreshDirtyIndicators() {
+  const chip = app.querySelector("#editorDirtyChip");
+  if (chip) chip.textContent = dirtyChipLabel();
+
+  (editorState.area?.boulders ?? []).forEach((boulder) => {
+    setBoulderMarkerAppearance(boulder);
+    const pin = app.querySelector(`.editor-boulder-pin[data-boulder-id="${CSS.escape(boulder.id)}"]`);
+    pin?.classList.toggle("dirty", editorState.dirtyBoulderIds.has(boulder.id));
+    pin?.classList.toggle("active", boulder.id === editorState.boulder?.id);
+  });
+}
+
+function refreshExportPanel() {
+  const panel = app.querySelector("#editorExportPanel");
+  if (panel) panel.innerHTML = renderExportPanelInner();
+  refreshDirtyIndicators();
+}
+
+function renderExportPanelInner() {
+  const dirty = dirtyBoulders();
+  const updatedScope = editorState.jsonScope === "updated";
+  const copyDisabled = updatedScope && dirty.length === 0;
+  const copyLabel = updatedScope
+    ? (dirty.length === 1 ? "Copy 1 updated boulder" : `Copy ${dirty.length} updated boulders`)
+    : "Copy boulder JSON";
+
+  return `
+    <div class="editor-json-scope" role="tablist" aria-label="JSON export">
+      <button type="button" class="${updatedScope ? "" : "active"}" data-json-scope="current" aria-selected="${updatedScope ? "false" : "true"}">This boulder</button>
+      <button type="button" class="${updatedScope ? "active" : ""}" data-json-scope="updated" aria-selected="${updatedScope ? "true" : "false"}">Updated (${dirty.length})</button>
+    </div>
+    ${updatedScope ? `
+      <ul class="editor-updated-list">
+        ${dirty.map((boulder) => `
+          <li class="${boulder.id === editorState.boulder?.id ? "active" : ""}">
+            <button type="button" class="editor-updated-select" data-select-updated="${escapeHtml(boulder.id)}">
+              <strong>${escapeHtml(boulderLabel(boulder))}</strong>
+              <span>${escapeHtml(boulderSourcePath(boulder))}</span>
+            </button>
+            <button type="button" class="secondary-action editor-copy-one" data-copy-boulder="${escapeHtml(boulder.id)}">Copy</button>
+          </li>
+        `).join("") || `<li class="editor-updated-empty">Edit boulders or drag pins to collect updates for a pull request.</li>`}
+      </ul>
+    ` : ""}
+    <label class="json-label" for="lineJson">${updatedScope ? "Updated boulder JSON" : "Boulder JSON"}</label>
+    <textarea id="lineJson" readonly class="${updatedScope && dirty.length > 1 ? "editor-json-multiple" : ""}">${escapeHtml(exportJsonText())}</textarea>
+    <button class="secondary-action full-width" id="copyLineJson" ${copyDisabled ? "disabled" : ""}>${copyLabel}</button>
+  `;
+}
+
+async function copyText(value, button) {
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const textarea = app.querySelector("#lineJson");
+    if (!textarea) return;
+    const previous = textarea.value;
+    textarea.value = value;
+    textarea.select();
+    document.execCommand("copy");
+    textarea.value = previous;
+  }
+
+  if (!button) return;
+  const previousLabel = button.textContent;
+  button.textContent = "Copied";
+  window.setTimeout(() => {
+    if (button.textContent === "Copied") button.textContent = previousLabel;
+  }, 1500);
+}
+
+async function copyBoulderJson(boulderId, button) {
+  const boulder = editorState.area?.boulders?.find((item) => item.id === boulderId);
+  if (!boulder) return;
+  if (boulder.id === editorState.boulder?.id) commitDraftToSelectedProblem();
+  await copyText(JSON.stringify(serializeBoulder(boulder), null, 2), button);
+}
+
+async function copyExportJson(button) {
+  commitDraftToSelectedProblem();
+  const textarea = app.querySelector("#lineJson");
+  const value = exportJsonText();
+  if (textarea) {
+    textarea.value = value;
+    textarea.select();
+  }
+  await copyText(value, button);
 }
 
 function markerPoint(point, className) {
@@ -402,9 +830,10 @@ function markerPoint(point, className) {
   return `<span class="topo-marker ${className}${areaClass}" style="left:${hold.x}%;top:${hold.y}%;"></span>`;
 }
 
-function deletePointMarker(point, kind, index, groupIndex = "") {
+function editorVertexMarker(point, kind, index, { groupIndex = "", extraClass = "" } = {}) {
   const hold = normalizeStartHold(point) ?? { x: point?.[0], y: point?.[1] };
-  return `<span class="topo-marker editor-point-target ${kind}-point" data-point-kind="${kind}" data-point-index="${index}" data-point-group="${groupIndex}" style="left:${hold.x}%;top:${hold.y}%;"></span>`;
+  const erase = editorState.draftMode === "delete" ? "is-erase" : "";
+  return `<button class="editor-vertex ${kind}-point ${erase} ${extraClass}" type="button" data-point-kind="${kind}" data-point-index="${index}" data-point-group="${groupIndex}" style="left:${hold.x}%;top:${hold.y}%;" aria-label="${kind} point ${index + 1}"></button>`;
 }
 
 function clampPercent(value) {
@@ -450,14 +879,15 @@ function renderEditorBoulderMap() {
   const selectedCoordinates = selected.coordinates ?? null;
 
   return `
-    <div class="editor-map-card">
-      <div class="editor-map-header">
+    <details class="editor-map-card" id="editorMapDetails" ${editorState.areaBouldersOpen ? "open" : ""}>
+      <summary class="editor-map-header">
         <div>
           <p class="eyebrow">Area boulders</p>
-          <strong>${escapeHtml(selected.guideLetter ? `${selected.guideLetter}. ${selected.nameJa}` : selected.nameJa)}</strong>
+          <strong>${escapeHtml(boulderLabel(selected))}</strong>
         </div>
-        <span class="chip">${boulders.length}</span>
-      </div>
+        <span class="chip" id="editorDirtyChip">${escapeHtml(dirtyChipLabel())}</span>
+      </summary>
+      <p class="summary editor-map-hint">Drag any pin to set GPS. Updates stay available to copy together or one at a time.</p>
       <div class="local-map real-map editor-boulder-map" id="editorBoulderMap" aria-label="Editable boulder GPS map">
         <div class="map-fallback" aria-hidden="true">
           <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -466,7 +896,7 @@ function renderEditorBoulderMap() {
           </svg>
           ${boulders.map((boulder) => `
             <button
-              class="boulder-pin editor-boulder-pin ${boulder.id === selected.id ? "active" : ""}"
+              class="boulder-pin editor-boulder-pin ${boulder.id === selected.id ? "active" : ""} ${editorState.dirtyBoulderIds.has(boulder.id) ? "dirty" : ""}"
               type="button"
               style="left:${clampPercent(boulder.map?.x ?? 50)}%;top:${clampPercent(boulder.map?.y ?? 50)}%;"
               data-boulder-id="${escapeHtml(boulder.id)}"
@@ -501,7 +931,7 @@ function renderEditorBoulderMap() {
           <input id="boulderLng" type="number" step="0.000001" value="${selectedCoordinates ? roundCoordinate(selectedCoordinates.lng) ?? "" : ""}">
         </label>
       </div>
-    </div>
+    </details>
   `;
 }
 
@@ -544,6 +974,8 @@ function resetDraft() {
   editorState.selectedStartHoldIndex = null;
   lastRestrictedLineClick = null;
   editorState.restrictionNote = "";
+  editorState.draftHydratedProblemId = null;
+  lastSeededLineOrigin = null;
 }
 
 function ensureDraftStartHolds() {
@@ -567,12 +999,54 @@ function nearestStartHoldIndex(point, maxDistance = 3, holds = editorState.draft
   return nearest?.index ?? null;
 }
 
+function distanceToSegment(point, start, end) {
+  const dx = end[0] - start[0];
+  const dy = end[1] - start[1];
+  const lengthSquared = dx * dx + dy * dy;
+  if (lengthSquared === 0) return Math.hypot(point[0] - start[0], point[1] - start[1]);
+  const t = Math.max(0, Math.min(1, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / lengthSquared));
+  return Math.hypot(point[0] - (start[0] + t * dx), point[1] - (start[1] + t * dy));
+}
+
+function distanceToProblemLine(point, line = []) {
+  if (line.length === 0) return Number.POSITIVE_INFINITY;
+  if (line.length === 1) return Math.hypot(point[0] - line[0][0], point[1] - line[0][1]);
+  return line.slice(1).reduce((nearest, end, index) => (
+    Math.min(nearest, distanceToSegment(point, line[index], end))
+  ), Number.POSITIVE_INFINITY);
+}
+
+function selectEditorProblemFromPhoto(event, point) {
+  const photoProblems = (editorState.boulder?.problems ?? []).filter((problem) => (
+    problem.photoId === editorState.photo?.id && problem.line?.length
+  ));
+  const clickedId = event.target.closest?.(".topo-line, .topo-number")?.dataset?.problemId ?? null;
+  const nearest = photoProblems
+    .map((problem) => ({ problem, distance: distanceToProblemLine(point, problem.line) }))
+    .sort((a, b) => a.distance - b.distance)[0];
+  const problemId = clickedId || ((nearest && nearest.distance <= 7) ? nearest.problem.id : null);
+  if (!problemId) return false;
+  if (problemId === editorState.selectedProblemId) return true;
+
+  commitDraftToSelectedProblem();
+  editorState.selectedProblemId = problemId;
+  resetDraft();
+  renderEditor();
+  return true;
+}
+
+function scrollEditorProblemIntoView(problemId = editorState.selectedProblemId) {
+  if (!problemId) return;
+  const list = app.querySelector(".topo-problems");
+  const row = list?.querySelector(`.problem-select[data-problem-id="${CSS.escape(problemId)}"]`);
+  row?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
 function activateStartHold(index) {
   ensureDraftStartHolds();
   if (!Number.isInteger(index) || !editorState.draftStartHolds[index]) return false;
   editorState.draftMode = "start";
   editorState.drawing = true;
-  editorState.drawingToolsExpanded = true;
   editorState.selectedStartHoldIndex = index;
   return true;
 }
@@ -580,10 +1054,10 @@ function activateStartHold(index) {
 function selectedDraftStartHold() {
   const holds = editorState.draftStartHolds;
   if (!holds.length) return null;
-  const index = Number.isInteger(editorState.selectedStartHoldIndex)
-    ? editorState.selectedStartHoldIndex
-    : holds.length - 1;
-  return holds[index] ? { hold: holds[index], index } : null;
+  let index = editorState.selectedStartHoldIndex;
+  if (!Number.isInteger(index) && editorState.draftMode === "start") index = holds.length - 1;
+  if (!Number.isInteger(index) || !holds[index]) return null;
+  return { hold: holds[index], index };
 }
 
 function setSelectedStartRadius(radius) {
@@ -601,18 +1075,14 @@ function setSelectedStartRadius(radius) {
   editorState.selectedStartHoldIndex = selected.index;
 }
 
-function renderStartAreaCircles(holds, { active = false, selectedIndex = null, showPreview = false } = {}) {
+function renderStartAreaCircles(holds, { active = false, selectedIndex = null } = {}) {
   return holds.map((hold, index) => {
     const normalized = normalizeStartHold(hold);
-    if (!normalized) return "";
+    if (!normalized || !(normalized.r > 0)) return "";
     const selected = selectedIndex === index;
-    const radius = normalized.r > 0
-      ? normalized.r
-      : (showPreview && selected ? DEFAULT_START_AREA_RADIUS : 0);
-    if (!(radius > 0)) return "";
     return `
-      <g class="topo-start-area ${active ? "active" : ""} ${selected ? "selected" : ""} ${normalized.r > 0 ? "" : "preview"}" data-start-index="${index}">
-        <circle cx="${normalized.x}" cy="${normalized.y}" r="${radius}"></circle>
+      <g class="topo-start-area ${active ? "active" : ""} ${selected ? "selected" : ""}" data-start-index="${index}">
+        <circle cx="${normalized.x}" cy="${normalized.y}" r="${normalized.r}"></circle>
       </g>
     `;
   }).join("");
@@ -620,8 +1090,8 @@ function renderStartAreaCircles(holds, { active = false, selectedIndex = null, s
 
 function renderStartRadiusHandle(hold, index) {
   const normalized = normalizeStartHold(hold);
-  if (!normalized) return "";
-  const radius = normalized.r > 0 ? normalized.r : DEFAULT_START_AREA_RADIUS;
+  if (!normalized || !(normalized.r > 0)) return "";
+  const radius = normalized.r;
   return `
     <button class="topo-start-radius-handle" type="button" data-start-index="${index}" style="left:${normalized.x + radius}%;top:${normalized.y}%;" title="Drag to resize matched start" aria-label="Resize matched start area"></button>
   `;
@@ -629,25 +1099,41 @@ function renderStartRadiusHandle(hold, index) {
 
 function commitDraftToSelectedProblem() {
   const problem = selectedProblem();
-  if (!problem) return;
+  if (!problem || editorState.draftHydratedProblemId !== problem.id) return;
 
-  if (editorState.draftPoints.length > 0) {
-    problem.line = editorState.draftPoints.map((point) => [...point]);
-    if (editorState.photo?.id) problem.photoId = editorState.photo.id;
+  if (problem.photoId && editorState.photo?.id && problem.photoId !== editorState.photo.id) return;
+
+  const nextLine = editorState.draftPoints.map((point) => [...point]);
+  const nextStarts = editorState.draftStartHolds.map((hold) => serializeStartHold(hold)).filter(Boolean);
+  const nextRestricted = editorState.draftRestrictedHolds.map((point) => [...point]);
+  const nextRestrictedLines = completeDraftRestrictedLines();
+  let changed = false;
+
+  if (!geometryEqual(problem.line, nextLine)) {
+    problem.line = nextLine;
+    changed = true;
   }
-  if (editorState.draftStartHolds.length > 0) {
-    problem.startHolds = editorState.draftStartHolds.map((hold) => serializeStartHold(hold)).filter(Boolean);
+  if (!problem.photoId && editorState.photo?.id && (nextLine.length > 0 || nextStarts.length > 0)) {
+    problem.photoId = editorState.photo.id;
+    changed = true;
   }
-  if (editorState.draftRestrictedHolds.length > 0) {
-    problem.restrictedHolds = editorState.draftRestrictedHolds.map((point) => [...point]);
+  if (!geometryEqual(problem.startHolds, nextStarts)) {
+    problem.startHolds = nextStarts;
+    changed = true;
   }
-  const draftRestrictedLines = completeDraftRestrictedLines();
-  if (draftRestrictedLines.length > 0) {
-    problem.restrictedLines ??= [];
-    problem.restrictedLines.push(...draftRestrictedLines);
-    editorState.draftRestrictedLines = [];
+  if (!geometryEqual(problem.restrictedHolds, nextRestricted)) {
+    problem.restrictedHolds = nextRestricted;
+    changed = true;
   }
-  problem.restrictionNote = editorState.restrictionNote;
+  if (!geometryEqual(problem.restrictedLines, nextRestrictedLines)) {
+    problem.restrictedLines = nextRestrictedLines;
+    changed = true;
+  }
+  if ((problem.restrictionNote ?? "") !== editorState.restrictionNote) {
+    problem.restrictionNote = editorState.restrictionNote;
+    changed = true;
+  }
+  if (changed) markBoulderDirty();
 }
 
 function uniquePhotoId(base) {
@@ -715,9 +1201,91 @@ function addUploadedPhoto(file) {
   editorState.photo = photo;
   editorState.selectedProblemId = null;
   editorState.drawing = false;
+  markBoulderDirty();
   resetDraft();
   renderEditor();
   hydratePhotoDimensions(photo);
+}
+
+function renderToolButton(mode, label, title, enabled) {
+  return `
+    <button class="editor-tool-button ${editorState.draftMode === mode ? "active" : ""}" data-draft-mode="${mode}" title="${title}" aria-label="${title}" ${enabled ? "" : "disabled"}>
+      ${EDITOR_TOOL_ICONS[mode]}
+      <small>${label}</small>
+    </button>
+  `;
+}
+
+function renderEditorCanvasTools(activeProblem) {
+  const enabled = Boolean(activeProblem);
+  const editingStarts = editorState.draftMode === "start";
+  const selectedStart = selectedDraftStartHold();
+  const selectedStartRadius = selectedStart ? (normalizeStartHold(selectedStart.hold)?.r ?? 0) : 0;
+  const toolCount = currentToolPointCount();
+  const showStartInspector = enabled && Boolean(selectedStart);
+  const showRestrictionInspector = enabled && (editorState.draftMode === "restricted" || editorState.draftMode === "restricted-line");
+  const clearLabel = editorState.draftMode === "start"
+    ? "Clear starts"
+    : editorState.draftMode === "restricted"
+      ? "Clear off-limits holds"
+      : editorState.draftMode === "restricted-line"
+        ? "Clear boundaries"
+        : "Clear line";
+
+  return `
+    <div class="editor-canvas-tools ${showStartInspector || showRestrictionInspector ? "has-inspector" : ""} ${editorState.canvasToolsPosition ? "is-moved" : ""}" id="editorCanvasTools">
+      ${showStartInspector ? `
+        <div class="editor-inspector editor-start-inspector">
+          <strong>${selectedStart ? `S${selectedStart.index + 1}` : "Start"}</strong>
+          <div class="editor-start-kind" role="tablist" aria-label="Start hold type">
+            <button class="${selectedStart && selectedStartRadius === 0 ? "active" : ""}" id="makePointStart" type="button" ${selectedStart ? "" : "disabled"}>Point</button>
+            <button class="${selectedStart && selectedStartRadius > 0 ? "active" : ""}" id="makeMatchedStart" type="button" ${selectedStart ? "" : "disabled"}>Area</button>
+          </div>
+          ${selectedStart && selectedStartRadius > 0 ? `
+            <label class="editor-start-radius-mini" for="startHoldRadius">
+              <input id="startHoldRadius" type="range" min="0.5" max="${MAX_START_AREA_RADIUS}" step="0.5" value="${selectedStartRadius}">
+              <span>${selectedStartRadius.toFixed(1)}</span>
+            </label>
+          ` : `<input class="visually-hidden" id="startHoldRadius" type="range" min="0" max="${MAX_START_AREA_RADIUS}" step="0.5" value="${selectedStartRadius}" ${selectedStart ? "" : "disabled"}>`}
+          <button class="editor-inspector-action" id="removeStartHold" type="button" ${selectedStart ? "" : "disabled"} aria-label="Remove start hold">Remove</button>
+        </div>
+      ` : ""}
+      ${showRestrictionInspector ? `
+        <div class="editor-inspector">
+          <label class="editor-inspector-label" for="restrictionNote">Off-limits note</label>
+          <textarea id="restrictionNote" rows="2" placeholder="Optional note about restricted holds or sections">${escapeHtml(editorState.restrictionNote)}</textarea>
+        </div>
+      ` : ""}
+      <p class="editor-mode-hint">${editorModeHelp()}</p>
+      <div class="editor-canvas-toolbar" role="toolbar" aria-label="Topo drawing tools">
+        <button class="editor-tools-drag" id="editorToolsDrag" type="button" title="Drag to move tools. Double-click to reset." aria-label="Move drawing tools">
+          ${EDITOR_TOOL_ICONS.drag}
+        </button>
+        <div class="editor-tool-group">
+          ${renderToolButton("line", "Line", "Draw or edit the problem line", enabled)}
+          ${renderToolButton("start", "Start", "Place or edit start holds", enabled)}
+          ${renderToolButton("restricted", "Off", "Mark off-limits holds", enabled)}
+          ${renderToolButton("restricted-line", "Bound", "Draw off-limits sections", enabled)}
+          ${renderToolButton("delete", "Erase", "Delete points", enabled)}
+        </div>
+        ${editorState.draftMode === "restricted-line" ? `
+          <button class="editor-tool-button icon-only" id="newRestrictedSection" title="Start a new disconnected off-limits section" aria-label="Start a new disconnected off-limits section" ${(editorState.draftRestrictedLines.at(-1)?.length ?? 0) < 2 ? "disabled" : ""}>
+            ${EDITOR_TOOL_ICONS.plus}
+          </button>
+        ` : ""}
+        <span class="editor-tool-divider" aria-hidden="true"></span>
+        <div class="editor-tool-group compact">
+          <button class="editor-tool-button icon-only" id="undoPoint" title="Undo last point" aria-label="Undo last point" ${!enabled || toolCount === 0 ? "disabled" : ""}>
+            ${EDITOR_TOOL_ICONS.undo}
+          </button>
+          <button class="editor-tool-button icon-only" id="clearDraft" title="${clearLabel}" aria-label="${clearLabel}" ${!enabled || toolCount === 0 ? "disabled" : ""}>
+            ${EDITOR_TOOL_ICONS.clear}
+          </button>
+          <button class="editor-tool-button editor-done-button" id="finishEditing" type="button" title="Finish this line and keep it on the photo" ${!enabled || !editorState.editing ? "disabled" : ""}>Done</button>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function renderEditor() {
@@ -727,29 +1295,26 @@ function renderEditor() {
   }
 
   const allProblems = editorState.boulder.problems ?? [];
-  const photoProblems = editorState.photo
-    ? (editorState.boulder.problems ?? []).filter((problem) => problem.photoId === editorState.photo.id)
+  const problemsOnThisPhoto = editorState.photo
+    ? allProblems.filter((problem) => problem.photoId === editorState.photo.id)
     : [];
-  editorState.selectedProblemId ??= photoProblems[0]?.id ?? null;
+  editorState.selectedProblemId ??= problemsOnThisPhoto[0]?.id ?? null;
+  ensureDraftHydrated();
   const activeProblem = allProblems.find((problem) => problem.id === editorState.selectedProblemId) ?? null;
-  const activeProblemOnPhoto = activeProblem?.photoId === editorState.photo?.id;
-  const photoActiveProblem = activeProblemOnPhoto ? activeProblem : null;
-  const editableLinePoints = editablePoints(photoActiveProblem, "line", editorState.draftPoints);
-  const editableStartPoints = editablePoints(photoActiveProblem, "startHolds", editorState.draftStartHolds);
-  const editableRestrictedPoints = editablePoints(photoActiveProblem, "restrictedHolds", editorState.draftRestrictedHolds);
-  const editableRestrictedLines = photoActiveProblem?.restrictedLines ?? [];
+  const photoActiveProblem = problemIsEditableOnPhoto(activeProblem) ? activeProblem : null;
+  const photoProblems = editorState.photo
+    ? allProblems.filter((problem) => (
+        problem.photoId === editorState.photo.id
+        || (photoActiveProblem && problem.id === photoActiveProblem.id)
+      ))
+    : [];
+  editorState.drawing = Boolean(photoActiveProblem) && editorState.editing;
   const editingStarts = editorState.draftMode === "start";
-  const selectedStart = editingStarts ? selectedDraftStartHold() : null;
-  const selectedStartRadius = selectedStart ? (normalizeStartHold(selectedStart.hold)?.r ?? 0) : 0;
+  const selectedStart = selectedDraftStartHold();
+  const editableLinePoints = photoActiveProblem ? editorState.draftPoints : [];
+  const editableRestrictedPoints = photoActiveProblem ? editorState.draftRestrictedHolds : [];
+  const editableRestrictedLines = photoActiveProblem ? editorState.draftRestrictedLines : [];
   if (!editorState.restrictionNote) editorState.restrictionNote = activeProblem?.restrictionNote ?? "";
-
-  const startModeHelp = editingStarts
-    ? "Click to place a start hold. Select one, then drag the handle or use the radius slider for a matched start area."
-    : (editorState.draftMode === "delete"
-      ? "Tap a highlighted point to remove it."
-      : (editorState.draftMode === "restricted-line"
-        ? "Click along an off-limits section. Double-click or tap + to start another disconnected section, then apply."
-        : (editorState.drawing ? "Click points from the start toward the topout." : "Choose a drawing mode to begin.")));
 
   app.innerHTML = `
     <section class="detail-panel editor-panel">
@@ -770,127 +1335,71 @@ function renderEditor() {
       <div class="topo-workbench editor-workbench">
         <div class="editor-photo-stack">
           ${editorState.photo ? `
-            <div class="topo-stage ${editorState.drawing ? "drawing" : ""}" id="topoStage"${topoPhotoFrameStyle(editorState.photo)}>
+            <div class="topo-stage ${editorState.drawing ? "drawing" : ""} mode-${editorState.draftMode}" id="topoStage"${topoPhotoFrameStyle(editorState.photo)}>
               <img src="${escapeHtml(selectedPhotoPreviewSrc())}" alt="${editorState.boulder.nameJa} topo photo" decoding="async" fetchpriority="high">
               <svg class="topo-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Boulder problem lines">
                 ${photoProblems.map((problem) => {
                   const isActive = problem.id === editorState.selectedProblemId;
-                  const starts = isActive && editorState.draftStartHolds.length > 0
-                    ? editorState.draftStartHolds
-                    : (problem.startHolds?.length > 0 ? problem.startHolds : []);
+                  const line = isActive ? editorState.draftPoints : problem.line;
+                  const starts = isActive ? editorState.draftStartHolds : (problem.startHolds?.length > 0 ? problem.startHolds : []);
                   return `
                     ${renderStartAreaCircles(starts, {
                       active: isActive,
-                      selectedIndex: isActive && editingStarts ? selectedStart?.index ?? null : null,
-                      showPreview: isActive && editingStarts
+                      selectedIndex: isActive ? selectedStart?.index ?? null : null
                     })}
                     <g class="topo-line ${isActive ? "active" : ""}" data-problem-id="${problem.id}">
-                      <polyline points="${pointsAttribute(problem.line)}"></polyline>
+                      <polyline points="${pointsAttribute(line)}"></polyline>
                     </g>
                   `;
                 }).join("")}
-                ${editorState.draftPoints.length > 0 ? `
-                  <g class="topo-line draft active">
-                    <polyline points="${pointsAttribute(editorState.draftPoints)}"></polyline>
-                  </g>
-                ` : ""}
-                ${(photoActiveProblem?.restrictedLines ?? []).map((line) => `
-                  <g class="topo-restricted-line">
-                    <polyline points="${pointsAttribute(line)}"></polyline>
-                  </g>
-                `).join("")}
-                ${renderDraftRestrictedLines()}
+                ${editableRestrictedLines.map((line, index) => {
+                  if (!line.length) return "";
+                  const last = line[line.length - 1];
+                  const isCurrent = index === editableRestrictedLines.length - 1 && editorState.draftMode === "restricted-line";
+                  return `
+                    <g class="topo-restricted-line ${isCurrent ? "draft" : ""}">
+                      ${line.length > 1 ? `<polyline points="${pointsAttribute(line)}"></polyline>` : ""}
+                      ${isCurrent || line.length === 1 ? `<circle cx="${last[0]}" cy="${last[1]}" r="1.15"></circle>` : ""}
+                    </g>
+                  `;
+                }).join("")}
               </svg>
               <div class="topo-marker-layer" aria-hidden="true">
                 ${photoProblems.flatMap((problem) => {
                   const isActive = problem.id === editorState.selectedProblemId;
-                  const starts = isActive && editorState.draftStartHolds.length > 0
+                  const starts = isActive
                     ? []
                     : (problem.startHolds?.length > 0 ? problem.startHolds : (problem.line?.[0] ? [problem.line[0]] : []));
-                  const end = problem.line?.at(-1);
+                  const end = (isActive ? editorState.draftPoints : problem.line)?.at(-1);
                   const index = allProblems.findIndex((item) => item.id === problem.id);
                   return [
                     ...starts.map((point) => markerPoint(point, `start ${isActive ? "active" : ""}`)),
-                    end ? `<span class="topo-number ${isActive ? "active" : ""}" style="left:${end[0]}%;top:${Math.max(4, end[1] - 3)}%;">${index + 1}</span>` : "",
-                    ...(isActive ? (problem.restrictedHolds ?? []).map((point) => markerPoint(point, "restricted")) : [])
+                    end ? `<span class="topo-number ${isActive ? "active" : ""}" data-problem-id="${problem.id}" style="left:${end[0]}%;top:${Math.max(4, end[1] - 3)}%;">${index + 1}</span>` : ""
                   ].join("");
                 }).join("")}
                 ${editorState.draftStartHolds.map((point, index) => `
-                  <button class="topo-marker start active ${normalizeStartHold(point)?.r > 0 ? "area" : ""} ${editorState.selectedStartHoldIndex === index ? "selected" : ""}" type="button" data-start-index="${index}" style="left:${normalizeStartHold(point)?.x}%;top:${normalizeStartHold(point)?.y}%;">
-                    ${editorState.draftStartHolds.length > 1 ? `<i>S</i>` : ""}
+                  <button class="topo-marker start active ${normalizeStartHold(point)?.r > 0 ? "area" : ""} ${selectedStart?.index === index ? "selected" : ""} ${editorState.draftMode === "delete" ? "is-erase" : ""}" type="button" data-point-kind="start" data-point-index="${index}" data-start-index="${index}" style="left:${normalizeStartHold(point)?.x}%;top:${normalizeStartHold(point)?.y}%;">
+                    ${editorState.draftStartHolds.length > 1 ? `<i>${index + 1}</i>` : ""}
                   </button>
                 `).join("")}
+                ${!editorState.draftStartHolds.length && editorState.draftPoints[0] ? `
+                  <button class="topo-marker start implied" type="button" data-seed-start="true" style="left:${editorState.draftPoints[0][0]}%;top:${editorState.draftPoints[0][1]}%;" title="Set start hold" aria-label="Set start hold from the first line point"></button>
+                ` : ""}
                 ${editingStarts && selectedStart ? renderStartRadiusHandle(selectedStart.hold, selectedStart.index) : ""}
-                ${editorState.draftRestrictedHolds.map((point) => markerPoint(point, "restricted")).join("")}
-                ${editorState.draftMode === "delete" ? [
-                  ...editableLinePoints.map((point, index) => deletePointMarker(point, "line", index)),
-                  ...editableStartPoints.map((point, index) => deletePointMarker(point, "start", index)),
-                  ...editableRestrictedPoints.map((point, index) => deletePointMarker(point, "restricted", index)),
-                  ...[...editableRestrictedLines, ...editorState.draftRestrictedLines].flatMap((line, groupIndex) => line.map((point, index) => deletePointMarker(point, "restricted-line", index, groupIndex)))
+                ${editableRestrictedPoints.map((point, index) => `
+                  <button class="topo-marker restricted ${editorState.draftMode === "delete" ? "is-erase" : ""}" type="button" data-point-kind="restricted" data-point-index="${index}" style="left:${point[0]}%;top:${point[1]}%;" aria-label="Off-limits hold ${index + 1}"></button>
+                `).join("")}
+                ${photoActiveProblem ? [
+                  ...editableLinePoints.map((point, index) => editorVertexMarker(point, "line", index, {
+                    extraClass: [
+                      index === 0 ? "is-origin" : "",
+                      index === editableLinePoints.length - 1 ? "is-end" : ""
+                    ].filter(Boolean).join(" ")
+                  })),
+                  ...editableRestrictedLines.flatMap((line, groupIndex) => line.map((point, index) => editorVertexMarker(point, "restricted-line", index, { groupIndex })))
                 ].join("") : ""}
               </div>
-              <div class="editor-canvas-tools ${editorState.drawingToolsExpanded ? "expanded" : ""}" id="editorCanvasTools">
-                <div class="editor-canvas-toolbar" role="toolbar" aria-label="Topo drawing tools">
-                  <button class="editor-tool-button ${editorState.draftMode === "line" ? "active" : ""}" data-draft-mode="line" title="Draw problem line" aria-label="Draw problem line" ${!activeProblem ? "disabled" : ""}>
-                    <span aria-hidden="true">╱</span><small>Line</small>
-                  </button>
-                  <button class="editor-tool-button ${editorState.draftMode === "start" ? "active" : ""}" data-draft-mode="start" title="Add start holds" aria-label="Add start holds" ${!activeProblem ? "disabled" : ""}>
-                    <span aria-hidden="true">○</span><small>Start</small>
-                  </button>
-                  <button class="editor-tool-button ${editorState.draftMode === "restricted" ? "active" : ""}" data-draft-mode="restricted" title="Mark off-limits holds" aria-label="Mark off-limits holds" ${!activeProblem ? "disabled" : ""}>
-                    <span aria-hidden="true">⊘</span><small>Off</small>
-                  </button>
-                  <button class="editor-tool-button ${editorState.draftMode === "restricted-line" ? "active" : ""}" data-draft-mode="restricted-line" title="Draw off-limits sections" aria-label="Draw off-limits sections" ${!activeProblem ? "disabled" : ""}>
-                    <span aria-hidden="true">╱̸</span><small>Boundary</small>
-                  </button>
-                  ${editorState.draftMode === "restricted-line" ? `
-                    <button class="editor-tool-button icon-only" id="newRestrictedSection" title="Start a new disconnected off-limits section" aria-label="Start a new disconnected off-limits section" ${(editorState.draftRestrictedLines.at(-1)?.length ?? 0) < 2 ? "disabled" : ""}>
-                      <span aria-hidden="true">＋</span>
-                    </button>
-                  ` : ""}
-                  <button class="editor-tool-button ${editorState.draftMode === "delete" ? "active" : ""}" data-draft-mode="delete" title="Delete points" aria-label="Delete points" ${!activeProblem ? "disabled" : ""}>
-                    <span aria-hidden="true">⌫</span><small>Delete</small>
-                  </button>
-                  <span class="editor-tool-divider" aria-hidden="true"></span>
-                  <button class="editor-tool-button icon-only" id="undoPoint" title="Undo last point" aria-label="Undo last point" ${draftPointCount() === 0 || editorState.draftMode === "delete" ? "disabled" : ""}>
-                    <span aria-hidden="true">↶</span>
-                  </button>
-                  <button class="editor-tool-button icon-only apply" id="applyDraft" title="Apply draft" aria-label="Apply draft" ${!activeProblem || draftPointCount() === 0 || (editorState.draftMode === "restricted-line" && completeDraftRestrictedLines().length === 0) ? "disabled" : ""}>
-                    <span aria-hidden="true">✓</span>
-                  </button>
-                  <button class="editor-tool-button icon-only" id="drawToggle" title="${editorState.drawing ? "Finish drawing" : "Start drawing"}" aria-label="${editorState.drawing ? "Finish drawing" : "Start drawing"}" ${!activeProblem ? "disabled" : ""}>
-                    <span aria-hidden="true">${editorState.drawing ? "■" : "✎"}</span>
-                  </button>
-                  <button class="editor-tool-button icon-only" id="drawingToolsToggle" title="${editorState.drawingToolsExpanded ? "Minimize drawing controls" : "More drawing controls"}" aria-label="${editorState.drawingToolsExpanded ? "Minimize drawing controls" : "More drawing controls"}" aria-expanded="${editorState.drawingToolsExpanded}">
-                    <span aria-hidden="true">${editorState.drawingToolsExpanded ? "⌃" : "•••"}</span>
-                  </button>
-                </div>
-                ${editorState.drawingToolsExpanded || editingStarts ? `
-                  <div class="editor-canvas-drawer">
-                    <div class="editor-drawer-head">
-                      <p>${startModeHelp}</p>
-                      <button class="editor-tool-button icon-only" id="clearDraft" title="Clear draft" aria-label="Clear draft" ${draftPointCount() === 0 ? "disabled" : ""}>
-                        <span aria-hidden="true">×</span>
-                      </button>
-                    </div>
-                    ${editingStarts ? `
-                      <div class="editor-start-radius-controls ${selectedStart ? "" : "disabled"}">
-                        <div class="editor-start-radius-head">
-                          <label for="startHoldRadius">Matched start radius</label>
-                          <strong>${selectedStartRadius > 0 ? selectedStartRadius.toFixed(1) : "Point"}</strong>
-                        </div>
-                        <input id="startHoldRadius" type="range" min="0" max="${MAX_START_AREA_RADIUS}" step="0.5" value="${selectedStartRadius}" ${selectedStart ? "" : "disabled"}>
-                        <div class="editor-start-radius-actions">
-                          <button class="editor-tool-button" id="makeMatchedStart" type="button" ${selectedStart ? "" : "disabled"}>Matched area</button>
-                          <button class="editor-tool-button" id="makePointStart" type="button" ${selectedStart && selectedStartRadius > 0 ? "" : "disabled"}>Point hold</button>
-                        </div>
-                      </div>
-                    ` : ""}
-                    <label for="restrictionNote">Off-limits note</label>
-                    <textarea id="restrictionNote" rows="2" placeholder="Optional note about restricted holds or sections">${escapeHtml(editorState.restrictionNote)}</textarea>
-                  </div>
-                ` : ""}
-              </div>
+              ${renderEditorCanvasTools(photoActiveProblem)}
             </div>
           ` : renderPhotoUpload("photoUploadEmpty")}
           ${renderPhotoTabs()}
@@ -898,18 +1407,26 @@ function renderEditor() {
 
         <div class="topo-sidebar">
           ${renderEditorBoulderMap()}
-
-          <div class="problem-list topo-problems">
-            ${allProblems.map((problem, index) => `
-              <button class="problem-row problem-select ${problem.id === editorState.selectedProblemId ? "active" : ""}" data-problem-id="${problem.id}">
-                <div>
-                  <strong>${index + 1}. ${problem.nameJa}</strong>
-                  <p class="subtitle">${problem.nameEn} · ${problem.style}</p>
-                </div>
-                <span class="chip">${problem.grade}</span>
-              </button>
-            `).join("") || `<div class="topo-empty small">No problems on this boulder yet.</div>`}
-          </div>
+          <div class="editor-problem-column">
+            <div class="editor-problem-browser">
+              <label class="editor-problem-search">
+                <span class="visually-hidden">Search problems</span>
+                <input id="problemSearch" type="search" placeholder="Search problems" value="${escapeHtml(editorState.problemQuery)}" autocomplete="off">
+                <span>${allProblems.filter((problem) => problemMatchesQuery(problem)).length}/${allProblems.length}</span>
+              </label>
+              <div class="problem-list topo-problems">
+                ${allProblems.map((problem, index) => `
+                  <button class="problem-row problem-select ${problem.id === editorState.selectedProblemId ? "active" : ""}" data-problem-id="${problem.id}" ${problemMatchesQuery(problem) ? "" : "hidden"}>
+                    <div>
+                      <strong>${index + 1}. ${problem.nameJa}</strong>
+                      <p class="subtitle">${problem.nameEn} · ${problem.style}</p>
+                    </div>
+                    <span class="chip">${problem.grade}</span>
+                  </button>
+                `).join("") || `<div class="topo-empty small">No problems on this boulder yet.</div>`}
+                <p class="editor-problem-empty" id="problemSearchEmpty" ${allProblems.length > 0 && !allProblems.some((problem) => problemMatchesQuery(problem)) ? "" : "hidden"}>No matching problems.</p>
+              </div>
+            </div>
 
           <div class="editor-tools">
             ${activeProblem ? `
@@ -936,14 +1453,17 @@ function renderEditor() {
                 </div>
                 <label class="json-label">Style tags</label>
                 ${renderStyleChoices(activeProblem)}
+                <label class="json-label" for="restrictionNoteField">Off-limits note</label>
+                <textarea id="restrictionNoteField" rows="2" placeholder="Optional note about restricted holds or sections">${escapeHtml(editorState.restrictionNote)}</textarea>
               </div>
             ` : ""}
             <div class="tool-row">
               <button class="secondary-action danger-action" id="deleteProblem" ${!activeProblem ? "disabled" : ""}>Delete problem</button>
             </div>
-            <label class="json-label" for="lineJson">Boulder JSON</label>
-            <textarea id="lineJson" readonly>${boulderJson()}</textarea>
-            <button class="secondary-action full-width" id="copyLineJson">Copy boulder JSON</button>
+            <div id="editorExportPanel">
+              ${renderExportPanelInner()}
+            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -951,7 +1471,9 @@ function renderEditor() {
   `;
 
   bindEditorEvents();
-  initEditorBoulderMap();
+  applyCanvasToolsPosition();
+  if (editorState.areaBouldersOpen) initEditorBoulderMap();
+  scrollEditorProblemIntoView();
 }
 
 function selectEditorBoulder(boulderId) {
@@ -963,12 +1485,13 @@ function selectEditorBoulder(boulderId) {
   editorState.photo = nextBoulder.photos?.find((photo) => photo.id === editorState.photo?.id) ?? nextBoulder.photos?.[0] ?? null;
   editorState.selectedProblemId = null;
   editorState.drawing = false;
+  editorState.problemQuery = "";
   resetDraft();
   renderEditor();
 }
 
-function updateSelectedBoulderCoordinates(lat, lng) {
-  if (!editorState.boulder) return;
+function updateBoulderCoordinates(boulder, lat, lng) {
+  if (!boulder) return;
 
   const coordinates = {
     lat: roundCoordinate(lat),
@@ -976,18 +1499,20 @@ function updateSelectedBoulderCoordinates(lat, lng) {
   };
   if (coordinates.lat === null || coordinates.lng === null) return;
 
-  editorState.boulder.coordinates = coordinates;
-  editorState.boulder.map = localMapFromCoordinates(editorState.area, coordinates);
+  boulder.coordinates = coordinates;
+  boulder.map = localMapFromCoordinates(editorState.area, coordinates);
+  markBoulderDirty(boulder);
 
-  editorBoulderMarkers.get(editorState.boulder.id)?.setLatLng([coordinates.lat, coordinates.lng]);
+  editorBoulderMarkers.get(boulder.id)?.setLatLng([coordinates.lat, coordinates.lng]);
 
-  const latInput = app.querySelector("#boulderLat");
-  const lngInput = app.querySelector("#boulderLng");
-  if (latInput) latInput.value = coordinates.lat;
-  if (lngInput) lngInput.value = coordinates.lng;
+  if (boulder.id === editorState.boulder?.id) {
+    const latInput = app.querySelector("#boulderLat");
+    const lngInput = app.querySelector("#boulderLng");
+    if (latInput) latInput.value = coordinates.lat;
+    if (lngInput) lngInput.value = coordinates.lng;
+  }
 
-  const textarea = app.querySelector("#lineJson");
-  if (textarea) textarea.value = boulderJson();
+  refreshExportPanel();
 }
 
 function initEditorBoulderMap() {
@@ -1025,32 +1550,36 @@ function initEditorBoulderMap() {
     if (!latLng) return;
     bounds.push(latLng);
 
-    const isActive = boulder.id === editorState.boulder?.id;
     const marker = window.L.marker(latLng, {
-      draggable: isActive,
-      icon: window.L.divIcon({
-        className: `boulder-map-marker ${isActive ? "active" : ""}`,
-        html: `<span>${escapeHtml(boulder.guideLetter ?? "")}</span><strong>${escapeHtml(boulder.nameJa)}</strong>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 12]
-      }),
+      draggable: true,
+      icon: boulderMarkerIcon(boulder),
       title: `${boulder.nameJa} / ${boulder.nameEn}`
     });
 
-    marker.on("click", () => selectEditorBoulder(boulder.id));
+    marker.on("dragstart", () => {
+      ignoreMapClickUntil = Date.now() + 400;
+    });
+    marker.on("click", () => {
+      if (Date.now() < ignoreMapClickUntil) return;
+      selectEditorBoulder(boulder.id);
+    });
     marker.on("dragend", () => {
+      ignoreMapClickUntil = Date.now() + 400;
       const position = marker.getLatLng();
-      updateSelectedBoulderCoordinates(position.lat, position.lng);
+      updateBoulderCoordinates(boulder, position.lat, position.lng);
     });
     marker.addTo(map);
     editorBoulderMarkers.set(boulder.id, marker);
   });
 
   map.on("click", (event) => {
-    updateSelectedBoulderCoordinates(event.latlng.lat, event.latlng.lng);
+    if (Date.now() < ignoreMapClickUntil) return;
+    updateBoulderCoordinates(editorState.boulder, event.latlng.lat, event.latlng.lng);
   });
 
-  if (bounds.length > 1) {
+  if (editorBoulderMapView) {
+    map.setView(editorBoulderMapView.center, editorBoulderMapView.zoom);
+  } else if (bounds.length > 1) {
     map.fitBounds(bounds, { padding: [36, 36], maxZoom: 18 });
   } else if (bounds.length === 1) {
     map.setView(bounds[0], 17);
@@ -1058,7 +1587,230 @@ function initEditorBoulderMap() {
     map.setView([editorState.area.coordinates.lat, editorState.area.coordinates.lng], 16);
   }
 
+  map.on("moveend", () => {
+    const center = map.getCenter();
+    editorBoulderMapView = { center: [center.lat, center.lng], zoom: map.getZoom() };
+  });
+
   setTimeout(() => map.invalidateSize(), 0);
+}
+
+function refreshActiveGeometry() {
+  const line = app.querySelector(".topo-line.active polyline");
+  if (line) line.setAttribute("points", pointsAttribute(editorState.draftPoints));
+
+  const restricted = app.querySelectorAll(".topo-restricted-line polyline");
+  const lines = editorState.draftRestrictedLines.filter((item) => item.length > 1);
+  restricted.forEach((polyline, index) => {
+    if (lines[index]) polyline.setAttribute("points", pointsAttribute(lines[index]));
+  });
+}
+
+function lineOriginFollowsStartHolds() {
+  const origin = startHoldLineOrigin();
+  const first = editorState.draftPoints[0];
+  if (!origin || !first || !editorState.draftStartHolds.length) return false;
+  if (pointsNear(first, origin, 0.6) || pointsNear(first, lastSeededLineOrigin, 0.6)) return true;
+  return editorState.draftStartHolds.some((hold) => {
+    const normalized = normalizeStartHold(hold);
+    return normalized && pointsNear(first, [normalized.x, normalized.y]);
+  });
+}
+
+function moveStartHoldsWithLineOrigin(snapshot, origin, point) {
+  const dx = point[0] - origin[0];
+  const dy = point[1] - origin[1];
+  editorState.draftStartHolds = snapshot.map((hold) => serializeStartHold({
+    x: hold.x + dx,
+    y: hold.y + dy,
+    r: hold.r
+  })).filter(Boolean);
+  ensureLineStartsFromHolds();
+}
+
+function syncStartHoldMarkers() {
+  editorState.draftStartHolds.forEach((hold, index) => {
+    const normalized = normalizeStartHold(hold);
+    if (!normalized) return;
+    const marker = app.querySelector(`.topo-marker.start[data-start-index="${index}"]`);
+    if (marker) {
+      marker.style.left = `${normalized.x}%`;
+      marker.style.top = `${normalized.y}%`;
+    }
+    const area = app.querySelector(`.topo-start-area.active[data-start-index="${index}"] circle`);
+    area?.setAttribute("cx", String(normalized.x));
+    area?.setAttribute("cy", String(normalized.y));
+    if (editorState.selectedStartHoldIndex === index) {
+      const handle = app.querySelector(".topo-start-radius-handle");
+      if (handle && normalized.r > 0) {
+        handle.style.left = `${normalized.x + normalized.r}%`;
+        handle.style.top = `${normalized.y}%`;
+      }
+    }
+  });
+}
+
+function startVertexDrag(marker, event) {
+  const stage = app.querySelector("#topoStage");
+  if (!stage) return;
+
+  const kind = marker.dataset.pointKind;
+  const index = Number.parseInt(marker.dataset.pointIndex ?? "", 10);
+  const groupIndex = Number.parseInt(marker.dataset.pointGroup ?? "", 10);
+  if (!kind || !Number.isInteger(index)) return;
+
+  if (editorState.draftMode === "delete") {
+    deleteDraftPoint(kind, index, groupIndex);
+    commitDraftToSelectedProblem();
+    renderEditor();
+    return;
+  }
+
+  if (kind === "start") {
+    editorState.draftMode = "start";
+    editorState.selectedStartHoldIndex = index;
+  }
+
+  const origin = pointFromStageEvent(event, stage);
+  const lineOriginFollowsStarts = kind === "line" && index === 0 && lineOriginFollowsStartHolds();
+  const startHoldSnapshot = lineOriginFollowsStarts
+    ? editorState.draftStartHolds.map((hold) => normalizeStartHold(hold)).filter(Boolean)
+    : [];
+  const startOrigin = lineOriginFollowsStarts ? startHoldLineOrigin() : null;
+  let dragged = false;
+
+  const onMove = (moveEvent) => {
+    const point = pointFromStageEvent(moveEvent, stage);
+    if (!dragged && Math.hypot(point[0] - origin[0], point[1] - origin[1]) < 0.5) return;
+    dragged = true;
+    if (lineOriginFollowsStarts && startOrigin) {
+      moveStartHoldsWithLineOrigin(startHoldSnapshot, startOrigin, point);
+      const nextOrigin = startHoldLineOrigin() ?? point;
+      marker.style.left = `${nextOrigin[0]}%`;
+      marker.style.top = `${nextOrigin[1]}%`;
+      syncStartHoldMarkers();
+    } else {
+      setPointAt(kind, index, point, groupIndex);
+      marker.style.left = `${point[0]}%`;
+      marker.style.top = `${point[1]}%`;
+    }
+
+    if (kind === "start") {
+      const hold = normalizeStartHold(editorState.draftStartHolds[index]);
+      const area = app.querySelector(`.topo-start-area.active[data-start-index="${index}"] circle`);
+      area?.setAttribute("cx", String(point[0]));
+      area?.setAttribute("cy", String(point[1]));
+      const handle = app.querySelector(".topo-start-radius-handle");
+      if (handle && editorState.selectedStartHoldIndex === index && hold) {
+        const radius = hold.r > 0 ? hold.r : DEFAULT_START_AREA_RADIUS;
+        handle.style.left = `${point[0] + radius}%`;
+        handle.style.top = `${point[1]}%`;
+      }
+      ensureLineStartsFromHolds();
+    }
+    refreshActiveGeometry();
+  };
+
+  const stopDragging = () => {
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", stopDragging);
+    if (dragged) {
+      ignorePhotoClickUntil = Date.now() + 250;
+      commitDraftToSelectedProblem();
+    }
+    if (dragged || kind === "start") renderEditor();
+  };
+
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", stopDragging);
+}
+
+function applyCanvasToolsPosition() {
+  const tools = app.querySelector("#editorCanvasTools");
+  const stage = app.querySelector("#topoStage");
+  if (!tools || !stage) return;
+
+  const pos = editorState.canvasToolsPosition;
+  tools.classList.toggle("is-moved", Boolean(pos));
+  if (!pos) {
+    tools.style.left = "";
+    tools.style.top = "";
+    tools.style.right = "";
+    tools.style.bottom = "";
+    tools.style.transform = "";
+    return;
+  }
+
+  const stageRect = stage.getBoundingClientRect();
+  const width = tools.offsetWidth;
+  const height = tools.offsetHeight;
+  const left = Math.max(0, Math.min(Math.max(0, stageRect.width - width), (Number(pos.left) / 100) * stageRect.width));
+  const top = Math.max(0, Math.min(Math.max(0, stageRect.height - height), (Number(pos.top) / 100) * stageRect.height));
+  tools.style.left = `${left}px`;
+  tools.style.top = `${top}px`;
+  tools.style.right = "auto";
+  tools.style.bottom = "auto";
+  tools.style.transform = "none";
+}
+
+function bindCanvasToolsDrag() {
+  const tools = app.querySelector("#editorCanvasTools");
+  const stage = app.querySelector("#topoStage");
+  const handle = app.querySelector("#editorToolsDrag");
+  if (!tools || !stage || !handle) return;
+
+  handle.addEventListener("pointerdown", (event) => {
+    if (event.button) return;
+    event.preventDefault();
+    event.stopPropagation();
+
+    const stageRect = stage.getBoundingClientRect();
+    const toolsRect = tools.getBoundingClientRect();
+    const offsetX = event.clientX - toolsRect.left;
+    const offsetY = event.clientY - toolsRect.top;
+    let dragged = false;
+    tools.classList.add("is-dragging");
+
+    const onMove = (moveEvent) => {
+      const width = tools.offsetWidth;
+      const height = tools.offsetHeight;
+      const left = Math.max(0, Math.min(stageRect.width - width, moveEvent.clientX - stageRect.left - offsetX));
+      const top = Math.max(0, Math.min(stageRect.height - height, moveEvent.clientY - stageRect.top - offsetY));
+      if (!dragged && Math.hypot(moveEvent.clientX - event.clientX, moveEvent.clientY - event.clientY) < 3) return;
+      dragged = true;
+      tools.classList.add("is-moved");
+      tools.style.left = `${left}px`;
+      tools.style.top = `${top}px`;
+      tools.style.right = "auto";
+      tools.style.bottom = "auto";
+      tools.style.transform = "none";
+    };
+
+    const stopDragging = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", stopDragging);
+      tools.classList.remove("is-dragging");
+      if (!dragged) return;
+      const next = tools.getBoundingClientRect();
+      const stageNow = stage.getBoundingClientRect();
+      if (stageNow.width < 1 || stageNow.height < 1) return;
+      editorState.canvasToolsPosition = {
+        left: ((next.left - stageNow.left) / stageNow.width) * 100,
+        top: ((next.top - stageNow.top) / stageNow.height) * 100
+      };
+      ignorePhotoClickUntil = Date.now() + 250;
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", stopDragging);
+  });
+
+  handle.addEventListener("dblclick", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    editorState.canvasToolsPosition = null;
+    applyCanvasToolsPosition();
+  });
 }
 
 function bindEditorEvents() {
@@ -1067,6 +1819,8 @@ function bindEditorEvents() {
     if (topoImage.complete) syncSelectedPhotoDimensions(topoImage);
     else topoImage.addEventListener("load", () => syncSelectedPhotoDimensions(topoImage), { once: true });
   }
+
+  bindCanvasToolsDrag();
 
   app.querySelector("#editorCanvasTools")?.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -1078,8 +1832,8 @@ function bindEditorEvents() {
     const updateBoulderField = () => {
       if (!editorState.boulder) return;
       editorState.boulder[input.dataset.boulderField] = input.value;
-      const textarea = app.querySelector("#lineJson");
-      if (textarea) textarea.value = boulderJson();
+      markBoulderDirty();
+      refreshExportPanel();
     };
 
     input.addEventListener("input", updateBoulderField);
@@ -1098,7 +1852,8 @@ function bindEditorEvents() {
 
   ["#boulderLat", "#boulderLng"].forEach((selector) => {
     app.querySelector(selector)?.addEventListener("input", () => {
-      updateSelectedBoulderCoordinates(
+      updateBoulderCoordinates(
+        editorState.boulder,
         app.querySelector("#boulderLat")?.value,
         app.querySelector("#boulderLng")?.value
       );
@@ -1115,6 +1870,13 @@ function bindEditorEvents() {
     addUploadedPhoto(event.target.files?.[0]);
   });
 
+  app.querySelector("#editorMapDetails")?.addEventListener("toggle", (event) => {
+    editorState.areaBouldersOpen = event.currentTarget.open;
+    if (!editorState.areaBouldersOpen) return;
+    initEditorBoulderMap();
+    setTimeout(() => editorBoulderMapInstance?.invalidateSize(), 50);
+  });
+
   app.querySelectorAll(".photo-tab").forEach((button) => {
     button.addEventListener("click", () => {
       commitDraftToSelectedProblem();
@@ -1124,11 +1886,33 @@ function bindEditorEvents() {
     });
   });
 
+  app.querySelector("#problemSearch")?.addEventListener("input", (event) => {
+    editorState.problemQuery = event.target.value;
+    const query = editorState.problemQuery;
+    let visible = 0;
+    app.querySelectorAll(".problem-select").forEach((button) => {
+      const problem = editorState.boulder?.problems?.find((item) => item.id === button.dataset.problemId);
+      const match = problemMatchesQuery(problem, query);
+      button.hidden = !match;
+      if (match) visible += 1;
+    });
+    const count = app.querySelector(".editor-problem-search span:last-child");
+    const total = editorState.boulder?.problems?.length ?? 0;
+    if (count) count.textContent = `${visible}/${total}`;
+    const empty = app.querySelector("#problemSearchEmpty");
+    if (empty) empty.hidden = visible !== 0 || total === 0;
+  });
+
   app.querySelectorAll(".problem-select").forEach((button) => {
     button.addEventListener("click", () => {
       commitDraftToSelectedProblem();
       const problem = editorState.boulder.problems.find((item) => item.id === button.dataset.problemId);
       editorState.selectedProblemId = problem?.id ?? null;
+      editorState.editing = true;
+      if (problem?.photoId) {
+        const photo = editorState.boulder.photos?.find((item) => item.id === problem.photoId);
+        if (photo) editorState.photo = photo;
+      }
       resetDraft();
       renderEditor();
     });
@@ -1163,6 +1947,8 @@ function bindEditorEvents() {
 
     editorState.boulder.problems.push(problem);
     editorState.selectedProblemId = problem.id;
+    editorState.editing = true;
+    markBoulderDirty();
     resetDraft();
     renderEditor();
   });
@@ -1173,6 +1959,7 @@ function bindEditorEvents() {
       if (!problem) return;
       const field = input.dataset.problemField;
       problem[field] = input.value;
+      markBoulderDirty();
 
       const selectedButton = app.querySelector(`.problem-select[data-problem-id="${CSS.escape(editorState.selectedProblemId)}"]`);
       if (selectedButton) {
@@ -1181,8 +1968,7 @@ function bindEditorEvents() {
         selectedButton.querySelector(".chip").textContent = problem.grade;
       }
 
-      const textarea = app.querySelector("#lineJson");
-      if (textarea) textarea.value = boulderJson();
+      refreshExportPanel();
     };
 
     input.addEventListener("input", updateProblemField);
@@ -1195,6 +1981,7 @@ function bindEditorEvents() {
       if (!problem) return;
       const styles = [...app.querySelectorAll("#problemStyleChoices input:checked")].map((item) => item.value);
       problem.style = styles.join(", ");
+      markBoulderDirty();
       app.querySelectorAll("#problemStyleChoices .style-choice").forEach((label) => {
         label.classList.toggle("active", label.querySelector("input").checked);
       });
@@ -1202,14 +1989,14 @@ function bindEditorEvents() {
       const selectedButton = app.querySelector(`.problem-select[data-problem-id="${CSS.escape(editorState.selectedProblemId)}"]`);
       if (selectedButton) selectedButton.querySelector(".subtitle").textContent = `${problem.nameEn} · ${problem.style}`;
 
-      const textarea = app.querySelector("#lineJson");
-      if (textarea) textarea.value = boulderJson();
+      refreshExportPanel();
     });
   });
 
   app.querySelectorAll("[data-draft-mode]").forEach((button) => {
     button.addEventListener("click", () => {
       editorState.draftMode = button.dataset.draftMode;
+      editorState.editing = true;
       editorState.drawing = true;
       lastRestrictedLineClick = null;
       if (editorState.draftMode === "start") {
@@ -1217,20 +2004,11 @@ function bindEditorEvents() {
         editorState.selectedStartHoldIndex = editorState.draftStartHolds.length
           ? editorState.draftStartHolds.length - 1
           : null;
-        editorState.drawingToolsExpanded = true;
+      } else if (editorState.draftMode === "line") {
+        ensureLineStartsFromHolds();
       }
       renderEditor();
     });
-  });
-
-  app.querySelector("#drawToggle")?.addEventListener("click", () => {
-    editorState.drawing = !editorState.drawing;
-    renderEditor();
-  });
-
-  app.querySelector("#drawingToolsToggle")?.addEventListener("click", () => {
-    editorState.drawingToolsExpanded = !editorState.drawingToolsExpanded;
-    renderEditor();
   });
 
   app.querySelector("#undoPoint")?.addEventListener("click", () => {
@@ -1239,9 +2017,14 @@ function bindEditorEvents() {
       editorState.selectedStartHoldIndex = editorState.draftStartHolds.length
         ? editorState.draftStartHolds.length - 1
         : null;
+      ensureLineStartsFromHolds();
     } else if (editorState.draftMode === "restricted") editorState.draftRestrictedHolds.pop();
     else if (editorState.draftMode === "restricted-line") undoRestrictedLinePoint();
-    else editorState.draftPoints.pop();
+    else if (editorState.draftMode === "delete") {
+      const lastLine = editorState.draftPoints;
+      if (lastLine.length) lastLine.pop();
+    } else editorState.draftPoints.pop();
+    commitDraftToSelectedProblem();
     renderEditor();
   });
 
@@ -1252,25 +2035,33 @@ function bindEditorEvents() {
     renderEditor();
   });
 
-  app.querySelector("#clearDraft")?.addEventListener("click", () => {
-    editorState.draftPoints = [];
-    editorState.draftStartHolds = [];
-    editorState.draftRestrictedHolds = [];
-    editorState.draftRestrictedLines = [];
-    editorState.selectedStartHoldIndex = null;
-    lastRestrictedLineClick = null;
+  app.querySelector("#finishEditing")?.addEventListener("click", () => {
+    editorState.editing = false;
+    commitDraftToSelectedProblem();
     renderEditor();
   });
 
-  app.querySelector("#applyDraft")?.addEventListener("click", () => {
-    if (!selectedProblem()) return;
-    commitDraftToSelectedProblem();
-    editorState.draftPoints = [];
-    editorState.draftStartHolds = [];
-    editorState.draftRestrictedHolds = [];
-    editorState.draftRestrictedLines = [];
-    editorState.selectedStartHoldIndex = null;
+  app.querySelector("#clearDraft")?.addEventListener("click", () => {
+    if (editorState.draftMode === "start") {
+      editorState.draftStartHolds = [];
+      editorState.selectedStartHoldIndex = null;
+    } else if (editorState.draftMode === "restricted") {
+      editorState.draftRestrictedHolds = [];
+    } else if (editorState.draftMode === "restricted-line") {
+      editorState.draftRestrictedLines = [];
+    } else {
+      editorState.draftPoints = [];
+    }
     lastRestrictedLineClick = null;
+    commitDraftToSelectedProblem();
+    renderEditor();
+  });
+
+  app.querySelector("#removeStartHold")?.addEventListener("click", () => {
+    const selected = selectedDraftStartHold();
+    if (!selected) return;
+    deleteDraftPoint("start", selected.index);
+    commitDraftToSelectedProblem();
     renderEditor();
   });
 
@@ -1280,7 +2071,7 @@ function bindEditorEvents() {
     const center = normalizeStartHold(selected.hold);
     if (!center) return;
 
-    let areaGroup = app.querySelector(`.topo-start-area[data-start-index="${selected.index}"]`);
+    let areaGroup = app.querySelector(`.topo-start-area.active[data-start-index="${selected.index}"]`);
     if (radius > 0) {
       if (areaGroup) {
         areaGroup.querySelector("circle")?.setAttribute("r", String(radius));
@@ -1320,6 +2111,7 @@ function bindEditorEvents() {
   });
 
   app.querySelector("#startHoldRadius")?.addEventListener("change", () => {
+    commitDraftToSelectedProblem();
     renderEditor();
   });
 
@@ -1327,27 +2119,45 @@ function bindEditorEvents() {
     const selected = selectedDraftStartHold();
     const current = selected ? (normalizeStartHold(selected.hold)?.r ?? 0) : 0;
     setSelectedStartRadius(current > 0 ? current : DEFAULT_START_AREA_RADIUS);
+    commitDraftToSelectedProblem();
     renderEditor();
   });
 
   app.querySelector("#makePointStart")?.addEventListener("click", () => {
     setSelectedStartRadius(0);
+    commitDraftToSelectedProblem();
     renderEditor();
   });
 
-  app.querySelectorAll(".topo-marker.start").forEach((marker) => {
-    marker.addEventListener("click", (event) => {
+  app.querySelector("[data-seed-start]")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    ensureDraftStartHolds();
+    editorState.draftMode = "start";
+    editorState.selectedStartHoldIndex = editorState.draftStartHolds.length ? 0 : null;
+    ensureLineStartsFromHolds();
+    commitDraftToSelectedProblem();
+    renderEditor();
+  });
+
+  app.querySelectorAll(".editor-vertex, .topo-marker.start[data-point-kind], .topo-marker.restricted[data-point-kind]").forEach((marker) => {
+    marker.addEventListener("pointerdown", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      ensureDraftStartHolds();
-      const indexFromData = Number.parseInt(marker.dataset.startIndex ?? "", 10);
-      const index = Number.isInteger(indexFromData)
-        ? indexFromData
-        : nearestStartHoldIndex([
-          Number.parseFloat(marker.style.left),
-          Number.parseFloat(marker.style.top)
-        ]);
-      if (!activateStartHold(index ?? 0)) return;
+      startVertexDrag(marker, event);
+    });
+  });
+
+  app.querySelectorAll(".topo-number").forEach((marker) => {
+    marker.addEventListener("click", (event) => {
+      if (editorState.drawing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const problemId = marker.dataset.problemId;
+      if (!problemId || problemId === editorState.selectedProblemId) return;
+      commitDraftToSelectedProblem();
+      editorState.selectedProblemId = problemId;
+      resetDraft();
       renderEditor();
     });
   });
@@ -1364,10 +2174,8 @@ function bindEditorEvents() {
     if (!center) return;
 
     const onPointerMove = (moveEvent) => {
-      const rect = stage.getBoundingClientRect();
-      const x = ((moveEvent.clientX - rect.left) / rect.width) * 100;
-      const y = ((moveEvent.clientY - rect.top) / rect.height) * 100;
-      const radius = Math.max(0.5, Math.min(MAX_START_AREA_RADIUS, Math.hypot(x - center.x, y - center.y)));
+      const point = pointFromStageEvent(moveEvent, stage);
+      const radius = Math.max(0.5, Math.min(MAX_START_AREA_RADIUS, Math.hypot(point[0] - center.x, point[1] - center.y)));
       setSelectedStartRadius(radius);
       syncStartRadiusUi(Number(radius.toFixed(1)));
     };
@@ -1375,6 +2183,8 @@ function bindEditorEvents() {
     const stopDragging = () => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", stopDragging);
+      ignorePhotoClickUntil = Date.now() + 250;
+      commitDraftToSelectedProblem();
       renderEditor();
     };
 
@@ -1387,72 +2197,86 @@ function bindEditorEvents() {
     if (!problem) return;
     editorState.boulder.problems = editorState.boulder.problems.filter((item) => item.id !== problem.id);
     editorState.selectedProblemId = editorState.boulder.problems.find((item) => item.photoId === editorState.photo.id)?.id ?? null;
+    markBoulderDirty();
     resetDraft();
     renderEditor();
   });
 
-  app.querySelector("#restrictionNote")?.addEventListener("input", (event) => {
+  const syncRestrictionNote = (event) => {
     editorState.restrictionNote = event.target.value;
-    const textarea = app.querySelector("#lineJson");
-    if (textarea) textarea.value = boulderJson();
-  });
-
-  app.querySelector("#copyLineJson")?.addEventListener("click", async () => {
-    const textarea = app.querySelector("#lineJson");
     commitDraftToSelectedProblem();
-    textarea.value = boulderJson();
-    textarea.select();
-    await navigator.clipboard?.writeText(textarea.value).catch(() => document.execCommand("copy"));
+    const other = event.target.id === "restrictionNote"
+      ? app.querySelector("#restrictionNoteField")
+      : app.querySelector("#restrictionNote");
+    if (other && other.value !== editorState.restrictionNote) other.value = editorState.restrictionNote;
+    refreshExportPanel();
+  };
+
+  app.querySelector("#restrictionNote")?.addEventListener("input", syncRestrictionNote);
+  app.querySelector("#restrictionNoteField")?.addEventListener("input", syncRestrictionNote);
+
+  app.querySelector("#editorExportPanel")?.addEventListener("click", (event) => {
+    const scopeButton = event.target.closest("[data-json-scope]");
+    if (scopeButton) {
+      editorState.jsonScope = scopeButton.dataset.jsonScope;
+      refreshExportPanel();
+      return;
+    }
+
+    const selectButton = event.target.closest("[data-select-updated]");
+    if (selectButton) {
+      selectEditorBoulder(selectButton.dataset.selectUpdated);
+      return;
+    }
+
+    const copyOne = event.target.closest("[data-copy-boulder]");
+    if (copyOne) {
+      event.preventDefault();
+      void copyBoulderJson(copyOne.dataset.copyBoulder, copyOne);
+      return;
+    }
+
+    const copyAll = event.target.closest("#copyLineJson");
+    if (copyAll) {
+      event.preventDefault();
+      void copyExportJson(copyAll);
+    }
   });
 
   app.querySelector("#topoStage")?.addEventListener("click", (event) => {
-    if (event.target.closest?.(".editor-canvas-tools, .topo-start-radius-handle, .topo-marker.start")) return;
+    if (Date.now() < ignorePhotoClickUntil) return;
+    if (event.target.closest?.(".editor-canvas-tools, .topo-start-radius-handle, .editor-vertex, .topo-marker.start[data-point-kind], .topo-marker.restricted, [data-seed-start]")) return;
+    if (!editorState.drawing && event.target.closest?.(".topo-number, .topo-marker.start")) return;
 
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
-    const point = [Number(x.toFixed(1)), Number(y.toFixed(1))];
-    const startArea = event.target.closest?.(".topo-start-area");
+    const point = pointFromStageEvent(event, event.currentTarget);
 
-    if (startArea || !editorState.drawing || editorState.draftMode === "start") {
-      const problem = selectedProblem();
-      const holds = editorState.draftStartHolds.length > 0
-        ? editorState.draftStartHolds
-        : (problem?.startHolds?.length > 0 ? problem.startHolds : [problem?.line?.[0]].filter(Boolean));
-      const indexFromData = Number.parseInt(startArea?.dataset.startIndex ?? "", 10);
-      const existingIndex = Number.isInteger(indexFromData)
-        ? indexFromData
-        : nearestStartHoldIndex(point, 3, holds);
+    if (!editorState.drawing) {
+      selectEditorProblemFromPhoto(event, point);
+      return;
+    }
+
+    if (editorState.draftMode === "start") {
+      const existingIndex = nearestStartHoldIndex(point, 3, editorState.draftStartHolds);
       if (existingIndex !== null) {
         activateStartHold(existingIndex);
         renderEditor();
         return;
       }
-      if (startArea || !editorState.drawing) return;
-    }
-
-    if (editorState.draftMode === "delete") {
-      const target = event.target.closest?.(".editor-point-target");
-      const pointGroups = {
-        line: editablePoints(selectedProblem(), "line", editorState.draftPoints),
-        start: editablePoints(selectedProblem(), "startHolds", editorState.draftStartHolds),
-        restricted: editablePoints(selectedProblem(), "restrictedHolds", editorState.draftRestrictedHolds),
-        "restricted-line": restrictedLineGroupAt(selectedProblem(), Number.parseInt(target?.dataset.pointGroup ?? "", 10))
-      };
-      const targetPoints = pointGroups[target?.dataset.pointKind];
-      const targetIndex = Number.parseInt(target?.dataset.pointIndex ?? "", 10);
-      if (targetPoints && Number.isInteger(targetIndex)) targetPoints.splice(targetIndex, 1);
-      else removeNearestPoint(point);
-      const problem = selectedProblem();
-      if (problem?.restrictedLines) problem.restrictedLines = problem.restrictedLines.filter((line) => line.length > 1);
-      editorState.draftRestrictedLines = editorState.draftRestrictedLines.filter((line) => line.length > 0);
-    } else if (editorState.draftMode === "start") {
-      ensureDraftStartHolds();
       editorState.draftStartHolds.push(point);
       editorState.selectedStartHoldIndex = editorState.draftStartHolds.length - 1;
-    } else if (editorState.draftMode === "restricted") editorState.draftRestrictedHolds.push(point);
-    else if (editorState.draftMode === "restricted-line") addRestrictedLinePoint(point);
-    else editorState.draftPoints.push(point);
+      ensureLineStartsFromHolds();
+    } else if (editorState.draftMode === "delete") {
+      removeNearestPoint(point);
+      pruneRestrictedLines();
+    } else if (editorState.draftMode === "restricted") {
+      editorState.draftRestrictedHolds.push(point);
+    } else if (editorState.draftMode === "restricted-line") {
+      addRestrictedLinePoint(point);
+    } else if (insertOrAppendLinePoint(point) === "vertex") {
+      return;
+    }
+
+    commitDraftToSelectedProblem();
     renderEditor();
   });
 }

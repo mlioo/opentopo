@@ -1,0 +1,122 @@
+{
+  "id": "muguruma",
+  "nameJa": "六車ボルダー",
+  "nameEn": "Muguruma Boulders",
+  "prefecture": "Gunma",
+  "region": "Kanto",
+  "accessStatus": "sensitive",
+  "season": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "bestSeason": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "coordinates": {
+    "lat": 36.15668230966959,
+    "lng": 138.70287400794933
+  },
+  "approachMinutes": 2,
+  "trainFriendly": true,
+  "station": {
+    "nameEn": "Shimonita Station",
+    "nameJa": "下仁田駅"
+  },
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "六車カタクリの里 parking",
+      "nameJa": "六車カタクリの里駐車場",
+      "nameEn": "Muguruma Katakuri-no-Sato parking",
+      "type": "free",
+      "capacity": 6,
+      "coordinates": {
+        "lat": 36.15668230966959,
+        "lng": 138.70287400794933
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/bEp8p6WNCcW9YkXb7",
+      "notes": "Public lot with a toilet, about 5–6 cars. Fill spaces from the right side. Stone stairs to the river in 1–2 minutes.",
+      "notesEn": "Public lot with a toilet, about 5–6 cars. Fill spaces from the right side. Stone stairs to the river in 1–2 minutes.",
+      "notesJa": "公衆トイレ付きの駐車場。約5〜6台。右側から詰めて駐車。石段を下りて河原まで徒歩1〜2分。",
+      "warnings": [
+        "Use accepted parking only. Do not park at さわやかホーム or block the road.",
+        "Path beyond the stairs has unrepaired sections; use at your own risk."
+      ],
+      "warningsEn": [
+        "Use accepted parking only. Do not park at さわやかホーム or block the road.",
+        "Path beyond the stairs has unrepaired sections; use at your own risk."
+      ],
+      "warningsJa": [
+        "指定の駐車場のみ利用。さわやかホームへの駐車や路上駐車はしないでください。",
+        "階段から先は未修繕箇所があります。通行・利用は自己責任で。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "tuff"
+  ],
+  "toilets": true,
+  "styles": [
+    "steep",
+    "power",
+    "technical",
+    "crack"
+  ],
+  "gradeMin": "",
+  "gradeMax": "",
+  "updated": "2026-09-08",
+  "summary": "Steep tuff overhangs on the Nanmoku River, with a sandy landing and short approach from parking.",
+  "summaryEn": "Steep tuff overhangs on the Nanmoku River, with a sandy landing and short approach from parking.",
+  "summaryJa": "南牧川沿いの凝灰岩オーバーハング。砂地の着地で、駐車場からすぐ。",
+  "accessNote": "Park at the public lot with a toilet, fill spaces from the right, and walk 1–2 minutes down the stone stairs. Houses are nearby—no night climbing. Confirm current access before visiting.",
+  "accessNoteEn": "Park at the public lot with a toilet, fill spaces from the right, and walk 1–2 minutes down the stone stairs. Houses are nearby—no night climbing. Confirm current access before visiting.",
+  "accessNoteJa": "公衆トイレ付きの駐車場に右側から詰めて駐車し、石段を下りて徒歩1〜2分。民家が近いためナイトクライミング禁止。訪問前に最新のアクセスを確認してください。",
+  "rules": [
+    "Park from the right side of the lot",
+    "No night climbing",
+    "No fire, campfires, BBQ, or fireworks",
+    "Pack out trash and brush chalk",
+    "Do not damage trees, move stones, or modify the rock",
+    "Do not climb in rain or on wet rock",
+    "Use pads and spotters; upper holds can be brittle",
+    "Greet locals and share the space"
+  ],
+  "rulesEn": [
+    "Park from the right side of the lot",
+    "No night climbing",
+    "No fire, campfires, BBQ, or fireworks",
+    "Pack out trash and brush chalk",
+    "Do not damage trees, move stones, or modify the rock",
+    "Do not climb in rain or on wet rock",
+    "Use pads and spotters; upper holds can be brittle",
+    "Greet locals and share the space"
+  ],
+  "rulesJa": [
+    "駐車場は右側から詰めて駐車",
+    "ナイトクライミング禁止",
+    "火気厳禁（焚き火・BBQ・花火含む）",
+    "ゴミは持ち帰り、チョーク跡はブラッシングで落とす",
+    "樹木・植生を傷つけない。石の移動や人工的な加工はしない",
+    "雨天時や岩が濡れているときは登らない",
+    "クラッシュパッドとスポッターを活用。上部ホールドはもろい場合あり",
+    "地域住民や他の利用者への挨拶・譲り合いを心掛ける"
+  ],
+  "guidebooks": [
+    {
+      "nameJa": "ROCK&SNOW 083",
+      "nameEn": "ROCK&SNOW 083",
+      "publisher": "山と溪谷社",
+      "purchaseUrl": "https://www.yamakei.co.jp/products/2818906246.html",
+      "notesEn": "Printed topo for this area, including developer information.",
+      "notesJa": "このエリアの紙のトポ。開拓者情報も掲載。"
+    }
+  ],
+  "boulders": [
+    "boulders/main-boulder.json",
+    "boulders/water-boulder.json"
+  ]
+}

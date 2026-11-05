@@ -51,7 +51,10 @@ function allProblems(area) {
 
 function areaSummary(area) {
   const problems = allProblems(area);
-  const ranked = problems.map((problem) => problem.grade).filter(Boolean).sort((a, b) => gradeRank(a) - gradeRank(b));
+  const ranked = problems
+    .map((problem) => problem.grade)
+    .filter((grade) => grade && grade !== "ungraded")
+    .sort((a, b) => gradeRank(a) - gradeRank(b));
   const problemCount = area.problemCount ?? problems.length;
 
   return {
@@ -69,6 +72,7 @@ function areaSummary(area) {
     parkingLots: area.parkingLots ?? [],
     washrooms: area.washrooms ?? [],
     guidebooks: area.guidebooks ?? [],
+    attractions: area.attractions,
     rockTypes: area.rockTypes ?? [],
     styles: area.styles ?? [],
     updated: area.updated,
@@ -119,22 +123,36 @@ function runtimePhoto(areaId, photo) {
   };
 }
 
+async function buildAttractions(areaDir, attractionsRef) {
+  if (!attractionsRef) return undefined;
+  const attractions = await readJson(path.join(areaDir, attractionsRef));
+  return {
+    sourceFile: attractionsRef,
+    places: attractions.places ?? [],
+    maps: attractions.maps ?? []
+  };
+}
+
 async function buildArea(areaId) {
   const areaDir = path.join(contentRoot, areaId);
   const sourceArea = await readJson(path.join(areaDir, "area.json"));
-  const { problems: _areaProblems, ...area } = sourceArea;
+  const { problems: _areaProblems, attractions: attractionsRef, ...area } = sourceArea;
   const boulders = [];
 
   for (const boulderRef of area.boulders ?? []) {
     const boulder = await readJson(path.join(areaDir, boulderRef));
     boulders.push({
       ...boulder,
+      sourceFile: boulderRef,
       photos: (boulder.photos ?? []).map((photo) => runtimePhoto(area.id, photo))
     });
   }
 
+  const attractions = await buildAttractions(areaDir, attractionsRef);
+
   return {
     ...area,
+    ...(attractions ? { attractions } : {}),
     boulders,
     problemCount: area.problemCount ?? allProblems({ ...area, boulders }).length,
     loadedProblemCount: allProblems({ ...area, boulders }).length

@@ -10,6 +10,10 @@ The project starts with three principles:
 - **Respectful access:** access notes, local ethics, closures, parking, toilets, public transport, and landowner guidance are first-class data.
 - **Open contribution:** topo data is stored in versioned files, reviewed publicly, and licensed clearly so the community can improve it over time.
 
+## Mobile Companion
+
+[Tickmark](https://github.com/mlioo/tickmark) is the OpenTopo mobile companion app.
+
 ## License
 
 OpenTopo Japan uses a split license:

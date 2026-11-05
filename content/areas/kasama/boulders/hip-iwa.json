@@ -100,7 +100,7 @@
       "guideNumber": 42,
       "nameJa": "フット・トラヴァース",
       "nameEn": "Foot Traverse",
-      "grade": "",
+      "grade": "ungraded",
       "gradeRaw": "?",
       "style": "traverse",
       "landing": "unknown",
@@ -112,7 +112,7 @@
       "guideNumber": 43,
       "nameJa": "スラブ",
       "nameEn": "Slab",
-      "grade": "",
+      "grade": "ungraded",
       "gradeRaw": "?",
       "style": "slab",
       "landing": "unknown",
@@ -121,7 +121,7 @@
     }
   ],
   "coordinates": {
-    "lat": 36.38158412,
-    "lng": 140.2684856
+    "lat": 36.3821029,
+    "lng": 140.2683171
   }
 }

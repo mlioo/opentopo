@@ -14,6 +14,8 @@ const contentTypes = new Map([
   [".js", "text/javascript; charset=utf-8"],
   [".css", "text/css; charset=utf-8"],
   [".json", "application/json; charset=utf-8"],
+  [".xml", "application/xml; charset=utf-8"],
+  [".txt", "text/plain; charset=utf-8"],
   [".svg", "image/svg+xml; charset=utf-8"],
   [".png", "image/png"],
   [".jpg", "image/jpeg"],
@@ -64,8 +66,10 @@ const server = createServer(async (request, response) => {
     }
 
     const body = await readFile(filePath);
+    const ext = path.extname(filePath);
     response.writeHead(200, {
-      "content-type": contentTypes.get(path.extname(filePath)) ?? "application/octet-stream"
+      "content-type": contentTypes.get(ext) ?? "application/octet-stream",
+      "cache-control": "no-store"
     });
     response.end(body);
   } catch {

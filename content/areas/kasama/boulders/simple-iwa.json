@@ -88,5 +88,9 @@
       "line": [],
       "sourceBoulder": "シンプル岩"
     }
-  ]
+  ],
+  "coordinates": {
+    "lat": 36.3823,
+    "lng": 140.2685267
+  }
 }

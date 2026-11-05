@@ -66,6 +66,16 @@ This is a starting schema for topo content. It favors human-editable files and s
 }
 ```
 
+Boulders use the same `accessStatus` values as areas. Include a bilingual access note when a boulder is closed, restricted, or otherwise unsafe to approach.
+
+```json
+{
+  "accessStatus": "closed",
+  "accessNoteEn": "Not accessible because of rock-slide danger. Do not approach.",
+  "accessNoteJa": "落石・崩落の危険があるためアクセスできません。近づかないでください。"
+}
+```
+
 ## Train Station and Mat Rentals
 
 Train-friendly areas can name the nearest station. Optional mat rental listings can point climbers to a verified local shop.
@@ -88,6 +98,45 @@ Train-friendly areas can name the nearest station. Optional mat rental listings 
   ]
 }
 ```
+
+## Nearby Attractions
+
+Keep climb logistics in `area.json`. Curated nearby places (food, onsen, cafe, shop, viewpoint, other) live in a separate file linked by a relative path:
+
+```json
+{
+  "attractions": "attractions.json"
+}
+```
+
+Omit the field when an area has no curated nearby places. Example `attractions.json`:
+
+```json
+{
+  "places": [
+    {
+      "id": "mitake-onsen",
+      "type": "onsen",
+      "nameEn": "Mitake Onsen",
+      "nameJa": "御岳温泉",
+      "coordinates": { "lat": 35.801, "lng": 139.184 },
+      "googleMapsUrl": "https://maps.app.goo.gl/...",
+      "notesEn": "Day-use baths; confirm hours.",
+      "notesJa": "日帰り入浴あり。営業時間を確認してください。"
+    }
+  ],
+  "maps": [
+    {
+      "type": "food",
+      "nameEn": "Mitake food map",
+      "nameJa": "御岳フードマップ",
+      "url": "https://www.google.com/maps/d/..."
+    }
+  ]
+}
+```
+
+Place `type` should be `food`, `onsen`, `cafe`, `shop`, `viewpoint`, or `other`. Prefer explicit coordinates for map pins; always include a Google Maps link when possible. Use `maps` for external My Maps / food maps rather than inventing fake place rows. The build step inlines the linked file onto the runtime area as `{ sourceFile, places, maps }`.
 
 ## Map Facilities
 

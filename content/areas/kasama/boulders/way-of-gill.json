@@ -191,12 +191,27 @@
         ]
       ],
       "restrictedHolds": [],
-      "restrictedLines": [],
+      "restrictedLines": [
+        [
+          [
+            31.8,
+            74.8
+          ],
+          [
+            49,
+            62.7
+          ],
+          [
+            54,
+            60.9
+          ]
+        ]
+      ],
       "restrictionNote": ""
     }
   ],
   "coordinates": {
-    "lat": 36.38207912,
-    "lng": 140.2684976
+    "lat": 36.3825743,
+    "lng": 140.2683295
   }
 }

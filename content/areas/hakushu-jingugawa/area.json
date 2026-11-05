@@ -1,0 +1,103 @@
+{
+  "id": "hakushu-jingugawa",
+  "nameJa": "白州神宮川",
+  "nameEn": "Hakushu Jingugawa",
+  "prefecture": "Yamanashi",
+  "region": "Chubu",
+  "accessStatus": "sensitive",
+  "season": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "bestSeason": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "coordinates": {
+    "lat": 35.818204,
+    "lng": 138.282602
+  },
+  "approachMinutes": 5,
+  "trainFriendly": false,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Hachiken-iwa roadside parking",
+      "nameJa": "八間岩前の駐車スペース",
+      "nameEn": "Hachiken-iwa roadside parking",
+      "type": "limited",
+      "capacity": 5,
+      "coordinates": {
+        "lat": 35.818204,
+        "lng": 138.282602
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=35.818204,138.282602",
+      "notes": "Small roadside clearing by 八間岩, about 4–5 cars. From Route 20, take the small road beside Hakushu Gymnasium (白州体育館) and follow the forest road about 10 minutes. Turn left after Jingugawa Nishi-no-hashi (じんぐうがわにしのはし).",
+      "notesEn": "Small roadside clearing by 八間岩, about 4–5 cars. From Route 20, take the small road beside Hakushu Gymnasium (白州体育館) and follow the forest road about 10 minutes. Turn left after Jingugawa Nishi-no-hashi (じんぐうがわにしのはし).",
+      "notesJa": "八間岩前の林道沿いスペース。約4〜5台。国道20号から白州体育館横の小道に入り、林道を約10分。じんぐうがわにしのはしを渡った交差点を左折。",
+      "warnings": [
+        "Space is tight. Do not block the forest road, gates, or work vehicles.",
+        "December–March the road is often icy. Studless tires are required.",
+        "If the clearing is full, use an earlier turnout and walk."
+      ],
+      "warningsEn": [
+        "Space is tight. Do not block the forest road, gates, or work vehicles.",
+        "December–March the road is often icy. Studless tires are required.",
+        "If the clearing is full, use an earlier turnout and walk."
+      ],
+      "warningsJa": [
+        "駐車スペースは狭いです。林道、ゲート、工事車両の通行を妨げないでください。",
+        "12〜3月は林道が凍結しやすいためスタッドレスタイヤ必須。",
+        "満車の場合は途中の退避スペースに停めて歩いてください。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "granite"
+  ],
+  "toilets": false,
+  "styles": [
+    "slab",
+    "technical",
+    "traverse",
+    "arete"
+  ],
+  "gradeMin": "7級",
+  "gradeMax": "3段",
+  "updated": "2026-08-31",
+  "summary": "Granite riverside boulders along Jingugawa, including Hachiken-iwa and Dreamtime.",
+  "summaryEn": "Granite riverside boulders along Jingugawa, including Hachiken-iwa and Dreamtime.",
+  "summaryJa": "神宮川沿いの花崗岩ボルダー。八間岩やドリームタイムなど。",
+  "accessNote": "Hachiken-iwa is about 1 minute from the roadside clearing. Dreamtime is further up the forest road: park by the gate and walk about 5 minutes along the river side of the road. There are no toilets at the boulders — use 道の駅はくしゅう or 尾白川渓谷駐車場 first. Confirm current access, road conditions, and river levels before visiting.",
+  "accessNoteEn": "Hachiken-iwa is about 1 minute from the roadside clearing. Dreamtime is further up the forest road: park by the gate and walk about 5 minutes along the river side of the road. There are no toilets at the boulders — use 道の駅はくしゅう or 尾白川渓谷駐車場 first. Confirm current access, road conditions, and river levels before visiting.",
+  "accessNoteJa": "八間岩は駐車スペースから徒歩約1分。ドリームタイムは林道をさらに進み、ゲート付近に停めて川側を徒歩約5分。岩場にトイレはありません。事前に道の駅はくしゅうまたは尾白川渓谷駐車場を利用してください。訪問前に最新のアクセス、林道、河川状況を確認してください。",
+  "rules": [
+    "No night climbing",
+    "Confirm current access and forest-road conditions before visiting",
+    "Use accepted parking only; do not block the forest road",
+    "Keep noise low",
+    "Pack out trash",
+    "Respect river conditions"
+  ],
+  "rulesEn": [
+    "No night climbing",
+    "Confirm current access and forest-road conditions before visiting",
+    "Use accepted parking only; do not block the forest road",
+    "Keep noise low",
+    "Pack out trash",
+    "Respect river conditions"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "訪問前に最新のアクセスと林道状況を確認",
+    "指定の駐車スペースのみ利用し、林道を塞がない",
+    "騒音に注意",
+    "ゴミは持ち帰る",
+    "河川状況に配慮する"
+  ],
+  "boulders": [
+    "boulders/dreamtime.json"
+  ]
+}

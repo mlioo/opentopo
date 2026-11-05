@@ -1,0 +1,425 @@
+{
+  "id": "main-boulder",
+  "nameJa": "メインボルダー",
+  "nameEn": "Main Boulder",
+  "landing": "flat",
+  "coordinates": {
+    "lat": 36.157186,
+    "lng": 138.702135
+  },
+  "map": {
+    "x": 42.3,
+    "y": 43.4
+  },
+  "photos": [
+    {
+      "id": "main-boulder-1",
+      "src": "boulders/main-boulder/main-1.jpg",
+      "caption": "Main Boulder from the riverbed, showing the deep overhang and sandy landing.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Main Boulder from the riverbed, showing the deep overhang and sandy landing.",
+      "captionJa": "河原から見たメインボルダー。深いハングと砂地の着地。"
+    },
+    {
+      "id": "main-boulder-2",
+      "src": "boulders/main-boulder/main-2.jpg",
+      "caption": "Steep overhanging face of the Main Boulder.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Steep overhanging face of the Main Boulder.",
+      "captionJa": "メインボルダーの強傾斜フェイス。"
+    },
+    {
+      "id": "main-boulder-3",
+      "src": "boulders/main-boulder/main-3.jpg",
+      "caption": "Close view of the Main Boulder prow, cracks, and blocky holds.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Close view of the Main Boulder prow, cracks, and blocky holds.",
+      "captionJa": "メインボルダーのプロウ、クラック、ブロック状のホールド。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "muguruma-001-natsu-no-otozure",
+      "guideNumber": 1,
+      "nameJa": "夏の訪れ",
+      "nameEn": "Natsu no Otozure",
+      "grade": "8級",
+      "gradeRaw": "8級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "",
+      "line": []
+    },
+    {
+      "id": "muguruma-002-hana-no-michi",
+      "guideNumber": 2,
+      "nameJa": "花の道",
+      "nameEn": "Hana no Michi",
+      "grade": "10級",
+      "gradeRaw": "10級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "",
+      "line": []
+    },
+    {
+      "id": "muguruma-003-himeta-koi",
+      "guideNumber": 3,
+      "nameJa": "秘めた恋",
+      "nameEn": "Himeta Koi",
+      "grade": "9級",
+      "gradeRaw": "9級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "",
+      "line": []
+    },
+    {
+      "id": "muguruma-004-himeutsugi",
+      "guideNumber": 4,
+      "nameJa": "姫空木",
+      "nameEn": "Himeutsugi",
+      "grade": "2級",
+      "gradeRaw": "2級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "",
+      "line": []
+    },
+    {
+      "id": "muguruma-005-oasis",
+      "guideNumber": 5,
+      "nameJa": "オアシス",
+      "nameEn": "Oasis",
+      "grade": "3級",
+      "gradeRaw": "3級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "",
+      "line": []
+    },
+    {
+      "id": "muguruma-006-natsu-wa-konu",
+      "guideNumber": 6,
+      "nameJa": "夏は来ぬ",
+      "nameEn": "Natsu wa Konu",
+      "grade": "4級",
+      "gradeRaw": "4級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "",
+      "line": []
+    },
+    {
+      "id": "muguruma-007-hitoboshi",
+      "guideNumber": 7,
+      "nameJa": "火とぼし",
+      "nameEn": "Hitoboshi",
+      "grade": "4級",
+      "gradeRaw": "4級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "main-boulder-3",
+      "line": [
+        [
+          67.7,
+          75.5
+        ],
+        [
+          74.6,
+          61
+        ],
+        [
+          65.1,
+          20.4
+        ]
+      ],
+      "startHolds": [
+        [
+          67.7,
+          75.5
+        ]
+      ]
+    },
+    {
+      "id": "muguruma-008-sen",
+      "guideNumber": 8,
+      "nameJa": "線",
+      "nameEn": "Sen",
+      "grade": "3級",
+      "gradeRaw": "3級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "main-boulder-3",
+      "line": [
+        [
+          72.3,
+          75.3
+        ],
+        [
+          82,
+          62.8
+        ],
+        [
+          79.8,
+          38.1
+        ],
+        [
+          74.5,
+          21
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "muguruma-009-karasu",
+      "guideNumber": 9,
+      "nameJa": "鴉",
+      "nameEn": "Karasu",
+      "grade": "1級",
+      "gradeRaw": "1級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "main-boulder-2",
+      "line": [
+        [
+          41.4,
+          77.4
+        ],
+        [
+          38.7,
+          66.2
+        ],
+        [
+          43.6,
+          53.9
+        ],
+        [
+          41.7,
+          38.8
+        ],
+        [
+          33.6,
+          14.6
+        ]
+      ],
+      "restrictionNote": "Do not use the red-hatched blocks at the base.",
+      "startHolds": []
+    },
+    {
+      "id": "muguruma-010-usagi",
+      "guideNumber": 10,
+      "nameJa": "兎",
+      "nameEn": "Usagi",
+      "grade": "1級",
+      "gradeRaw": "1級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "main-boulder-2",
+      "line": [
+        [
+          41.2,
+          79
+        ],
+        [
+          53.6,
+          65.4
+        ],
+        [
+          65.1,
+          58.6
+        ],
+        [
+          69.8,
+          50.4
+        ],
+        [
+          62.3,
+          32
+        ],
+        [
+          67.9,
+          18
+        ]
+      ],
+      "restrictionNote": "Do not use the red-hatched blocks at the base."
+    },
+    {
+      "id": "muguruma-011-michi",
+      "guideNumber": 11,
+      "nameJa": "道",
+      "nameEn": "Michi",
+      "grade": "2級",
+      "gradeRaw": "2級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "",
+      "line": [],
+      "restrictionNote": "Do not use the red-hatched blocks at the base."
+    },
+    {
+      "id": "muguruma-012-matoi",
+      "guideNumber": 12,
+      "nameJa": "纏",
+      "nameEn": "Matoi",
+      "grade": "1級",
+      "gradeRaw": "1級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "main-boulder-2",
+      "line": [
+        [
+          58.9,
+          74.7
+        ],
+        [
+          79.4,
+          64.7
+        ],
+        [
+          92.7,
+          52
+        ],
+        [
+          95.8,
+          31.1
+        ]
+      ],
+      "restrictionNote": "Do not use the red-hatched blocks at the base.",
+      "startHolds": [
+        [
+          58.9,
+          74.7,
+          2.2
+        ]
+      ]
+    },
+    {
+      "id": "muguruma-013-tobi",
+      "guideNumber": 13,
+      "nameJa": "鳶",
+      "nameEn": "Tobi",
+      "grade": "2段",
+      "gradeRaw": "2段",
+      "style": "boulder",
+      "landing": "flat",
+      "photoId": "",
+      "line": [],
+      "restrictionNote": "Do not use holds right of the crack. Do not use the red-hatched blocks at the base."
+    },
+    {
+      "id": "muguruma-014-sakura",
+      "guideNumber": 14,
+      "nameJa": "桜",
+      "nameEn": "Sakura",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "boulder",
+      "landing": "flat",
+      "photoId": "main-boulder-1",
+      "line": [
+        [
+          46.5,
+          52
+        ],
+        [
+          64,
+          44.5
+        ],
+        [
+          67.3,
+          22.8
+        ]
+      ],
+      "restrictionNote": "Do not use the red-hatched blocks at the base.",
+      "startHolds": [
+        [
+          39.8,
+          51.6
+        ],
+        [
+          53.3,
+          52.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": []
+    },
+    {
+      "id": "muguruma-014-sakura-sd",
+      "guideNumber": 14,
+      "nameJa": "桜SD",
+      "nameEn": "Sakura SD",
+      "grade": "2段",
+      "gradeRaw": "SD 2段 ※クラックの右へ",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "main-boulder-1",
+      "line": [
+        [
+          45.8,
+          64.4
+        ],
+        [
+          50.7,
+          48.1
+        ],
+        [
+          54,
+          38.3
+        ],
+        [
+          56.6,
+          18.1
+        ]
+      ],
+      "restrictionNote": "Start and climb to the right of the crack. Do not use the red-hatched blocks at the base.",
+      "startHolds": [
+        [
+          45.8,
+          64.4,
+          2.2
+        ]
+      ]
+    },
+    {
+      "id": "muguruma-015-koyomi",
+      "guideNumber": 15,
+      "nameJa": "暦",
+      "nameEn": "Koyomi",
+      "grade": "1級",
+      "gradeRaw": "1級sd",
+      "style": "sit start",
+      "landing": "flat",
+      "photoId": "main-boulder-1",
+      "line": [
+        [
+          46.5,
+          64.5
+        ],
+        [
+          66.8,
+          55.6
+        ],
+        [
+          76.6,
+          48.3
+        ],
+        [
+          80,
+          32.6
+        ]
+      ],
+      "restrictionNote": "Do not use the red-hatched blocks at the base.",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": []
+    }
+  ]
+}

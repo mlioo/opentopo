@@ -6,14 +6,24 @@
     "x": 10,
     "y": 20
   },
-  "photos": [],
+  "photos": [
+    {
+      "id": "boss-iwa-1",
+      "src": "boulders/boss-iwa/boss-iwa-1.jpg",
+      "caption": "Boss Iwa photo 1.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Boss Iwa photo 1.",
+      "captionJa": "ボス岩の写真1。"
+    }
+  ],
   "problems": [
     {
       "id": "kasama-051-unknown",
       "guideNumber": 51,
       "nameJa": "?",
       "nameEn": "?",
-      "grade": "",
+      "grade": "ungraded",
       "gradeRaw": "?",
       "style": "unknown",
       "landing": "unknown",
@@ -32,5 +42,9 @@
       "line": [],
       "sourceBoulder": "ボス岩"
     }
-  ]
+  ],
+  "coordinates": {
+    "lat": 36.3825571,
+    "lng": 140.2678116
+  }
 }

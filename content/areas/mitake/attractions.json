@@ -1,0 +1,51 @@
+{
+  "places": [
+    {
+      "id": "mitake-station-ramen",
+      "type": "food",
+      "nameEn": "Mitake Station area ramen",
+      "nameJa": "御嶽駅周辺ラーメン",
+      "coordinates": {
+        "lat": 35.8019,
+        "lng": 139.1828
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=35.8019,139.1828",
+      "notesEn": "Handy post-session food near JR Mitake Station. Confirm current hours before visiting.",
+      "notesJa": "JR御嶽駅近くで登り終わりに寄れる食事処。営業時間は事前に確認してください。"
+    },
+    {
+      "id": "mitake-riverside-cafe",
+      "type": "cafe",
+      "nameEn": "Riverside cafe stretch",
+      "nameJa": "河原沿いのカフェ周辺",
+      "coordinates": {
+        "lat": 35.8024,
+        "lng": 139.1855
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=35.8024,139.1855",
+      "notesEn": "Cafes along the approach toward the riverside boulders. Good for waiting out heat or rain.",
+      "notesJa": "河原ボルダーへのアプローチ沿いのカフェ周辺。暑さや雨の待ち時間に便利です。"
+    },
+    {
+      "id": "okutama-onsen-moji",
+      "type": "onsen",
+      "nameEn": "Moegi no Yu (Okutama)",
+      "nameJa": "もえぎの湯（奥多摩）",
+      "coordinates": {
+        "lat": 35.8086,
+        "lng": 139.0964
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%82%E3%81%88%E3%81%8E%E3%81%AE%E6%B9%AF",
+      "notesEn": "Popular day-use onsen west of Mitake. Useful after a long session; confirm hours and closures.",
+      "notesJa": "御岳から西寄りにある日帰り温泉。長いセッション後に便利。営業時間と休館を確認してください。"
+    }
+  ],
+  "maps": [
+    {
+      "type": "food",
+      "nameEn": "Mitake area food search",
+      "nameJa": "御岳周辺の食事検索",
+      "url": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%B6%BD%E9%A7%85%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3"
+    }
+  ]
+}

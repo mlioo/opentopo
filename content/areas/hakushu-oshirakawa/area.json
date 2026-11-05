@@ -1,0 +1,147 @@
+{
+  "id": "hakushu-oshirakawa",
+  "nameJa": "白州尾白川",
+  "nameEn": "Hakushu Oshirakawa",
+  "prefecture": "Yamanashi",
+  "region": "Chubu",
+  "accessStatus": "sensitive",
+  "season": [
+    "spring",
+    "autumn",
+    "winter"
+  ],
+  "bestSeason": [
+    "autumn",
+    "spring"
+  ],
+  "coordinates": {
+    "lat": 35.797417,
+    "lng": 138.2985
+  },
+  "approachMinutes": 5,
+  "trainFriendly": false,
+  "parking": "available",
+  "parkingLots": [
+    {
+      "name": "Oshiragawa Gorge Parking",
+      "nameJa": "尾白川渓谷駐車場",
+      "nameEn": "Oshiragawa Gorge Parking",
+      "type": "free",
+      "capacity": 100,
+      "coordinates": {
+        "lat": 35.797417,
+        "lng": 138.2985
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B0%BE%E7%99%BD%E5%B7%9D%E6%B8%93%E8%B0%B7%E9%A7%90%E8%BB%8A%E5%A0%B4",
+      "notes": "Free public parking for Oshiragawa Gorge, about 100 cars. From Route 20 at 道の駅はくしゅう, follow signs for 尾白川渓谷. Walk about 5 minutes to the boulders. Do not drive into the campground unless you are camping.",
+      "notesEn": "Free public parking for Oshiragawa Gorge, about 100 cars. From Route 20 at 道の駅はくしゅう, follow signs for 尾白川渓谷. Walk about 5 minutes to the boulders. Do not drive into the campground unless you are camping.",
+      "notesJa": "尾白川渓谷の無料公営駐車場。約100台。国道20号の道の駅はくしゅうから尾白川渓谷の標識に従う。ボルダーまで徒歩約5分。キャンプをする場合以外はキャンプ場内に車を入れないでください。",
+      "warnings": [
+        "Pay the climbing fee at 売店おじろ before climbing.",
+        "Do not block roads, gates, or tourist access.",
+        "The campground road is narrow. Use the public gorge parking unless you are camping."
+      ],
+      "warningsEn": [
+        "Pay the climbing fee at 売店おじろ before climbing.",
+        "Do not block roads, gates, or tourist access.",
+        "The campground road is narrow. Use the public gorge parking unless you are camping."
+      ],
+      "warningsJa": [
+        "クライミング前に売店おじろで利用料金を支払ってください。",
+        "道路、ゲート、観光客の通行を妨げないでください。",
+        "キャンプ場内の道路は狭いです。キャンプ以外は渓谷の公営駐車場を利用してください。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "granite"
+  ],
+  "toilets": true,
+  "washrooms": [
+    {
+      "name": "Oshiragawa Gorge Parking toilet",
+      "nameJa": "尾白川渓谷駐車場トイレ",
+      "nameEn": "Oshiragawa Gorge Parking toilet",
+      "coordinates": {
+        "lat": 35.797417,
+        "lng": 138.2985
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B0%BE%E7%99%BD%E5%B7%9D%E6%B8%93%E8%B0%B7%E9%A7%90%E8%BB%8A%E5%A0%B4",
+      "notes": "Public toilet at the gorge parking lot. Confirm current opening and access conditions.",
+      "notesEn": "Public toilet at the gorge parking lot. Confirm current opening and access conditions.",
+      "notesJa": "渓谷駐車場の公衆トイレ。開館時間や利用可否は最新情報を確認してください。"
+    }
+  ],
+  "styles": [
+    "slab",
+    "highball",
+    "technical",
+    "power"
+  ],
+  "gradeMin": "",
+  "gradeMax": "",
+  "problemCount": 0,
+  "problemsPublished": false,
+  "updated": "2026-08-31",
+  "summary": "Granite boulders in and around Hakushu Kanko Oshira Campground; official topo and climbing fee required.",
+  "summaryEn": "Granite boulders in and around Hakushu Kanko Oshira Campground; official topo and climbing fee required.",
+  "summaryJa": "白州観光尾白キャンプ場内外の花崗岩。公式トポの確認と利用料金の支払いが必要。",
+  "accessNote": "Most boulders sit on private campground land. Pay the current climbing fee at Ojiro shop (売店おじろ) in the Oshiragawa Gorge parking lot before climbing. The fee has been reported as ¥1,000 per person; confirm the current price on site. Approach is about 5 minutes from the free public parking. Share the area with hikers, campers, and tourists. OpenTopo lists access information only and does not publish problems or lines for this area.",
+  "accessNoteEn": "Most boulders sit on private campground land. Pay the current climbing fee at Ojiro shop (売店おじろ) in the Oshiragawa Gorge parking lot before climbing. The fee has been reported as ¥1,000 per person; confirm the current price on site. Approach is about 5 minutes from the free public parking. Share the area with hikers, campers, and tourists. OpenTopo lists access information only and does not publish problems or lines for this area.",
+  "accessNoteJa": "ほとんどの岩はキャンプ場の私有地にあります。クライミング前に尾白川渓谷駐車場の売店おじろで最新の利用料金を支払ってください。料金は1人1,000円との報告あり。現地で確認してください。公営駐車場から徒歩約5分。登山者、キャンパー、観光客とエリアを共有します。OpenTopo ではアクセス情報のみを掲載し、課題やラインは公開しません。",
+  "rules": [
+    "Pay the climbing fee at 売店おじろ before climbing",
+    "Confirm current access, fee, and topo availability on site",
+    "Use the public gorge parking unless you are camping",
+    "Share the area with hikers, campers, and tourists",
+    "Keep noise low",
+    "Pack out trash",
+    "No problems or lines are published on OpenTopo"
+  ],
+  "rulesEn": [
+    "Pay the climbing fee at 売店おじろ before climbing",
+    "Confirm current access, fee, and topo availability on site",
+    "Use the public gorge parking unless you are camping",
+    "Share the area with hikers, campers, and tourists",
+    "Keep noise low",
+    "Pack out trash",
+    "No problems or lines are published on OpenTopo"
+  ],
+  "rulesJa": [
+    "クライミング前に売店おじろで利用料金を支払う",
+    "訪問前に最新のアクセス、料金、トポの有無を現地で確認",
+    "キャンプ以外は渓谷の公営駐車場を利用",
+    "登山者、キャンパー、観光客とエリアを共有する",
+    "騒音に注意",
+    "ゴミは持ち帰る",
+    "OpenTopo では課題やラインを公開しない"
+  ],
+  "guidebooks": [
+    {
+      "nameJa": "白州尾白川ボルダリングガイドブック",
+      "nameEn": "Hakushu Oshirakawa Bouldering Guidebook",
+      "publisher": "ピラニア石和店",
+      "notesEn": "Local topo for the campground and riverside boulders. Ask at 売店おじろ in the gorge parking lot, or contact Pirania Isawa about current stock.",
+      "notesJa": "キャンプ場と河原のボルダーを掲載する現地トポ。尾白川渓谷駐車場の売店おじろ、またはピラニア石和店で在庫を確認してください。",
+      "sellers": [
+        {
+          "regionJa": "山梨県（現地）",
+          "regionEn": "Yamanashi (on site)",
+          "name": "売店おじろ",
+          "nameJa": "売店おじろ",
+          "nameEn": "Ojiro shop",
+          "purchaseUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A3%B2%E5%BA%97%E3%81%8A%E3%81%98%E3%82%8D%20%E5%B0%BE%E7%99%BD%E5%B7%9D%E6%B8%93%E8%B0%B7"
+        },
+        {
+          "regionJa": "山梨県",
+          "regionEn": "Yamanashi",
+          "name": "ピラニア石和店",
+          "nameJa": "ピラニア石和店",
+          "nameEn": "Pirania Isawa",
+          "purchaseUrl": "https://www.pirania.jp/"
+        }
+      ]
+    }
+  ],
+  "boulders": []
+}

@@ -190,11 +190,13 @@ const state = {
   selectedGrade: null,
   selectedBoulderStyle: "all",
   areaView: "overview",
+  attractionTypeFilter: "all",
   problemSearch: "",
   topoProblemSort: "guide",
   areaProblemSearch: "",
   areaMapView: null,
   boulderMapView: null,
+  attractionsMapView: null,
   mobileFiltersOpen: false,
   mobileTopoMapOpen: false,
   topoMapCollapsed: false,
@@ -204,6 +206,7 @@ const state = {
 
 let areaMapInstance = null;
 let boulderMapInstance = null;
+let attractionsMapInstance = null;
 const prefetchedImages = new Set();
 
 const els = {
@@ -253,12 +256,6 @@ function isMobileViewport() {
   return window.matchMedia("(max-width: 720px)").matches;
 }
 
-function scrollToMapAreaInfo() {
-  requestAnimationFrame(() => {
-    document.querySelector("#mapAreaInfo")?.scrollIntoView({ block: "start", behavior: "smooth" });
-  });
-}
-
 function scrollToAreaDetail() {
   requestAnimationFrame(() => {
     els.detail?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -283,6 +280,7 @@ const translations = {
     "disclaimer.accessBody": "Access conditions can change at any time. You are responsible for confirming land ownership and permissions, respecting rules, closures, and local communities, and following Leave No Trace principles. A location appearing here does not mean it is legally or currently accessible.",
     "disclaimer.contributionTitle": "Contribute in good faith",
     "disclaimer.contributionBody": "Only submit content you have the right to share. Do not copy photos, maps, text, or other resources from guidebooks, websites, apps, or other sources without permission. Contributions should be accurate, respectful, and made in good faith.",
+    "action.browseAreas": "Browse bouldering areas",
     "action.etiquette": "Etiquette",
     "action.contribute": "Contribute",
     "settings.aria": "Settings",
@@ -294,8 +292,9 @@ const translations = {
     "action.close": "Close",
     "action.showResults": "Show results",
     "action.openTopo": "Open topo",
+    "action.aroundArea": "Around the area",
+    "action.backToArea": "Back to area",
     "action.areaSearch": "Area search",
-    "action.viewArea": "View area",
     "action.openMaps": "Open in maps",
     "action.googleMaps": "Google Maps",
     "action.clear": "Clear",
@@ -337,6 +336,23 @@ const translations = {
     "matRental.eyebrow": "Gear",
     "matRental.title": "Mat rentals",
     "matRental.link": "Rental info",
+    "attractions.eyebrow": "Nearby",
+    "attractions.title": "Around the area",
+    "attractions.subtitle": "{count} curated {count, plural, one {place} other {places}}",
+    "attractions.maps": "External maps",
+    "attractions.openMap": "Open map",
+    "attractions.allTypes": "All",
+    "attractions.type.food": "Food",
+    "attractions.type.onsen": "Onsen",
+    "attractions.type.cafe": "Cafe",
+    "attractions.type.shop": "Shop",
+    "attractions.type.viewpoint": "Viewpoint",
+    "attractions.type.other": "Other",
+    "attractions.map": "Attractions map",
+    "attractions.empty": "No nearby places have been added for this area yet.",
+    "attractions.emptyHint": "Add curated food, onsen, and other spots in attractions.json via a pull request.",
+    "attractions.noFilterMatches": "No places match this filter.",
+    "attractions.checkNotes": "Confirm current hours and conditions before visiting.",
     "detail.rulesEyebrow": "Access / notes",
     "detail.rulesTitle": "Rules and local notes",
     "detail.gradeBreakdown": "Grade breakdown",
@@ -367,6 +383,9 @@ const translations = {
     "access.open": "Open",
     "access.seasonal": "Seasonal",
     "access.sensitive": "Sensitive",
+    "access.restricted": "Restricted",
+    "access.closed": "Closed",
+    "access.unknown": "Unknown",
     "parking.available": "Available",
     "parking.limited": "Limited",
     "parking.free": "Free",
@@ -408,6 +427,7 @@ const translations = {
     "grade.jp": "Japanese",
     "grade.v": "V-scale",
     "grade.font": "Font",
+    "grade.ungraded": "Ungraded",
     "season.spring": "Spring",
     "season.summer": "Summer",
     "season.autumn": "Autumn",
@@ -420,11 +440,7 @@ const translations = {
     "map.areaMap": "Area map",
     "map.japanAreas": "Japan areas",
     "map.visible": "{count} visible",
-    "map.selectedArea": "Selected area",
-    "map.noArea": "No area selected",
-    "map.choosePin": "Choose a pin above",
     "map.searchableAreas": "Searchable map of climbing areas",
-    "map.selectedAreaDetails": "Selected area details",
     "topo.photo": "Photo topo",
     "topo.noPhoto": "No topo photo has been added yet.",
     "topo.noPhotoShort": "No photo topo yet",
@@ -491,6 +507,7 @@ const translations = {
     "disclaimer.accessBody": "アクセス状況はいつでも変わる可能性があります。土地所有者や利用許可の確認、ルール・閉鎖・地域社会への配慮、Leave No Trace の実践は利用者自身の責任です。このサイトに場所が表示されていても、合法的または現在利用可能であることを保証するものではありません。",
     "disclaimer.contributionTitle": "善意で貢献してください",
     "disclaimer.contributionBody": "共有する権利を持つ内容だけを投稿してください。許可なくガイドブック、ウェブサイト、アプリ、その他の情報源から写真、地図、文章、リソースをコピーしないでください。投稿は正確で、敬意を持ち、善意に基づくものであるべきです。",
+    "action.browseAreas": "ボルダーエリア一覧",
     "action.etiquette": "マナー",
     "action.contribute": "参加する",
     "settings.aria": "設定",
@@ -502,8 +519,9 @@ const translations = {
     "action.close": "閉じる",
     "action.showResults": "結果を表示",
     "action.openTopo": "トポを見る",
+    "action.aroundArea": "周辺情報",
+    "action.backToArea": "エリアに戻る",
     "action.areaSearch": "エリア検索",
-    "action.viewArea": "エリアを見る",
     "action.openMaps": "地図で開く",
     "action.googleMaps": "Google マップ",
     "action.clear": "クリア",
@@ -545,6 +563,23 @@ const translations = {
     "matRental.eyebrow": "ギア",
     "matRental.title": "マットレンタル",
     "matRental.link": "レンタル情報",
+    "attractions.eyebrow": "周辺",
+    "attractions.title": "エリア周辺",
+    "attractions.subtitle": "厳選スポット {count} 件",
+    "attractions.maps": "外部マップ",
+    "attractions.openMap": "マップを開く",
+    "attractions.allTypes": "すべて",
+    "attractions.type.food": "食事",
+    "attractions.type.onsen": "温泉",
+    "attractions.type.cafe": "カフェ",
+    "attractions.type.shop": "ショップ",
+    "attractions.type.viewpoint": "展望",
+    "attractions.type.other": "その他",
+    "attractions.map": "周辺マップ",
+    "attractions.empty": "このエリアの周辺スポットはまだ追加されていません。",
+    "attractions.emptyHint": "食事や温泉などの情報は attractions.json に追加し、プルリクエストで提案できます。",
+    "attractions.noFilterMatches": "この条件に一致するスポットはありません。",
+    "attractions.checkNotes": "訪問前に営業時間と利用条件を確認してください。",
     "detail.rulesEyebrow": "アクセス / 注意",
     "detail.rulesTitle": "ルールと現地メモ",
     "detail.gradeBreakdown": "グレード内訳",
@@ -575,6 +610,9 @@ const translations = {
     "access.open": "公開中",
     "access.seasonal": "季節限定",
     "access.sensitive": "注意が必要",
+    "access.restricted": "制限あり",
+    "access.closed": "立入禁止",
+    "access.unknown": "不明",
     "parking.available": "あり",
     "parking.limited": "限りあり",
     "parking.free": "無料",
@@ -616,6 +654,7 @@ const translations = {
     "grade.jp": "日本式",
     "grade.v": "Vスケール",
     "grade.font": "Font",
+    "grade.ungraded": "グレードなし",
     "season.spring": "春",
     "season.summer": "夏",
     "season.autumn": "秋",
@@ -628,11 +667,7 @@ const translations = {
     "map.areaMap": "エリア地図",
     "map.japanAreas": "日本のエリア",
     "map.visible": "{count} 件表示中",
-    "map.selectedArea": "選択中のエリア",
-    "map.noArea": "エリア未選択",
-    "map.choosePin": "地図上のピンを選んでください",
     "map.searchableAreas": "クライミングエリア検索地図",
-    "map.selectedAreaDetails": "選択中エリアの詳細",
     "topo.photo": "写真トポ",
     "topo.noPhoto": "トポ写真はまだ追加されていません。",
     "topo.noPhotoShort": "写真トポはまだありません",
@@ -800,8 +835,13 @@ function normalizeGrade(grade = "") {
   return GRADE_ALIASES[grade] ?? grade;
 }
 
+function isUngradedGrade(grade = "") {
+  return normalizeGrade(grade) === "ungraded";
+}
+
 function gradeDisplay(grade = "", scale = state.gradeScale) {
   if (!grade) return "";
+  if (isUngradedGrade(grade)) return t("grade.ungraded");
   const normalized = normalizeGrade(grade);
   return GRADE_CONVERSIONS[normalized]?.[scale] ?? normalized;
 }
@@ -816,10 +856,12 @@ function gradeRangeDisplay(minGrade = "", maxGrade = "") {
 }
 
 function gradeFilterKey(grade = "", scale = state.gradeScale) {
+  if (isUngradedGrade(grade)) return "ungraded";
   return `${scale}:${gradeDisplay(grade, scale)}`;
 }
 
 function gradeSelectionLabel(key = state.selectedGrade) {
+  if (key === "ungraded") return t("grade.ungraded");
   return key?.split(":").slice(1).join(":") ?? "";
 }
 
@@ -828,6 +870,9 @@ function gradeMatchesSelection(grade) {
 }
 
 function gradeSearchText(grade = "") {
+  if (isUngradedGrade(grade)) {
+    return ["ungraded", translations.en["grade.ungraded"], translations.ja["grade.ungraded"]].join(" ");
+  }
   return Array.from(new Set([grade, normalizeGrade(grade), gradeDisplay(grade, "jp"), gradeDisplay(grade, "v"), gradeDisplay(grade, "font")]))
     .filter(Boolean)
     .join(" ");
@@ -886,6 +931,39 @@ function accessBadgeHtml(status) {
   return `<span class="badge ${status}">${accessLabel(status)}</span>`;
 }
 
+function boulderAccessNote(boulder) {
+  return localizedField(boulder, "accessNote");
+}
+
+function boulderHasAccessWarning(boulder) {
+  const status = boulder?.accessStatus;
+  return Boolean(boulderAccessNote(boulder) || (status && status !== "open"));
+}
+
+function renderBoulderAccessNote(boulder, options = {}) {
+  if (!boulderHasAccessWarning(boulder)) return "";
+  const status = boulder.accessStatus;
+  const note = boulderAccessNote(boulder) || accessLabel(status);
+  const title = options.showName
+    ? `<strong>${localName(boulder)}</strong>`
+    : "";
+  return `
+    <aside class="boulder-access-note ${status ?? ""}" role="status">
+      ${accessBadgeHtml(status)}
+      <div>
+        ${title}
+        <p>${note}</p>
+      </div>
+    </aside>
+  `;
+}
+
+function renderBoulderAccessNotes(area) {
+  const boulders = (area.boulders ?? []).filter(boulderHasAccessWarning);
+  if (boulders.length === 0) return "";
+  return `<div class="boulder-access-notes">${boulders.map((boulder) => renderBoulderAccessNote(boulder, { showName: true })).join("")}</div>`;
+}
+
 function parkingLabel(value) {
   return translations[state.language]?.[`parking.${value}`] ?? value;
 }
@@ -923,6 +1001,18 @@ function applyTheme() {
   els.themeDark?.setAttribute("aria-pressed", String(state.theme === "dark"));
 }
 
+function sitePath(relativePath) {
+  const value = String(relativePath ?? "");
+  if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value) || value.startsWith("/")) return value;
+  return `/${value.replace(/^\.\//, "")}`;
+}
+
+function requestedAreaId() {
+  const id = new URLSearchParams(location.search).get("area");
+  if (!id || !/^[a-z0-9-]+$/i.test(id)) return null;
+  return id;
+}
+
 function setSettingsOpen(open) {
   state.settingsOpen = open;
   if (els.settingsMenu) els.settingsMenu.hidden = !open;
@@ -957,11 +1047,11 @@ function allAreaProblems(area) {
 }
 
 function photoDisplaySrc(photo) {
-  return photo?.src || photo?.originalSrc || "";
+  return sitePath(photo?.src || photo?.originalSrc || "");
 }
 
 function photoThumbSrc(photo) {
-  return photo?.thumb || photoDisplaySrc(photo);
+  return sitePath(photo?.thumb || photo?.src || photo?.originalSrc || "");
 }
 
 function findProblemPhoto(area, boulderId, problemId) {
@@ -1096,8 +1186,10 @@ function resetTopoSelection() {
   state.selectedProblemId = null;
   state.selectedGrade = null;
   state.areaView = "overview";
+  state.attractionTypeFilter = "all";
   state.areaProblemSearch = "";
   state.boulderMapView = null;
+  state.attractionsMapView = null;
 }
 
 function gradeSummary(problems) {
@@ -1136,6 +1228,7 @@ function gradeSummary(problems) {
 }
 
 function gradeRank(grade) {
+  if (isUngradedGrade(grade)) return GRADE_ORDER.length;
   const index = GRADE_ORDER.indexOf(normalizeGrade(grade));
   return index === -1 ? Number.POSITIVE_INFINITY : index;
 }
@@ -1507,6 +1600,172 @@ function renderMatRentalInfo(area) {
   `;
 }
 
+function attractionsData(area) {
+  const attractions = area?.attractions;
+  if (!attractions || typeof attractions !== "object" || Array.isArray(attractions)) {
+    return { places: [], maps: [] };
+  }
+  return {
+    places: attractions.places ?? [],
+    maps: attractions.maps ?? []
+  };
+}
+
+function areaHasAttractions(area) {
+  const { places, maps } = attractionsData(area);
+  return places.length > 0 || maps.length > 0;
+}
+
+function attractionTypeLabel(type) {
+  const key = `attractions.type.${type}`;
+  const label = t(key);
+  return label === key ? t("attractions.type.other") : label;
+}
+
+function attractionMapsLink(place) {
+  return place.googleMapsUrl || coordinatesLink(mapLocationCoordinates(place));
+}
+
+function filteredAttractionPlaces(area) {
+  const places = attractionsData(area).places;
+  if (state.attractionTypeFilter === "all") return places;
+  return places.filter((place) => place.type === state.attractionTypeFilter);
+}
+
+function renderAttractionTypeFilters(places) {
+  const types = [...new Set(places.map((place) => place.type).filter(Boolean))];
+  if (types.length <= 1) return "";
+
+  return `
+    <div class="attraction-type-filters" role="group" aria-label="${t("attractions.title")}">
+      <button type="button" class="attraction-type-chip ${state.attractionTypeFilter === "all" ? "active" : ""}" data-attraction-type="all">${t("attractions.allTypes")}</button>
+      ${types.map((type) => `
+        <button type="button" class="attraction-type-chip ${state.attractionTypeFilter === type ? "active" : ""}" data-attraction-type="${escapeHtml(type)}">${attractionTypeLabel(type)}</button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderAttractionMapsStrip(maps) {
+  if (maps.length === 0) return "";
+
+  return `
+    <section class="attraction-maps-strip" aria-label="${t("attractions.maps")}">
+      <p class="eyebrow">${t("attractions.maps")}</p>
+      <div class="attraction-maps-links">
+        ${maps.map((map) => `
+          <a class="secondary-action attraction-map-link" href="${escapeHtml(map.url)}" target="_blank" rel="noopener noreferrer">
+            ${escapeHtml(localName(map) || map.name || t("attractions.openMap"))}
+            ${map.type ? `<span class="chip">${attractionTypeLabel(map.type)}</span>` : ""}
+          </a>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function attractionTypeIcon(type) {
+  switch (type) {
+    case "food":
+      return "F";
+    case "onsen":
+      return "湯";
+    case "cafe":
+      return "C";
+    case "shop":
+      return "S";
+    case "viewpoint":
+      return "V";
+    default:
+      return "·";
+  }
+}
+
+function renderAttractionPlaceCard(place) {
+  const link = attractionMapsLink(place);
+  const notes = localizedField(place, "notes");
+  const name = escapeHtml(localName(place) || place.name || "");
+  const type = place.type ?? "other";
+  return `
+    <article class="attraction-card">
+      <div class="attraction-card-main">
+        <div>
+          <strong>
+            <span class="attraction-type-icon ${escapeHtml(type)}" aria-hidden="true">${attractionTypeIcon(type)}</span>
+            ${name}
+          </strong>
+          <p class="summary">${escapeHtml(notes || t("attractions.checkNotes"))}</p>
+        </div>
+        ${link ? `<a class="secondary-action parking-map-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${t("action.googleMaps")}</a>` : ""}
+      </div>
+      <div class="attraction-meta">
+        <span class="chip">${attractionTypeLabel(type)}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderAttractionsScreen(area) {
+  const { places, maps } = attractionsData(area);
+  const visiblePlaces = filteredAttractionPlaces(area);
+  const mappablePlaces = visiblePlaces.filter(mapLocationCoordinates);
+
+  if (places.length === 0 && maps.length === 0) {
+    return `
+      <div class="attractions-screen">
+        <div class="attractions-screen-head">
+          <div>
+            <p class="eyebrow">${t("attractions.eyebrow")}</p>
+            <h2>${areaName(area)}</h2>
+            <p class="subtitle">${t("attractions.empty")}</p>
+          </div>
+          <div class="topo-head-actions">
+            <button class="secondary-action" id="attractionsBack" type="button">${t("action.backToArea")}</button>
+          </div>
+        </div>
+        <div class="detail-empty">
+          <p>${t("attractions.emptyHint")}</p>
+          <a class="contribute" href="https://github.com/mlioo/opentopo" target="_blank" rel="noopener noreferrer">${t("detail.improveArea")}</a>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="attractions-screen">
+      <div class="attractions-screen-head">
+        <div>
+          <p class="eyebrow">${t("attractions.eyebrow")}</p>
+          <h2>${t("attractions.title")}</h2>
+          <p class="subtitle">${areaName(area)} · ${t("attractions.subtitle", { count: places.length })}</p>
+        </div>
+        <div class="topo-head-actions">
+          <button class="secondary-action" id="attractionsBack" type="button">${t("action.backToArea")}</button>
+        </div>
+      </div>
+
+      ${renderAttractionMapsStrip(maps)}
+      ${renderAttractionTypeFilters(places)}
+
+      ${mappablePlaces.length > 0 ? `
+        <section class="attractions-map-panel" aria-label="${t("attractions.map")}">
+          <div class="topo-panel-head">
+            <p class="eyebrow">${t("attractions.map")}</p>
+            <strong>${mappablePlaces.length}</strong>
+          </div>
+          <div id="attractionsLeafletMap" class="real-map attractions-leaflet-map" role="img" aria-label="${t("attractions.map")}"></div>
+        </section>
+      ` : ""}
+
+      <section class="attractions-list-section" aria-label="${t("attractions.title")}">
+        <div class="attraction-list">
+          ${visiblePlaces.map(renderAttractionPlaceCard).join("") || `<div class="topo-empty small">${t("attractions.noFilterMatches")}</div>`}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
 function localizedGuidebookField(guidebook, field) {
   return localizedField(guidebook, field);
 }
@@ -1616,6 +1875,8 @@ function topoProblemFilters(area) {
   if (state.topoProblemSort !== "guide") {
     const direction = state.topoProblemSort === "grade-desc" ? -1 : 1;
     problems.sort((a, b) => {
+      const ungradedDelta = Number(isUngradedGrade(a.grade)) - Number(isUngradedGrade(b.grade));
+      if (ungradedDelta !== 0) return ungradedDelta;
       const gradeDelta = (gradeRank(a.grade) - gradeRank(b.grade)) * direction;
       if (gradeDelta !== 0) return gradeDelta;
       return (a.guideNumber ?? 999) - (b.guideNumber ?? 999) || String(a.guideLetter ?? "").localeCompare(String(b.guideLetter ?? ""));
@@ -1627,13 +1888,16 @@ function topoProblemFilters(area) {
 
 function renderResults() {
   const areas = filterAreas();
-  const focusedLayout = state.areaFocused || state.areaView === "topo";
+  const specialView = state.areaView === "topo" || state.areaView === "attractions";
+  const focusedLayout = state.areaFocused || specialView;
   appShell.classList.toggle("area-focused", focusedLayout);
   appShell.classList.toggle("topo-focused", state.areaView === "topo");
-  appShell.classList.toggle("map-mode", state.viewMode === "map");
+  appShell.classList.toggle("attractions-focused", state.areaView === "attractions");
+  appShell.classList.toggle("map-mode", state.viewMode === "map" && !focusedLayout);
   appShell.classList.toggle("filters-open", state.mobileFiltersOpen);
   document.body.classList.toggle("area-focused", focusedLayout);
   document.body.classList.toggle("topo-focused", state.areaView === "topo");
+  document.body.classList.toggle("attractions-focused", state.areaView === "attractions");
   document.body.classList.toggle("topo-expanded", state.mobileTopoExpanded);
   document.body.classList.toggle("filters-open", state.mobileFiltersOpen);
   els.listMode.classList.toggle("active", state.viewMode === "list");
@@ -1643,8 +1907,8 @@ function renderResults() {
   els.mobileFiltersToggle.setAttribute("aria-expanded", String(state.mobileFiltersOpen));
   els.filters.tabIndex = focusedLayout ? 0 : -1;
   els.filters.setAttribute("aria-label", focusedLayout ? t("filters.title") : t("filters.title"));
-  els.resultsPanel.tabIndex = state.areaView === "topo" ? 0 : -1;
-  els.resultsPanel.setAttribute("aria-label", state.areaView === "topo" ? t("results.eyebrow") : t("results.eyebrow"));
+  els.resultsPanel.tabIndex = specialView ? 0 : -1;
+  els.resultsPanel.setAttribute("aria-label", t("results.eyebrow"));
   els.resultCount.textContent = t("results.count", { count: areas.length });
 
   if (!state.selectedId && areas.length > 0) {
@@ -1656,7 +1920,7 @@ function renderResults() {
     resetTopoSelection();
   }
 
-  if (state.viewMode === "map") {
+  if (state.viewMode === "map" && !focusedLayout) {
     renderAreaMap(areas);
     renderDetail();
     return;
@@ -1716,88 +1980,24 @@ function renderAreaMap(areas) {
         </div>
         <span class="chip">${t("map.visible", { count: areas.length })}</span>
       </div>
-      <div class="map-workspace">
-        <div class="japan-map real-map" id="areaLeafletMap" aria-label="${t("map.searchableAreas")}">
-          <div class="map-fallback" aria-hidden="true">
-            <img class="japan-outline-img" src="assets/shared/japan-outline.svg" alt="">
-            ${areas.filter((area) => area.coordinates).map((area) => {
-              const { x, y } = japanMapPoint(area.coordinates);
-              return `
-                <button class="map-pin ${area.id === state.selectedId ? "active" : ""}" style="left:${x}%;top:${y}%;" data-area-id="${area.id}" tabindex="-1">
-                  <span></span>
-                  <strong>${areaName(area)}</strong>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-        <div class="map-info-panel" id="mapAreaInfo" tabindex="-1">
-          <div class="map-selected">
-            <div>
-              <p class="eyebrow">${t("map.selectedArea")}</p>
-              <strong>${selectedArea ? localName(selectedArea) : t("map.noArea")}</strong>
-              <span>${selectedArea ? `${selectedArea.prefecture} · ${coordinatesText(selectedArea.coordinates)}` : t("map.choosePin")}</span>
-              ${selectedArea ? `
-                <div class="map-selected-meta">
-                  <span>${problemCountText(selectedArea)}</span>
-                  ${gradeRangeDisplay(selectedArea.gradeMin, selectedArea.gradeMax) ? `<span>${gradeRangeDisplay(selectedArea.gradeMin, selectedArea.gradeMax)}</span>` : ""}
-                  <span>${approachText(selectedArea, true)}</span>
-                  ${selectedArea.accessStatus && selectedArea.accessStatus !== "open" ? `<span>${accessLabel(selectedArea.accessStatus)}</span>` : ""}
-                </div>
-              ` : ""}
-            </div>
-          </div>
-          ${selectedArea ? renderMapAreaPreview(selectedArea) : ""}
+      <div class="japan-map real-map" id="areaLeafletMap" aria-label="${t("map.searchableAreas")}">
+        <div class="map-fallback" aria-hidden="true">
+          <img class="japan-outline-img" src="${sitePath("assets/shared/japan-outline.svg")}" alt="">
+          ${areas.filter((area) => area.coordinates).map((area) => {
+            const { x, y } = japanMapPoint(area.coordinates);
+            return `
+              <button class="map-pin ${area.id === state.selectedId ? "active" : ""}" style="left:${x}%;top:${y}%;" data-area-id="${area.id}" tabindex="-1">
+                <span></span>
+                <strong>${areaName(area)}</strong>
+              </button>
+            `;
+          }).join("")}
         </div>
       </div>
     </div>
   `;
 
   initAreaMap(areas, selectedArea);
-
-  els.results.querySelector("#mapOpenTopo")?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    state.areaView = "topo";
-    state.areaFocused = true;
-    state.viewMode = "list";
-    render();
-  });
-
-  els.results.querySelector("#mapViewArea")?.addEventListener("click", () => {
-    state.areaView = "overview";
-    state.areaFocused = false;
-    state.viewMode = "list";
-    render();
-  });
-}
-
-function renderMapAreaPreview(area) {
-  return `
-    <section class="map-area-preview" aria-label="${t("map.selectedAreaDetails")}">
-      <div class="map-preview-title">
-        <div>
-          <p class="eyebrow">${t("detail.area")}</p>
-          <h4>${areaName(area)}</h4>
-          <p>${localizedField(area, "summary")}</p>
-        </div>
-        ${accessBadgeHtml(area.accessStatus)}
-      </div>
-      <div class="map-preview-actions">
-        <button class="secondary-action" id="mapViewArea" type="button">${t("action.viewArea")}</button>
-        ${area.problemsPublished !== false && (area.boulders ?? []).length > 0 ? `<button class="secondary-action primary-lite" id="mapOpenTopo" type="button">${t("action.openTopo")}</button>` : ""}
-        ${area.coordinates ? `<a class="secondary-action" href="${coordinatesLink(area.coordinates)}" target="_blank" rel="noreferrer">${t("action.openMaps")}</a>` : ""}
-      </div>
-      <div class="map-preview-facts">
-        <div><span>${t("detail.problems")}</span><strong>${area.problemsPublished === false ? t("detail.problemsNotPublished") : area.problemCount}</strong></div>
-        ${gradeRangeDisplay(area.gradeMin, area.gradeMax) ? `<div><span>${t("detail.gradeBreakdown")}</span><strong>${gradeRangeDisplay(area.gradeMin, area.gradeMax)}</strong></div>` : ""}
-        <div><span>${t("detail.approach")}</span><strong>${approachText(area)}</strong></div>
-        <div><span>${t("filters.parking")}</span><strong>${parkingTypeLabel(area.parking)}</strong></div>
-      </div>
-      ${(area.season ?? []).length > 0 ? `<div class="map-preview-footer">
-        <div class="season-list">${renderSeasonChips(area)}</div>
-      </div>` : ""}
-    </section>
-  `;
 }
 
 function boulderLatLng(area, boulder) {
@@ -1857,7 +2057,7 @@ function renderLocalMapFallback(area, boulders, selectedBoulder, visibleBoulderI
       `;
       }).join("")}
       ${boulders.map((boulder) => `
-        <button class="boulder-pin ${boulder.id === selectedBoulder?.id ? "active" : ""} ${visibleBoulderIds.has(boulder.id) ? "" : "muted"}" style="left:${boulder.map?.x ?? 50}%;top:${boulder.map?.y ?? 50}%;" data-boulder-id="${boulder.id}" tabindex="-1">
+        <button class="boulder-pin ${boulder.id === selectedBoulder?.id ? "active" : ""} ${visibleBoulderIds.has(boulder.id) ? "" : "muted"} ${boulder.accessStatus && boulder.accessStatus !== "open" ? boulder.accessStatus : ""}" style="left:${boulder.map?.x ?? 50}%;top:${boulder.map?.y ?? 50}%;" data-boulder-id="${boulder.id}" tabindex="-1">
           <span></span>
           <strong>${localName(boulder)}</strong>
         </button>
@@ -1925,7 +2125,7 @@ function initAreaMap(areas, selectedArea) {
     state.selectedId = area.id;
     render();
     if (isMobileViewport()) {
-      scrollToMapAreaInfo();
+      scrollToAreaDetail();
     }
   };
 
@@ -2082,7 +2282,7 @@ function initBoulderMap(area) {
     bounds.push(latLng);
     const marker = window.L.marker(latLng, {
       icon: window.L.divIcon({
-        className: `boulder-map-marker ${isActive ? "active" : ""} ${isVisible ? "" : "muted"}`,
+        className: `boulder-map-marker ${isActive ? "active" : ""} ${isVisible ? "" : "muted"} ${boulder.accessStatus && boulder.accessStatus !== "open" ? boulder.accessStatus : ""}`,
         html: `<span></span><strong>${localName(boulder)}</strong>`,
         iconSize: [24, 24],
         iconAnchor: [12, 12]
@@ -2115,6 +2315,91 @@ function initBoulderMap(area) {
   setTimeout(() => map.invalidateSize(), 0);
 }
 
+function initAttractionsMap(area) {
+  const container = document.querySelector("#attractionsLeafletMap");
+  if (!container || !area) return;
+
+  if (attractionsMapInstance) {
+    attractionsMapInstance.remove();
+    attractionsMapInstance = null;
+  }
+
+  if (!window.L) {
+    container.classList.add("leaflet-unavailable");
+    return;
+  }
+
+  const places = filteredAttractionPlaces(area).filter(mapLocationCoordinates);
+  if (places.length === 0) return;
+
+  const map = window.L.map(container, {
+    attributionControl: true,
+    scrollWheelZoom: true,
+    zoomControl: false
+  });
+  attractionsMapInstance = map;
+  container.classList.add("leaflet-ready");
+
+  window.L.control.zoom({ position: "bottomright" }).addTo(map);
+  window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(map);
+
+  const rememberMapView = () => {
+    const center = map.getCenter();
+    state.attractionsMapView = {
+      areaId: area.id,
+      lat: center.lat,
+      lng: center.lng,
+      zoom: map.getZoom()
+    };
+  };
+
+  const bounds = [];
+  places.forEach((place) => {
+    const coordinates = mapLocationCoordinates(place);
+    const latLng = [coordinates.lat, coordinates.lng];
+    bounds.push(latLng);
+    const name = localName(place) || place.name || attractionTypeLabel(place.type);
+    const type = place.type ?? "other";
+    const marker = window.L.marker(latLng, {
+      icon: window.L.divIcon({
+        className: `attraction-map-marker ${type}`,
+        html: `<span>${attractionTypeIcon(type)}</span><strong>${escapeHtml(name)}</strong>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      }),
+      title: `${name} / ${attractionTypeLabel(type)}`
+    });
+
+    const link = attractionMapsLink(place);
+    const notes = localizedField(place, "notes") || t("attractions.checkNotes");
+    marker.bindPopup(`
+      <div class="parking-map-popup attraction-map-popup">
+        <strong>${escapeHtml(name)}</strong>
+        <p>${attractionTypeLabel(type)}</p>
+        <p>${escapeHtml(notes)}</p>
+        ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${t("action.googleMaps")}</a>` : ""}
+      </div>
+    `);
+    marker.addTo(map);
+  });
+
+  if (state.attractionsMapView?.areaId === area.id) {
+    map.setView([state.attractionsMapView.lat, state.attractionsMapView.lng], state.attractionsMapView.zoom);
+  } else if (bounds.length > 1) {
+    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 14 });
+  } else if (bounds.length === 1) {
+    map.setView(bounds[0], 14);
+  } else if (area.coordinates) {
+    map.setView([area.coordinates.lat, area.coordinates.lng], 13);
+  }
+
+  map.on("moveend zoomend", rememberMapView);
+  setTimeout(() => map.invalidateSize(), 0);
+}
+
 function focusBoulderOnMap(area, boulder) {
   const latLng = boulderLatLng(area, boulder);
   if (!latLng) return;
@@ -2125,6 +2410,35 @@ function focusBoulderOnMap(area, boulder) {
     lng: latLng[1],
     zoom: boulderMapInstance?.getZoom() ?? state.boulderMapView?.zoom ?? 17
   };
+}
+
+function syncProblemListSelection(selectedId) {
+  els.detail.querySelectorAll(".problem-index-row, .problem-select").forEach((button) => {
+    button.classList.toggle("active", Boolean(selectedId) && button.dataset.problemId === selectedId);
+  });
+  if (!selectedId) return;
+
+  const list = els.detail.querySelector(".topo-index-list");
+  const row = list?.querySelector(`.problem-index-row[data-problem-id="${CSS.escape(selectedId)}"]`);
+  if (!list || !row || row.hidden) return;
+
+  const padding = 8;
+  const listRect = list.getBoundingClientRect();
+  const rowRect = row.getBoundingClientRect();
+  const outOfView = rowRect.top < listRect.top + padding || rowRect.bottom > listRect.bottom - padding;
+
+  // Pin the selected row near the top of the list so it isn't left at the
+  // bottom of a tall panel (often below the browser fold).
+  if (outOfView) {
+    list.scrollTop += rowRect.top - listRect.top - padding;
+  }
+
+  const visibleRect = row.getBoundingClientRect();
+  const viewportTop = padding;
+  const viewportBottom = window.innerHeight - padding;
+  if (visibleRect.bottom > viewportBottom || visibleRect.top < viewportTop) {
+    row.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  }
 }
 
 function updateProblemSelectionInPlace(problemId) {
@@ -2140,6 +2454,8 @@ function updateProblemSelectionInPlace(problemId) {
       panel.innerHTML = renderTopoViewer(area);
       bindPhotoTopoEvents();
     }
+    syncProblemListSelection(state.selectedProblemId);
+    requestAnimationFrame(() => syncProblemListSelection(state.selectedProblemId));
     return;
   }
 
@@ -2148,10 +2464,7 @@ function updateProblemSelectionInPlace(problemId) {
     state.showAllTopoLines = true;
   }
   const selectedId = state.selectedProblemId;
-
-  els.detail.querySelectorAll(".problem-index-row, .problem-select").forEach((button) => {
-    button.classList.toggle("active", button.dataset.problemId === selectedId);
-  });
+  syncProblemListSelection(selectedId);
 
   const selectedProblem = allBoulderProblems(state.areas.find((area) => area.id === state.selectedId) ?? {})
     .find((problem) => problem.id === selectedId);
@@ -2294,12 +2607,14 @@ function renderTopoViewer(area) {
 
   return `
     <div class="detail-section topo-section">
+      ${renderBoulderAccessNote(boulder)}
       <div class="section-head">
         <div>
           <p class="eyebrow">${t("topo.photo")}</p>
           <h3>${localName(boulder)}</h3>
           <p class="summary">${secondaryName(boulder)}${photo ? ` · ${localizedField(photo, "caption")}` : ` · ${t("topo.noPhoto")}`}</p>
         </div>
+        ${accessBadgeHtml(boulder.accessStatus)}
       </div>
 
       <div class="topo-workbench">
@@ -2488,7 +2803,7 @@ function renderTopoScreen(area) {
         <div class="topo-head-actions">
           <button class="secondary-action" id="browseBack">${t("action.areaSearch")}</button>
           <button class="secondary-action mobile-topo-map-toggle" id="topoMapToggle" type="button" aria-expanded="${mapExpanded}">${isMobileViewport() ? (state.mobileTopoMapOpen ? t("topo.hideMap") : t("topo.showMap")) : (state.topoMapCollapsed ? t("topo.showMap") : t("topo.hideMap"))}</button>
-          ${selectedBoulder ? `<a class="topo-editor-action" href="editor.html?area=${area.id}&boulder=${selectedBoulder.id}${selectedPhoto ? `&photo=${selectedPhoto.id}` : ""}" aria-label="${t("topo.openEditor")}" title="${t("topo.openEditor")}">✎</a>` : ""}
+          ${selectedBoulder ? `<a class="topo-editor-action" href="${sitePath(`editor.html?area=${encodeURIComponent(area.id)}&boulder=${encodeURIComponent(selectedBoulder.id)}${selectedPhoto ? `&photo=${encodeURIComponent(selectedPhoto.id)}` : ""}`)}" aria-label="${t("topo.openEditor")}" title="${t("topo.openEditor")}">✎</a>` : ""}
         </div>
       </div>
 
@@ -2577,6 +2892,13 @@ function renderDetail() {
     return;
   }
 
+  if (state.areaView === "attractions") {
+    els.detail.innerHTML = renderAttractionsScreen(area);
+    bindTopoEvents();
+    initAttractionsMap(area);
+    return;
+  }
+
   els.detail.innerHTML = `
     <div class="detail-titlebar">
       <div>
@@ -2585,6 +2907,7 @@ function renderDetail() {
         <p class="subtitle">${areaSecondaryName(area)} · ${area.prefecture}, ${area.region}</p>
       </div>
       <div class="topo-head-actions">
+        ${areaHasAttractions(area) ? `<button class="secondary-action" id="openAttractions" type="button">${t("action.aroundArea")}</button>` : ""}
         ${area.problemsPublished !== false && (area.boulders ?? []).length > 0 ? `<button class="secondary-action" id="openTopo">${t("action.openTopo")}</button>` : ""}
       </div>
     </div>
@@ -2618,6 +2941,7 @@ function renderDetail() {
         ${accessBadgeHtml(area.accessStatus)}
       </div>
       <p class="access-note">${localizedField(area, "accessNote")}</p>
+      ${renderBoulderAccessNotes(area)}
       <div class="rule-list">${renderRuleChips(area)}</div>
     </section>
 
@@ -2636,7 +2960,7 @@ function renderDetail() {
           const maxCount = Math.max(1, ...grades.map((item) => item.count));
           const height = `${Math.max(8, (group.count / maxCount) * 100)}%`;
           return `
-          <button class="grade-bar ${group.grade === state.selectedGrade ? "active" : ""}" data-grade="${group.grade}" ${group.count === 0 ? "disabled" : ""}>
+          <button class="grade-bar ${group.grade === "ungraded" ? "is-ungraded" : ""} ${group.grade === state.selectedGrade ? "active" : ""}" data-grade="${group.grade}" ${group.count === 0 ? "disabled" : ""}>
             <strong>${group.count}</strong>
             <div class="grade-track"><i style="height: ${height}"></i></div>
             <span>${group.label}</span>
@@ -2824,6 +3148,31 @@ function bindTopoEvents() {
     scrollToAppShellTop();
   });
 
+  els.detail.querySelector("#openAttractions")?.addEventListener("click", () => {
+    state.areaFocused = true;
+    state.areaView = "attractions";
+    state.attractionTypeFilter = "all";
+    state.attractionsMapView = null;
+    render();
+    scrollToAppShellTop();
+  });
+
+  els.detail.querySelector("#attractionsBack")?.addEventListener("click", () => {
+    state.areaView = "overview";
+    state.attractionTypeFilter = "all";
+    state.attractionsMapView = null;
+    render();
+    scrollToAppShellTop();
+  });
+
+  els.detail.querySelectorAll("[data-attraction-type]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.attractionTypeFilter = button.dataset.attractionType || "all";
+      state.attractionsMapView = null;
+      render();
+    });
+  });
+
   els.detail.querySelector("#topoMapToggle")?.addEventListener("click", toggleTopoMap);
   els.detail.querySelector(".topo-map-collapse-toggle")?.addEventListener("click", toggleTopoMap);
 
@@ -2869,6 +3218,8 @@ function enterDiscoveryMode(mode) {
   state.viewMode = mode;
   state.areaFocused = false;
   state.areaView = "overview";
+  state.attractionTypeFilter = "all";
+  state.attractionsMapView = null;
   state.mobileFiltersOpen = false;
   state.mobileTopoMapOpen = false;
   render();
@@ -2966,7 +3317,7 @@ function bindEvents() {
   els.filters.addEventListener("click", (event) => {
     if (state.mobileFiltersOpen) return;
     if (event.target.closest("input, button, label, select")) return;
-    if (!state.areaFocused && state.areaView !== "topo") return;
+    if (!state.areaFocused && state.areaView !== "topo" && state.areaView !== "attractions") return;
     state.areaView = "overview";
     state.areaFocused = false;
     state.viewMode = "list";
@@ -2975,7 +3326,7 @@ function bindEvents() {
   });
 
   els.filters.addEventListener("keydown", (event) => {
-    if ((!state.areaFocused && state.areaView !== "topo") || !["Enter", " "].includes(event.key)) return;
+    if ((!state.areaFocused && state.areaView !== "topo" && state.areaView !== "attractions") || !["Enter", " "].includes(event.key)) return;
     event.preventDefault();
     state.areaView = "overview";
     state.areaFocused = false;
@@ -2985,7 +3336,7 @@ function bindEvents() {
   });
 
   els.resultsPanel.addEventListener("click", (event) => {
-    if (state.areaView !== "topo") return;
+    if (state.areaView !== "topo" && state.areaView !== "attractions") return;
     if (event.target.closest("button, a, input, label, select, textarea")) return;
     state.areaView = "overview";
     state.areaFocused = false;
@@ -2994,7 +3345,7 @@ function bindEvents() {
   });
 
   els.resultsPanel.addEventListener("keydown", (event) => {
-    if (state.areaView !== "topo" || !["Enter", " "].includes(event.key)) return;
+    if ((state.areaView !== "topo" && state.areaView !== "attractions") || !["Enter", " "].includes(event.key)) return;
     event.preventDefault();
     state.areaView = "overview";
     state.areaFocused = false;
@@ -3005,7 +3356,7 @@ function bindEvents() {
 
 async function loadAreas() {
   try {
-    const response = await fetch("data/areas.json");
+    const response = await fetch(sitePath("data/areas.json"));
     return await response.json();
   } catch {
     return fallbackAreas;
@@ -3014,9 +3365,14 @@ async function loadAreas() {
 
 async function init() {
   state.areas = await loadAreas();
+  const areaId = requestedAreaId();
+  if (areaId && state.areas.some((area) => area.id === areaId)) {
+    state.selectedId = areaId;
+  }
   bindEvents();
   updateStaticTranslations();
   render();
+  if (areaId && state.selectedId === areaId && isMobileViewport()) scrollToAreaDetail();
 }
 
 init();

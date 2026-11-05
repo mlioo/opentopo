@@ -150,6 +150,7 @@
     "Respect river conditions"
   ],
   "mapNotes": "Boulder map positions are approximate and should be field-checked.",
+  "attractions": "attractions.json",
   "boulders": [
     "boulders/dead-end-boulder.json",
     "boulders/ninja-iwa.json",

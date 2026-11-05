@@ -15,8 +15,8 @@
     "winter"
   ],
   "coordinates": {
-    "lat": 36.38179112199416,
-    "lng": 140.26847360237366
+    "lat": 36.3823,
+    "lng": 140.2682
   },
   "approachMinutes": 15,
   "trainFriendly": true,
@@ -45,7 +45,7 @@
   ],
   "gradeMin": "10級",
   "gradeMax": "2段",
-  "problemCount": 56,
+  "problemCount": 57,
   "map": {
     "x": 72,
     "y": 57
@@ -71,6 +71,7 @@
     "boulders/hop-iwa.json",
     "boulders/etsuko-iwa.json",
     "boulders/boss-iwa.json",
+    "boulders/goldfinger.json",
     "boulders/sunshine.json",
     "boulders/sango-iwa.json"
   ],
