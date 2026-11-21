@@ -367,7 +367,6 @@ button.settings-toggle[aria-expanded="true"],
   box-shadow: var(--shadow-chip);
 }
 
-.hero-toolbar .contribute,
 .hero-toolbar .etiquette-link {
   display: inline-flex;
   align-items: center;
@@ -378,6 +377,31 @@ button.settings-toggle[aria-expanded="true"],
   font-weight: 850;
   text-decoration: none;
   box-shadow: var(--shadow-soft);
+}
+
+.hero-toolbar .contribute {
+  width: 40px;
+  flex: 0 0 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid var(--hero-chip-border);
+  border-radius: 10px;
+  background: var(--hero-chip-bg);
+  color: var(--hero-chip-ink);
+  box-shadow: none;
+}
+
+.hero-toolbar .contribute svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.hero-toolbar .contribute:hover {
+  border-color: color-mix(in srgb, var(--accent), var(--hero-chip-border) 55%);
+  background: color-mix(in srgb, var(--info-badge-bg), var(--hero-chip-bg) 45%);
+  color: var(--accent);
 }
 
 .hero-toolbar .etiquette-link {
@@ -4660,16 +4684,18 @@ textarea#lineJson {
 
   .hero-chip,
   .site-disclaimer summary.hero-chip,
-  .hero-toolbar .contribute,
   .hero-toolbar .etiquette-link {
     min-height: 36px;
     padding: 6px 10px;
     font-size: 12px;
   }
 
-  .settings-toggle {
+  .settings-toggle,
+  .hero-toolbar .contribute {
     width: 36px;
     flex-basis: 36px;
+    min-height: 36px;
+    padding: 0;
   }
 
   .site-disclaimer summary span:last-child {

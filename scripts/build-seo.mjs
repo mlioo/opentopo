@@ -8,6 +8,9 @@ const siteUrl = (process.env.OPENTOPO_SITE_URL || "https://opentopo.rocks").repl
 const crawlerTest = "/googlebot|google-inspectiontool|storebot-google|bingbot|duckduckbot|baiduspider|yandex|slurp|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|anthropic-ai|perplexitybot|applebot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|embedly|bytespider|petalbot|semrush|ahrefs|mj12bot|dotbot|sogou|ia_archiver|ccbot|cohere-ai|meta-externalagent|diffbot/i";
 const sitePitchEn = "OpenTopo Japan is a GitHub community project.";
 const sitePitchJa = "OpenTopo Japan は、GitHubのコミュニティプロジェクトです。";
+const cloudflareAnalytics = `<!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9550b0b8a9f4e5cacdba67dae3053d5"}'></script>
+    <!-- End Cloudflare Web Analytics -->`;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -254,6 +257,7 @@ function areaPage(area) {
   </head>
   <body class="area-index-page">
     ${areaArticle(area)}
+    ${cloudflareAnalytics}
   </body>
 </html>
 `;
@@ -320,6 +324,7 @@ function indexPage(areas) {
     <main class="area-index">
       ${sections}
     </main>
+    ${cloudflareAnalytics}
   </body>
 </html>
 `;
