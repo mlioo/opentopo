@@ -121,6 +121,17 @@ async function validateArea(areaId, errors) {
       fail(errors, `${areaId}: guidebooks[${index}] needs a purchaseUrl or at least one seller`);
     }
   }
+  if (area.references !== undefined && !Array.isArray(area.references)) {
+    fail(errors, `${areaId}: references must be an array`);
+  }
+  for (const [index, reference] of (area.references ?? []).entries()) {
+    if (!reference.nameEn && !reference.nameJa && !reference.name) {
+      fail(errors, `${areaId}: references[${index}] needs a name`);
+    }
+    if (!isHttpUrl(reference.url)) {
+      fail(errors, `${areaId}: references[${index}] needs a valid HTTP url`);
+    }
+  }
   if (area.attractions !== undefined) {
     if (typeof area.attractions !== "string" || !area.attractions.trim()) {
       fail(errors, `${areaId}: attractions must be a relative path string like "attractions.json"`);
@@ -182,11 +193,20 @@ async function validateArea(areaId, errors) {
     if (boulder.accessStatus !== undefined && !allowedAccess.has(boulder.accessStatus)) {
       fail(errors, `${areaId}/${boulder.id}: invalid accessStatus ${boulder.accessStatus}`);
     }
+    if ("dangerousLanding" in boulder && typeof boulder.dangerousLanding !== "boolean") {
+      fail(errors, `${areaId}/${boulder.id}: dangerousLanding must be a boolean`);
+    }
 
     for (const photo of boulder.photos ?? []) {
       if (areaPhotoIds.has(photo.id)) fail(errors, `${areaId}: duplicate photo id ${photo.id}`);
       areaPhotoIds.add(photo.id);
       if (!photo.src) fail(errors, `${areaId}/${boulder.id}/${photo.id}: photo src is required`);
+      if (typeof photo.src === "string" && photo.src.startsWith("data:")) {
+        fail(errors, `${areaId}/${boulder.id}/${photo.id}: photo src must be an asset path, not embedded image data`);
+      }
+      if (photo.imageBase64 || photo.optimizedForContribution) {
+        fail(errors, `${areaId}/${boulder.id}/${photo.id}: remove contribution image data and save the optimized JPEG to ${photo.src || "the photo path"}`);
+      }
     }
 
     for (const problem of boulder.problems ?? []) {
@@ -195,11 +215,40 @@ async function validateArea(areaId, errors) {
       if (problem.id.endsWith("-draft")) fail(errors, `${areaId}/${boulder.id}/${problem.id}: draft photo placeholders are not publishable problems`);
       if (!allowedGrades.has(problem.grade)) fail(errors, `${areaId}/${boulder.id}/${problem.id}: invalid grade ${problem.grade}`);
       if (!allowedLandings.has(problem.landing ?? "")) fail(errors, `${areaId}/${boulder.id}/${problem.id}: invalid landing ${problem.landing}`);
+      if ("dangerousLanding" in problem && typeof problem.dangerousLanding !== "boolean") {
+        fail(errors, `${areaId}/${boulder.id}/${problem.id}: dangerousLanding must be a boolean`);
+      }
       if ("firstAscensionist" in problem && typeof problem.firstAscensionist !== "string") {
         fail(errors, `${areaId}/${boulder.id}/${problem.id}: firstAscensionist must be a string when present`);
       }
       if (problem.photoId && !areaPhotoIds.has(problem.photoId)) {
         fail(errors, `${areaId}/${boulder.id}/${problem.id}: missing photo ${problem.photoId}`);
+      }
+      if (problem.segments !== undefined) {
+        const segments = problem.segments;
+        const seenPhotos = new Set();
+        if (!Array.isArray(segments) || segments.length < 2) {
+          fail(errors, `${areaId}/${boulder.id}/${problem.id}: segments must list at least two photo lines`);
+        } else {
+          segments.forEach((segment, index) => {
+            const photoId = String(segment?.photoId ?? "");
+            if (!photoId || !areaPhotoIds.has(photoId)) {
+              fail(errors, `${areaId}/${boulder.id}/${problem.id}: segments[${index}] is missing photo ${photoId || "(blank)"}`);
+            } else if (seenPhotos.has(photoId)) {
+              fail(errors, `${areaId}/${boulder.id}/${problem.id}: segments repeat photo ${photoId}`);
+            } else {
+              seenPhotos.add(photoId);
+            }
+            const line = segment?.line;
+            const validLine = Array.isArray(line) && line.length > 0 && line.every(isTopoPoint);
+            if (!validLine) {
+              fail(errors, `${areaId}/${boulder.id}/${problem.id}: segments[${index}].line must be [x, y] percentage points`);
+            }
+          });
+          if (problem.photoId && segments[0]?.photoId && problem.photoId !== segments[0].photoId) {
+            fail(errors, `${areaId}/${boulder.id}/${problem.id}: photoId must match the first segment`);
+          }
+        }
       }
       if (problem.startHolds !== undefined) {
         const validStartHolds = Array.isArray(problem.startHolds) && problem.startHolds.every(isStartHold);

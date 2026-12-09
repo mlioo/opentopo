@@ -1,0 +1,118 @@
+{
+  "id": "sunshine-boulder",
+  "guideLetter": "J",
+  "nameJa": "サンシャイン岩",
+  "nameEn": "Sunshine Boulder",
+  "map": {
+    "x": 61.4,
+    "y": 66.1
+  },
+  "coordinates": {
+    "lat": 36.381076,
+    "lng": 140.269296
+  },
+  "photos": [
+    {
+      "id": "sunshine-boulder-img-2273",
+      "src": "boulders/sunshine-boulder/sunshine-boulder-img-2273.jpg",
+      "caption": "IMG_2273",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-sunshine-boulder-1",
+      "nameJa": "サンシャイン",
+      "nameEn": "New Problem",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "sunshine-boulder-img-2273",
+      "line": [
+        [
+          19.6,
+          84
+        ],
+        [
+          50.2,
+          21.8
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-sunshine-boulder-2",
+      "nameJa": "シャインオン",
+      "nameEn": "Shine on",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "sunshine-boulder-img-2273",
+      "line": [
+        [
+          19.9,
+          83.6
+        ],
+        [
+          28.8,
+          65.8
+        ],
+        [
+          56.8,
+          61.7
+        ],
+        [
+          74.9,
+          48.4
+        ],
+        [
+          92.5,
+          35.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-sunshine-boulder-3",
+      "nameJa": "シャインオン Var",
+      "nameEn": "Shine on Variation",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "sunshine-boulder-img-2273",
+      "line": [
+        [
+          19.5,
+          83.2
+        ],
+        [
+          28.4,
+          65.8
+        ],
+        [
+          56,
+          62.3
+        ],
+        [
+          72.5,
+          49.3
+        ],
+        [
+          70.8,
+          28
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

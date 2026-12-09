@@ -1,0 +1,212 @@
+{
+  "id": "coral-boulder",
+  "guideLetter": "Q",
+  "nameJa": "珊瑚岩",
+  "nameEn": "Coral Boulder",
+  "map": {
+    "x": 72.4,
+    "y": 67.1
+  },
+  "coordinates": {
+    "lat": 36.380998,
+    "lng": 140.270353
+  },
+  "photos": [
+    {
+      "id": "coral-boulder-img-2277",
+      "src": "boulders/coral-boulder/coral-boulder-img-2277.jpg",
+      "caption": "IMG_2277",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "coral-boulder-img-2279",
+      "src": "boulders/coral-boulder/coral-boulder-img-2279.jpg",
+      "caption": "IMG_2279",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "coral-boulder-img-2278",
+      "src": "boulders/coral-boulder/coral-boulder-img-2278.jpg",
+      "caption": "IMG_2278",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-coral-boulder-1",
+      "nameJa": "樹海",
+      "nameEn": "Sea of trees",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2277",
+      "line": [
+        [
+          13.7,
+          52.2
+        ],
+        [
+          13.9,
+          36.4
+        ],
+        [
+          20.1,
+          38
+        ],
+        [
+          27.3,
+          45.6
+        ],
+        [
+          29.1,
+          49.4
+        ],
+        [
+          50,
+          53.2
+        ],
+        [
+          57.5,
+          56.8
+        ],
+        [
+          72.2,
+          50.3
+        ],
+        [
+          78.8,
+          43.4
+        ],
+        [
+          78.4,
+          34
+        ],
+        [
+          77.1,
+          26.9
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-coral-boulder-2",
+      "nameJa": "ウルマ",
+      "nameEn": "Uruma",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2278",
+      "line": [
+        [
+          58,
+          54.4
+        ],
+        [
+          57.8,
+          35.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-coral-boulder-3",
+      "nameJa": "琉人",
+      "nameEn": "Ryujin",
+      "grade": "3級",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2279",
+      "line": [
+        [
+          73.8,
+          41.3
+        ],
+        [
+          81.3,
+          30.9
+        ],
+        [
+          81.9,
+          19.3
+        ]
+      ],
+      "startHolds": [
+        [
+          73.8,
+          41.3,
+          2.1
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-coral-boulder-4",
+      "nameJa": "琉人ランジ",
+      "nameEn": "New Problem",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2279",
+      "line": [
+        [
+          73.8,
+          41.3
+        ],
+        [
+          81.7,
+          19.2
+        ]
+      ],
+      "startHolds": [
+        [
+          73.8,
+          41.3,
+          2.2
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-coral-boulder-5",
+      "nameJa": "琉人ランジVar",
+      "nameEn": "Ryujin Lunge Var",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2279",
+      "line": [
+        [
+          67.2,
+          46.6
+        ],
+        [
+          79.5,
+          18.5
+        ]
+      ],
+      "startHolds": [
+        [
+          67.2,
+          46.6,
+          2.2
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

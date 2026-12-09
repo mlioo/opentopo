@@ -45,12 +45,12 @@
   ],
   "gradeMin": "10級",
   "gradeMax": "2段",
-  "problemCount": 57,
+  "problemCount": 73,
   "map": {
     "x": 72,
     "y": 57
   },
-  "updated": "2026-06-17",
+  "updated": "2026-12-09",
   "summary": "Granite with classic slabs, mantles, cracks, and traverses.",
   "accessNote": "Use accepted parking only and confirm current approach details locally before visiting.",
   "rules": [
@@ -62,18 +62,21 @@
   "boulders": [
     "boulders/bench.json",
     "boulders/way-of-gill.json",
-    "boulders/poko-iwa.json",
     "boulders/love-touch.json",
-    "boulders/fan-iwa.json",
-    "boulders/simple-iwa.json",
     "boulders/sekijin.json",
     "boulders/hip-iwa.json",
-    "boulders/hop-iwa.json",
-    "boulders/etsuko-iwa.json",
+    "boulders/subway.json",
+    "boulders/slab-rock.json",
+    "boulders/boston-rock.json",
+    "boulders/sunshine-boulder.json",
     "boulders/boss-iwa.json",
+    "boulders/jessica.json",
+    "boulders/cat-punch-rock.json",
+    "boulders/madakana-bashi.json",
+    "boulders/mumei-iwa.json",
+    "boulders/simple-rock.json",
     "boulders/goldfinger.json",
-    "boulders/sunshine.json",
-    "boulders/sango-iwa.json"
+    "boulders/coral-boulder.json"
   ],
   "summaryEn": "Granite with classic slabs, mantles, cracks, and traverses.",
   "summaryJa": "スラブ、マントル、クラック、トラバースが揃う花崗岩。",

@@ -1,0 +1,122 @@
+{
+  "id": "dainichi-new-boulder-3",
+  "guideLetter": "F",
+  "nameJa": "岩小屋",
+  "nameEn": "Rock hut",
+  "map": {
+    "x": 48.9,
+    "y": 50.3
+  },
+  "coordinates": {
+    "lat": 37.66692,
+    "lng": 140.502841
+  },
+  "photos": [
+    {
+      "id": "dainichi-new-boulder-3",
+      "src": "boulders/dainichi-new-boulder-3/dainichi-new-boulder-3.jpg",
+      "caption": "岩小屋",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "dainichi-new-boulder-3-2",
+      "src": "boulders/dainichi-new-boulder-3/dainichi-new-boulder-3-2.jpg",
+      "caption": "岩小屋-2",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-new-boulder-1",
+      "nameJa": "左トラバス",
+      "nameEn": "Left traverse",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "dainichi-new-boulder-3",
+      "line": [
+        [
+          61.7,
+          64.5
+        ],
+        [
+          29.5,
+          54.9
+        ],
+        [
+          30.6,
+          47.1
+        ]
+      ],
+      "startHolds": [
+        [
+          61.7,
+          64.5
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-new-boulder-2",
+      "nameJa": "右トラバス",
+      "nameEn": "Right traverse",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "dainichi-new-boulder-3",
+      "line": [
+        [
+          24.5,
+          57.6
+        ],
+        [
+          66.1,
+          57.6
+        ],
+        [
+          76.3,
+          48.7
+        ],
+        [
+          74,
+          41.2
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-new-boulder-3",
+      "nameJa": "直上",
+      "nameEn": "Direct",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "dainichi-new-boulder-3",
+      "line": [
+        [
+          61.8,
+          64.5
+        ],
+        [
+          62.9,
+          42.6
+        ],
+        [
+          60.3,
+          31.5
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

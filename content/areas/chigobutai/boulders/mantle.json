@@ -1,0 +1,44 @@
+{
+  "id": "chigobutai-mantle",
+  "nameJa": "マントル",
+  "nameEn": "Mantle",
+  "guideLetter": "C",
+  "photos": [
+    {
+      "id": "chigobutai-mantle",
+      "src": "boulders/mantle/mantle.jpg",
+      "caption": "Mantle",
+      "captionEn": "Mantle",
+      "captionJa": "マントル",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "chigobutai-mantle",
+      "nameJa": "マントル",
+      "nameEn": "Mantle",
+      "grade": "1級",
+      "style": "mantle",
+      "landing": "unknown",
+      "photoId": "chigobutai-mantle",
+      "line": [
+        [
+          51.3,
+          57
+        ],
+        [
+          53.4,
+          32.3
+        ]
+      ],
+      "startHolds": [
+        [
+          51.3,
+          57
+        ]
+      ]
+    }
+  ]
+}

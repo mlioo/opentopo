@@ -1,0 +1,101 @@
+{
+  "id": "cat-punch-rock",
+  "guideLetter": "M",
+  "nameJa": "猫パンチ岩",
+  "nameEn": "Cat punch rock",
+  "map": {
+    "x": 64.7,
+    "y": 69.1
+  },
+  "coordinates": {
+    "lat": 36.380847,
+    "lng": 140.269607
+  },
+  "photos": [
+    {
+      "id": "cat-punch-rock-img-2275",
+      "src": "boulders/cat-punch-rock/cat-punch-rock-img-2275.jpg",
+      "caption": "IMG_2275",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-cat-punch-rock-1",
+      "nameJa": "猫パン",
+      "nameEn": "Cat punch",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "cat-punch-rock-img-2275",
+      "line": [
+        [
+          50.5,
+          53.2
+        ],
+        [
+          70.5,
+          27.5
+        ]
+      ],
+      "startHolds": [
+        [
+          44.5,
+          51.7
+        ],
+        [
+          56.5,
+          54.6
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-cat-punch-rock-2",
+      "nameJa": "気を使う人",
+      "nameEn": "A person who cares",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "cat-punch-rock-img-2275",
+      "line": [
+        [
+          32.6,
+          54.3
+        ],
+        [
+          32.5,
+          38.8
+        ],
+        [
+          50,
+          36.9
+        ],
+        [
+          77.2,
+          39.1
+        ],
+        [
+          88.5,
+          27.5
+        ]
+      ],
+      "startHolds": [
+        [
+          23.4,
+          49.3
+        ],
+        [
+          41.8,
+          59.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

@@ -2,9 +2,14 @@
   "id": "sekijin",
   "nameJa": "石器人岩",
   "nameEn": "Sekijin",
+  "guideLetter": "D",
+  "coordinates": {
+    "lat": 36.381831,
+    "lng": 140.268781
+  },
   "map": {
-    "x": 78,
-    "y": 39
+    "x": 56.1,
+    "y": 56.2
   },
   "photos": [
     {
@@ -26,8 +31,18 @@
       "grade": "6級",
       "style": "slab",
       "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "石器人岩"
+      "line": [
+        [
+          23.4,
+          45.1
+        ],
+        [
+          42.2,
+          7.1
+        ]
+      ],
+      "sourceBoulder": "石器人岩",
+      "photoId": "sekijin-main"
     },
     {
       "id": "kasama-028-sekijin-slab-center",
@@ -38,8 +53,18 @@
       "gradeRaw": "初段",
       "style": "slab",
       "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "石器人岩"
+      "line": [
+        [
+          39,
+          78.3
+        ],
+        [
+          44.4,
+          3.5
+        ]
+      ],
+      "sourceBoulder": "石器人岩",
+      "photoId": "sekijin-main"
     },
     {
       "id": "kasama-029-sekijin-slab-right",
@@ -49,8 +74,22 @@
       "grade": "9級",
       "style": "slab",
       "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "石器人岩"
+      "line": [
+        [
+          74.7,
+          82.9
+        ],
+        [
+          62,
+          31.1
+        ],
+        [
+          51.4,
+          2.8
+        ]
+      ],
+      "sourceBoulder": "石器人岩",
+      "photoId": "sekijin-main"
     },
     {
       "id": "kasama-030-jump-club",
@@ -61,7 +100,8 @@
       "style": "jump",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "石器人岩"
+      "sourceBoulder": "石器人岩",
+      "photoId": ""
     },
     {
       "id": "kasama-031-washington-club",
@@ -72,7 +112,8 @@
       "style": "technical",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "石器人岩"
+      "sourceBoulder": "石器人岩",
+      "photoId": ""
     },
     {
       "id": "kasama-032-boston-club",
@@ -84,7 +125,8 @@
       "style": "technical",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "石器人岩"
+      "sourceBoulder": "石器人岩",
+      "photoId": ""
     },
     {
       "id": "kasama-033-hangman",
@@ -95,7 +137,8 @@
       "style": "mantle",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "石器人岩"
+      "sourceBoulder": "石器人岩",
+      "photoId": ""
     },
     {
       "id": "kasama-034-q-ban",
@@ -107,11 +150,31 @@
       "style": "sit start",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "石器人岩"
+      "sourceBoulder": "石器人岩",
+      "photoId": ""
+    },
+    {
+      "id": "new-sekijin-9",
+      "nameJa": "石器人スラブど真中",
+      "nameEn": "Sekijin Center",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "sekijin-main",
+      "line": [
+        [
+          46.9,
+          82.9
+        ],
+        [
+          48.1,
+          3.2
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     }
-  ],
-  "coordinates": {
-    "lat": 36.3823943,
-    "lng": 140.26865
-  }
+  ]
 }

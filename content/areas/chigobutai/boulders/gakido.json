@@ -1,0 +1,109 @@
+{
+  "id": "chigobutai-gakido",
+  "nameJa": "餓鬼道",
+  "nameEn": "Gakido",
+  "guideLetter": "A",
+  "photos": [
+    {
+      "id": "chigobutai-gakido",
+      "src": "boulders/gakido/gakido.jpg",
+      "caption": "Gakido",
+      "captionEn": "Gakido",
+      "captionJa": "餓鬼道",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "chigobutai-gakido",
+      "nameJa": "餓鬼道",
+      "nameEn": "Gakido",
+      "grade": "4段",
+      "gradeRaw": "４段",
+      "style": "power",
+      "landing": "unknown",
+      "photoId": "chigobutai-gakido",
+      "line": [
+        [
+          46.5,
+          57
+        ],
+        [
+          38.4,
+          40.5
+        ],
+        [
+          35.3,
+          21.9
+        ],
+        [
+          10.2,
+          10.5
+        ]
+      ],
+      "startHolds": [
+        [
+          38,
+          56.2
+        ],
+        [
+          54.9,
+          57.7
+        ]
+      ]
+    },
+    {
+      "id": "chigobutai-ashurado",
+      "nameJa": "阿修羅道",
+      "nameEn": "Ashurado",
+      "grade": "5段",
+      "gradeRaw": "五段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "chigobutai-gakido",
+      "line": [
+        [
+          47.4,
+          73.2
+        ],
+        [
+          38.4,
+          40.2
+        ],
+        [
+          34.7,
+          21.3
+        ],
+        [
+          10.7,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "chigobutai-tonde-guruguru",
+      "nameJa": "飛んでぐるぐる",
+      "nameEn": "Tonde guruguru",
+      "grade": "1級",
+      "style": "power, technical, arete",
+      "landing": "rocky",
+      "photoId": "chigobutai-gakido",
+      "line": [
+        [
+          87.9,
+          62.6
+        ],
+        [
+          77.8,
+          39
+        ],
+        [
+          10.7,
+          8.3
+        ]
+      ],
+      "restrictionNote": "Climb the arete to the beginning of the slab section then mantle. Finish by climbing the slab to the top"
+    }
+  ]
+}

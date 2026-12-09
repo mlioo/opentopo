@@ -1,0 +1,145 @@
+{
+  "id": "slab-rock",
+  "guideLetter": "H",
+  "nameJa": "スラブ岩",
+  "nameEn": "Slab rock",
+  "map": {
+    "x": 53.8,
+    "y": 54
+  },
+  "coordinates": {
+    "lat": 36.381994,
+    "lng": 140.268564
+  },
+  "photos": [
+    {
+      "id": "slab-rock-img-2248",
+      "src": "boulders/slab-rock/slab-rock-img-2248.jpg",
+      "caption": "IMG_2248",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-slab-rock-1",
+      "nameJa": "スラブ中央",
+      "nameEn": "Center slab",
+      "grade": "1級",
+      "style": "slab, technical",
+      "landing": "uneven",
+      "photoId": "slab-rock-img-2248",
+      "line": [
+        [
+          61.7,
+          65.4
+        ],
+        [
+          50.8,
+          17.9
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            72.9,
+            65.8
+          ],
+          [
+            57.8,
+            20.2
+          ]
+        ]
+      ],
+      "restrictionNote": "Climb without using either arete. ",
+      "dangerousLanding": true
+    },
+    {
+      "id": "new-slab-rock-2",
+      "nameJa": "ビギナーズカンテ",
+      "nameEn": "Beginners slab",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "slab-rock-img-2248",
+      "line": [
+        [
+          72.7,
+          65.7
+        ],
+        [
+          57.6,
+          20.2
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-slab-rock-3",
+      "nameJa": "10級",
+      "nameEn": "10q",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "slab-rock-img-2248",
+      "line": [
+        [
+          32.9,
+          65.5
+        ],
+        [
+          27.7,
+          41.7
+        ],
+        [
+          42,
+          15.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-slab-rock-4",
+      "nameJa": "スラブ左",
+      "nameEn": "Slab left",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "slab-rock-img-2248",
+      "line": [
+        [
+          62,
+          65.1
+        ],
+        [
+          57.4,
+          50.1
+        ],
+        [
+          45.7,
+          39.7
+        ],
+        [
+          34.1,
+          29.5
+        ],
+        [
+          42,
+          13.8
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

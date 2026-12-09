@@ -1,0 +1,55 @@
+{
+  "id": "dainichi-new-boulder",
+  "guideLetter": "D",
+  "nameJa": "淫内感染岩",
+  "nameEn": "Inna Kansen",
+  "map": {
+    "x": 50.4,
+    "y": 59.1
+  },
+  "coordinates": {
+    "lat": 37.666251,
+    "lng": 140.502991
+  },
+  "photos": [
+    {
+      "id": "dainichi-new-boulder",
+      "src": "boulders/dainichi-new-boulder/dainichi-new-boulder.jpg",
+      "caption": "淫内感染",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "dainichi-innai-kansen",
+      "nameJa": "院内感染",
+      "nameEn": "Innai Kansen",
+      "grade": "1段",
+      "gradeRaw": "初段（ROCKTOPO表記: 淫内感染）",
+      "style": "mantle",
+      "landing": "unknown",
+      "photoId": "dainichi-new-boulder",
+      "line": [
+        [
+          58.2,
+          54.6
+        ],
+        [
+          48,
+          41.9
+        ],
+        [
+          45.9,
+          28.8
+        ]
+      ],
+      "startHolds": [
+        [
+          58.2,
+          54.6
+        ]
+      ]
+    }
+  ]
+}

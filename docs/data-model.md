@@ -274,11 +274,26 @@ Large boulders can have multiple photos. Problem lines reference a specific `pho
 
 `line` points use `[x, y]` percentages from the top-left corner of the photo. A line starts at the problem start and moves upward toward the topout.
 
+A long traverse can continue across more photos of the same boulder. `photoId` and `line` stay the first piece. Extra pieces live in `segments`, in the same order as the boulder photos, each with its own percentage coordinates. Omit `segments` when the line fits on one photo.
+
+```json
+{
+  "photoId": "traverse-left",
+  "line": [[12, 78], [48, 62], [94, 48]],
+  "segments": [
+    { "photoId": "traverse-left", "line": [[12, 78], [48, 62], [94, 48]] },
+    { "photoId": "traverse-right", "line": [[6, 50], [28, 36], [41, 18]] }
+  ]
+}
+```
+
 `startHolds` marks the holds or matched start areas used for the problem. Each entry is `[x, y]` for a point hold, or `[x, y, r]` when the start is a matched area. The optional `r` is a radius in the same 0–100 photo percentage space. If `startHolds` is omitted or empty, the viewer falls back to the first `line` point.
 
 `restrictedHolds` and `restrictedLines` mark off-limits holds or sections. They are shown only for the selected problem. `restrictedLines` is an array of polylines, so one problem can have several disconnected off-limits sections.
 
 `firstAscensionist` is optional. Include it only when the first ascent is known and publishable; omit it when unknown.
+
+`dangerousLanding` is an optional boolean. Set it to `true` on a problem when that line has a dangerous landing, or on the boulder when the landing is dangerous for every problem on it. The topo draws a skull beside the line number and in the problem list. Keep `landing` for the surface: `flat`, `rocky`, `uneven`, `pads needed`, or `unknown`.
 
 ## Access Status Values
 

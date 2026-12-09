@@ -1,0 +1,101 @@
+{
+  "id": "boston-rock",
+  "guideLetter": "I",
+  "nameJa": "ボストン岩",
+  "nameEn": "Boston Rock",
+  "map": {
+    "x": 53.8,
+    "y": 61.3
+  },
+  "coordinates": {
+    "lat": 36.381439,
+    "lng": 140.268567
+  },
+  "photos": [
+    {
+      "id": "boston-rock-img-2263",
+      "src": "boulders/boston-rock/boston-rock-img-2263.jpg",
+      "caption": "IMG_2263",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "boston-rock-img-2264",
+      "src": "boulders/boston-rock/boston-rock-img-2264.jpg",
+      "caption": "IMG_2264",
+      "width": 1200,
+      "height": 900
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-boston-rock-1",
+      "nameJa": "ボストン楽部",
+      "nameEn": "Boston Club",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "boston-rock-img-2263",
+      "line": [
+        [
+          66.9,
+          59.2
+        ],
+        [
+          59.3,
+          20.9
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-boston-rock-2",
+      "nameJa": "ワシントン楽部",
+      "nameEn": "Washington club",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "boston-rock-img-2264",
+      "line": [
+        [
+          90.5,
+          65.5
+        ],
+        [
+          80.2,
+          24.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-boston-rock-3",
+      "nameJa": "ジャンプ楽部",
+      "nameEn": "Jump Club",
+      "grade": "6級",
+      "style": "",
+      "landing": "",
+      "photoId": "boston-rock-img-2264",
+      "line": [
+        [
+          50.1,
+          54.6
+        ],
+        [
+          50.4,
+          26.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

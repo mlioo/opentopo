@@ -1,0 +1,123 @@
+{
+  "id": "dainichi-hagibis",
+  "nameJa": "ハギビス",
+  "nameEn": "Hagibis",
+  "coordinates": {
+    "lat": 37.666922,
+    "lng": 140.502949
+  },
+  "map": {
+    "x": 50,
+    "y": 50.2
+  },
+  "photos": [
+    {
+      "id": "dainichi-hagibis-main",
+      "src": "boulders/dainichi-hagibis/dainichi-hagibis.jpg",
+      "caption": "hagibis",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "dainichi-hagibis-sd",
+      "nameJa": "ハギビスSD",
+      "nameEn": "Hagibis SD",
+      "grade": "1段",
+      "gradeRaw": "初段（ROCKTOPO表記: ハビギスSD）",
+      "style": "sit start",
+      "landing": "pads needed",
+      "photoId": "dainichi-hagibis-main",
+      "line": [
+        [
+          38.7,
+          62.7
+        ],
+        [
+          58.5,
+          56.5
+        ],
+        [
+          38.5,
+          31.4
+        ],
+        [
+          43.1,
+          19.5
+        ]
+      ],
+      "startHolds": [
+        [
+          38.7,
+          62.7,
+          2.6
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "dainichi-hagibis",
+      "nameJa": "ハギビス",
+      "nameEn": "Hagibis",
+      "grade": "1級",
+      "gradeRaw": "1級",
+      "style": "power",
+      "landing": "pads needed",
+      "photoId": "dainichi-hagibis-main",
+      "line": [
+        [
+          58.8,
+          56.1
+        ],
+        [
+          38,
+          31.4
+        ],
+        [
+          43.3,
+          19.2
+        ]
+      ]
+    },
+    {
+      "id": "new-riverbed-18",
+      "nameJa": "韋駄天",
+      "nameEn": "Idaten",
+      "grade": "4段",
+      "style": "power, technical",
+      "landing": "rocky",
+      "photoId": "dainichi-hagibis-main",
+      "line": [
+        [
+          38,
+          62.5
+        ],
+        [
+          34.1,
+          40.2
+        ],
+        [
+          38,
+          31.1
+        ],
+        [
+          43.1,
+          19
+        ]
+      ],
+      "startHolds": [
+        [
+          38,
+          62.5,
+          2.9
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

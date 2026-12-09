@@ -1,24 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OpenTopo Japan</title>
-    <meta name="description" content="OpenTopo Japan is a GitHub community project. Search bouldering areas, problems, grades, and access notes in Japan.">
-    <meta name="keywords" content="bouldering, boulder, Japan, free topo, community topo, ボルダー, ボルダリング, 外岩, 無料, コミュニティ, topo, climbing areas, OpenTopo">
+    <title>日本ボルダー岩場トポ | OpenTopo Japan</title>
+    <meta name="description" content="日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。">
+    <meta name="keywords" content="岩場, ボルダー, トポ, 岩場 トポ, ボルダー トポ, ボルダリング トポ, ボルダリング 岩場, 外岩 トポ, 外岩 ボルダー, 大日ボルダー, 笠間ボルダー, 御岳ボルダー, 大日 岩場, 笠間 岩場, 大日 トポ, 笠間 トポ, bouldering, topo, Japan, OpenTopo">
     <link rel="canonical" href="https://opentopo.rocks/">
-    <meta property="og:title" content="OpenTopo Japan">
-    <meta property="og:description" content="OpenTopo Japan is a GitHub community project for bouldering areas, problems, grades, and access notes.">
+    <meta property="og:title" content="日本ボルダー岩場トポ | OpenTopo Japan">
+    <meta property="og:description" content="日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。">
     <meta property="og:url" content="https://opentopo.rocks/">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:site_name" content="OpenTopo Japan">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "OpenTopo Japan",
+        "alternateName": "日本ボルダー岩場トポ",
         "url": "https://opentopo.rocks/",
-        "description": "OpenTopo Japan is a GitHub community project. OpenTopo Japan は、GitHubのコミュニティプロジェクトです。",
-        "inLanguage": ["en", "ja"],
+        "description": "日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。",
+        "inLanguage": ["ja", "en"],
         "isAccessibleForFree": true
       }
     </script>
@@ -27,6 +30,8 @@
         const ua = navigator.userAgent || "";
         const crawler = /googlebot|google-inspectiontool|storebot-google|bingbot|duckduckbot|baiduspider|yandex|slurp|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|anthropic-ai|perplexitybot|applebot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|embedly|bytespider|petalbot|semrush|ahrefs|mj12bot|dotbot|sogou|ia_archiver|ccbot|cohere-ai|meta-externalagent|diffbot/i;
         if (!crawler.test(ua)) return;
+        document.documentElement.dataset.crawlerLang = "ja";
+        document.documentElement.lang = "ja";
         const area = new URLSearchParams(location.search).get("area") || "";
         location.replace(/^[a-z0-9-]+$/i.test(area) ? `/areas/${area}/` : "/areas/");
       })();
@@ -38,18 +43,23 @@
           ? stored
           : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.dataset.theme = theme;
+        if (document.documentElement.dataset.crawlerLang === "ja") {
+          document.documentElement.lang = "ja";
+          return;
+        }
+        const ja = localStorage.getItem("opentopo-language") === "ja";
+        document.documentElement.lang = ja ? "ja" : "en";
+        if (!ja) document.title = "Bouldering topos in Japan | OpenTopo";
       })();
     </script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="src/styles.css">
   </head>
   <body>
-    <header class="hero">
+    <header class="hero home-hero">
       <div class="hero-copy">
-        <p class="eyebrow">OpenTopo Japan</p>
-        <h1 data-i18n="hero.title">Open bouldering topo for Japan.</h1>
-        <p class="lede" data-i18n="hero.lede">Search areas, problems, access notes, and practical crag logistics from community-maintained data.</p>
-        <noscript><p class="home-areas-link"><a href="/areas/">Bouldering areas</a></p></noscript>
+        <h1 data-i18n="site.title">OpenTopo Japan</h1>
+        <noscript><p class="home-areas-link"><a href="/areas/">ボルダー岩場トポ一覧</a></p></noscript>
       </div>
       <div class="hero-actions">
         <div class="hero-toolbar">
@@ -59,6 +69,10 @@
                 <span data-i18n="disclaimer.summary">Disclaimer</span>
               </summary>
               <div class="disclaimer-body">
+                <div class="disclaimer-intro">
+                  <p class="disclaimer-title" data-i18n="hero.title">Open bouldering topo for Japan.</p>
+                  <p data-i18n="hero.lede">Search areas, problems, access notes, and practical crag logistics from community-maintained data.</p>
+                </div>
                 <div>
                   <h2 data-i18n="disclaimer.riskTitle">Climb at your own risk</h2>
                   <p data-i18n="disclaimer.riskBody">Climbing, bouldering, and outdoor activities are inherently dangerous and may result in injury, illness, property damage, or death. OpenTopo Japan is an open-source community project and does not accept responsibility for your safety, decisions, actions, or use of the information shown here.</p>
@@ -86,42 +100,19 @@
               </div>
             </details>
           </section>
-          <div class="site-settings">
-            <button class="hero-chip settings-toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsMenu" data-i18n-aria-label="settings.aria">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
-              </svg>
-              <span class="visually-hidden" data-i18n="settings.title">Settings</span>
-            </button>
-            <div class="settings-menu" id="settingsMenu" hidden>
-              <div class="settings-section">
-                <span class="settings-label" data-i18n="settings.language">Language</span>
-                <div class="language-switcher" aria-label="Language" data-i18n-aria-label="settings.language">
-                  <button class="language-option active" id="langEn" type="button" data-lang="en" aria-pressed="true">EN</button>
-                  <button class="language-option" id="langJa" type="button" data-lang="ja" aria-pressed="false">日本語</button>
-                </div>
-              </div>
-              <div class="settings-section">
-                <span class="settings-label" data-i18n="settings.theme">Theme</span>
-                <div class="theme-switcher" aria-label="Theme" data-i18n-aria-label="settings.theme">
-                  <button class="theme-option active" id="themeLight" type="button" data-theme="light" aria-pressed="true" data-i18n-aria-label="settings.themeLight">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                      <circle cx="12" cy="12" r="4"></circle>
-                      <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.64 5.64l1.56 1.56M16.8 16.8l1.56 1.56M5.64 18.36l1.56-1.56M16.8 7.2l1.56-1.56"></path>
-                    </svg>
-                    <span class="visually-hidden" data-i18n="settings.themeLight">Light</span>
-                  </button>
-                  <button class="theme-option" id="themeDark" type="button" data-theme="dark" aria-pressed="false" data-i18n-aria-label="settings.themeDark">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                      <path d="M15.8 3.4a8.2 8.2 0 1 0 4.8 14.5A9.2 9.2 0 1 1 15.8 3.4Z"></path>
-                    </svg>
-                    <span class="visually-hidden" data-i18n="settings.themeDark">Dark</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <button class="hero-chip language-toggle" id="languageToggle" type="button" aria-label="Language">
+            <span class="language-abbr language-abbr-en">EN</span>
+            <span class="language-abbr language-abbr-ja">JA</span>
+          </button>
+          <button class="hero-chip theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Theme">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.64 5.64l1.56 1.56M16.8 16.8l1.56 1.56M5.64 18.36l1.56-1.56M16.8 7.2l1.56-1.56"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15.8 3.4a8.2 8.2 0 1 0 4.8 14.5A9.2 9.2 0 1 1 15.8 3.4Z"></path>
+            </svg>
+          </button>
           <a class="hero-chip etiquette-link" href="/etiquette.html" data-i18n="action.etiquette">Etiquette</a>
           <a class="contribute" href="https://github.com/mlioo/opentopo" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="action.contribute">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -164,17 +155,12 @@
           </div>
 
           <div class="filter-group">
-            <span data-i18n="filters.access">Access</span>
-            <label><input type="checkbox" name="access" value="open"> <span data-i18n="access.open">Open</span></label>
-            <label><input type="checkbox" name="access" value="seasonal"> <span data-i18n="access.seasonal">Seasonal</span></label>
-            <label><input type="checkbox" name="access" value="sensitive"> <span data-i18n="access.sensitive">Sensitive</span></label>
-          </div>
-
-          <div class="filter-group">
-            <span data-i18n="filters.approach">Approach</span>
-            <label><input type="radio" name="approach" value="any" checked> <span data-i18n="filters.any">Any</span></label>
-            <label><input type="radio" name="approach" value="15"> <span data-i18n="filters.approach15">15 min or less</span></label>
-            <label><input type="radio" name="approach" value="30"> <span data-i18n="filters.approach30">30 min or less</span></label>
+            <label for="approach" data-i18n="filters.approach">Approach</label>
+            <select id="approach">
+              <option value="any" selected data-i18n="filters.any">Any</option>
+              <option value="15" data-i18n="filters.approach15">15 min or less</option>
+              <option value="30" data-i18n="filters.approach30">30 min or less</option>
+            </select>
           </div>
 
           <div class="filter-group">
@@ -213,10 +199,12 @@
           </div>
 
           <div class="filter-group">
-            <span data-i18n="filters.parking">Parking</span>
-            <label><input type="radio" name="parking" value="any" checked> <span data-i18n="filters.any">Any</span></label>
-            <label><input type="radio" name="parking" value="available"> <span data-i18n="parking.available">Available</span></label>
-            <label><input type="radio" name="parking" value="limited"> <span data-i18n="parking.limited">Limited</span></label>
+            <label for="parking" data-i18n="filters.parking">Parking</label>
+            <select id="parking">
+              <option value="any" selected data-i18n="filters.any">Any</option>
+              <option value="available" data-i18n="parking.available">Available</option>
+              <option value="limited" data-i18n="parking.limited">Limited</option>
+            </select>
           </div>
 
           <div class="filter-drawer-actions">
@@ -249,6 +237,8 @@
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="src/line-segments.js"></script>
+    <script src="src/area-pdf.js"></script>
     <script src="src/app.js"></script>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9550b0b8a9f4e5cacdba67dae3053d5"}'></script>

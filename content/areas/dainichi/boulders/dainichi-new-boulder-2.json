@@ -1,0 +1,49 @@
+{
+  "id": "dainichi-new-boulder-2",
+  "guideLetter": "E",
+  "nameJa": "明星岩",
+  "nameEn": "New Boulder",
+  "map": {
+    "x": 49.8,
+    "y": 58.3
+  },
+  "coordinates": {
+    "lat": 37.666312,
+    "lng": 140.502933
+  },
+  "photos": [
+    {
+      "id": "dainichi-new-boulder-2-meiou",
+      "src": "boulders/dainichi-new-boulder-2/dainichi-new-boulder-2-meiou.jpg",
+      "caption": "meiou",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "dainichi-myojo",
+      "nameJa": "明星",
+      "nameEn": "Myojo",
+      "grade": "3段",
+      "gradeRaw": "三段",
+      "style": "boulder",
+      "landing": "uneven",
+      "photoId": "dainichi-new-boulder-2-meiou",
+      "line": [
+        [
+          49.1,
+          60.4
+        ],
+        [
+          57.4,
+          43
+        ],
+        [
+          56.3,
+          25.9
+        ]
+      ]
+    }
+  ]
+}

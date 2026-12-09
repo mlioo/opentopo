@@ -1,0 +1,84 @@
+{
+  "id": "dainichi-new-boulder-4",
+  "guideLetter": "G",
+  "nameJa": "薬師岩",
+  "nameEn": "Kusushi",
+  "map": {
+    "x": 24.8,
+    "y": 48
+  },
+  "coordinates": {
+    "lat": 37.667092,
+    "lng": 140.500534
+  },
+  "photos": [
+    {
+      "id": "dainichi-new-boulder-4-kusushi-1",
+      "src": "boulders/dainichi-new-boulder-4/dainichi-new-boulder-4-kusushi-1.jpg",
+      "caption": "kusushi-1",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "dainichi-new-boulder-4-kusushi-2",
+      "src": "boulders/dainichi-new-boulder-4/dainichi-new-boulder-4-kusushi-2.jpg",
+      "caption": "kusushi-2",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "dainichi-yakushi-left",
+      "nameJa": "薬師 左抜け",
+      "nameEn": "Yakushi Left Exit",
+      "grade": "1級",
+      "gradeRaw": "1級",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "dainichi-new-boulder-4-kusushi-2",
+      "line": [
+        [
+          51.3,
+          59.3
+        ],
+        [
+          39.9,
+          44.1
+        ],
+        [
+          24.9,
+          35.2
+        ]
+      ]
+    },
+    {
+      "id": "dainichi-yakushi-right",
+      "nameJa": "薬師 右抜け",
+      "nameEn": "Yakushi Right Exit",
+      "grade": "1級",
+      "gradeRaw": "1級+",
+      "style": "boulder",
+      "landing": "unknown",
+      "photoId": "dainichi-new-boulder-4-kusushi-1",
+      "line": [
+        [
+          29.6,
+          53.5
+        ],
+        [
+          63.7,
+          56.2
+        ],
+        [
+          53.6,
+          30.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

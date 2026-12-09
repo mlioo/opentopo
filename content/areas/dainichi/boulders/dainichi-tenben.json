@@ -1,0 +1,55 @@
+{
+  "id": "dainichi-tenben",
+  "nameJa": "天辺岩",
+  "nameEn": "Tenben-iwa",
+  "coordinates": {
+    "lat": 37.666378,
+    "lng": 140.502543
+  },
+  "map": {
+    "x": 45.8,
+    "y": 57.4
+  },
+  "photos": [
+    {
+      "id": "dainichi-problem-list-tenbeniwa",
+      "src": "boulders/dainichi-problem-list/dainichi-problem-list-tenbeniwa.jpg",
+      "caption": "tenbeniwa",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "dainichi-benten",
+      "nameJa": "弁天",
+      "nameEn": "Benten",
+      "grade": "1級",
+      "gradeRaw": "1級",
+      "style": "slab, technical",
+      "landing": "uneven",
+      "photoId": "dainichi-problem-list-tenbeniwa",
+      "line": [
+        [
+          61.3,
+          63.4
+        ],
+        [
+          59.3,
+          29
+        ]
+      ],
+      "sourceBoulder": "対岸",
+      "startHolds": [
+        [
+          61.3,
+          63.4,
+          2.6
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

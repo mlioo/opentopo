@@ -143,6 +143,7 @@
       "gradeRaw": "5～6級",
       "style": "boulder",
       "landing": "uneven",
+      "dangerousLanding": true,
       "photoId": "water-boulder-main",
       "line": [
         [

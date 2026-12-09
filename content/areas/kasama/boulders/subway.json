@@ -1,0 +1,53 @@
+{
+  "id": "subway",
+  "guideLetter": "G",
+  "nameJa": "サブウェイ岩",
+  "nameEn": "Subway",
+  "map": {
+    "x": 53.8,
+    "y": 46.7
+  },
+  "coordinates": {
+    "lat": 36.382553,
+    "lng": 140.268567
+  },
+  "photos": [
+    {
+      "id": "subway-img-2230",
+      "src": "boulders/subway/subway-img-2230.jpg",
+      "caption": "IMG_2230",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "subway-img-2231",
+      "src": "boulders/subway/subway-img-2231.jpg",
+      "caption": "IMG_2231",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "subway-img-2232",
+      "src": "boulders/subway/subway-img-2232.jpg",
+      "caption": "IMG_2232",
+      "width": 1200,
+      "height": 900
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-subway-1",
+      "nameJa": "サブウェイ",
+      "nameEn": "Subway",
+      "grade": "1段",
+      "style": "technical, crimp",
+      "landing": "flat",
+      "photoId": "subway-img-2232",
+      "line": [],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

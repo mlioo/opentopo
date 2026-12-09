@@ -1,11 +1,8 @@
 {
   "id": "goldfinger",
-  "nameJa": "ゴールドフィンガー",
-  "nameEn": "Goldfinger",
-  "map": {
-    "x": 54,
-    "y": 20
-  },
+  "nameJa": "ハートビート",
+  "nameEn": "Heart beat",
+  "guideLetter": "F",
   "photos": [
     {
       "id": "goldfinger-1",
@@ -15,23 +12,98 @@
       "height": 576,
       "captionEn": "Goldfinger photo 1.",
       "captionJa": "ゴールドフィンガーの写真1。"
+    },
+    {
+      "id": "goldfinger-img-2252",
+      "src": "boulders/goldfinger/goldfinger-img-2252.jpg",
+      "caption": "IMG_2252",
+      "width": 900,
+      "height": 1200
     }
   ],
   "problems": [
     {
       "id": "kasama-057-goldfinger",
-      "nameJa": "ゴールドフィンガー",
-      "nameEn": "Goldfinger",
-      "grade": "ungraded",
+      "nameJa": "マジックフィンガー",
+      "nameEn": "Magic finger",
+      "grade": "3級",
       "style": "unknown",
       "landing": "unknown",
-      "line": [],
+      "line": [
+        [
+          75.6,
+          58.3
+        ],
+        [
+          68.1,
+          52.4
+        ],
+        [
+          64.6,
+          27.9
+        ]
+      ],
       "sourceBoulder": "ゴールドフィンガー",
       "photoId": "goldfinger-1"
+    },
+    {
+      "id": "new-heart-beat-2",
+      "nameJa": "ハートビートカンテ",
+      "nameEn": "New Problem",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "goldfinger-1",
+      "line": [
+        [
+          37.6,
+          54.1
+        ],
+        [
+          45.9,
+          7.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-heart-beat-3",
+      "nameJa": "ハートビートハングOTS",
+      "nameEn": "Heart beat hang OTS",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "goldfinger-img-2252",
+      "line": [
+        [
+          30.1,
+          35.9
+        ],
+        [
+          52.7,
+          25.7
+        ],
+        [
+          57.4,
+          12.4
+        ]
+      ],
+      "startHolds": [
+        [
+          14.8,
+          31.8
+        ],
+        [
+          45.5,
+          39.9
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     }
-  ],
-  "coordinates": {
-    "lat": 36.3825571,
-    "lng": 140.2683541
-  }
+  ]
 }

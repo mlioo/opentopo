@@ -3,6 +3,15 @@
   "guideNumber": 98,
   "nameJa": "マミ岩",
   "nameEn": "Mami Iwa",
+  "guideLetter": "C",
+  "coordinates": {
+    "lat": 35.802113,
+    "lng": 139.186193
+  },
+  "map": {
+    "x": 74.9,
+    "y": 44.6
+  },
   "photos": [
     {
       "id": "mami-main",

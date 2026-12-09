@@ -1,0 +1,384 @@
+{
+  "id": "simple-rock",
+  "guideLetter": "P",
+  "nameJa": "シンプル岩",
+  "nameEn": "Simple rock",
+  "map": {
+    "x": 53.2,
+    "y": 58.8
+  },
+  "coordinates": {
+    "lat": 36.381629,
+    "lng": 140.268508
+  },
+  "photos": [
+    {
+      "id": "simple-rock-img-2253",
+      "src": "boulders/simple-rock/simple-rock-img-2253.jpg",
+      "caption": "IMG_2253",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "simple-rock-img-2254",
+      "src": "boulders/simple-rock/simple-rock-img-2254.jpg",
+      "caption": "IMG_2254",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "simple-rock-img-2255",
+      "src": "boulders/simple-rock/simple-rock-img-2255.jpg",
+      "caption": "IMG_2255",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-simple-rock-1",
+      "nameJa": "シンプルライク",
+      "nameEn": "Simple Rike",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2253",
+      "line": [
+        [
+          14.3,
+          59.5
+        ],
+        [
+          14.3,
+          41.3
+        ],
+        [
+          32.7,
+          32.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-2",
+      "nameJa": "シンプルファイター",
+      "nameEn": "New Problem",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2253",
+      "line": [
+        [
+          27.7,
+          63.8
+        ],
+        [
+          38,
+          45.3
+        ],
+        [
+          49.8,
+          38.8
+        ],
+        [
+          51.8,
+          32.9
+        ],
+        [
+          48.2,
+          28.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-3",
+      "nameJa": "シンプル&ディープ",
+      "nameEn": "Simple and deep",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2253",
+      "line": [
+        [
+          65.4,
+          52.8
+        ],
+        [
+          67.7,
+          44.8
+        ],
+        [
+          62.9,
+          27.5
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-4",
+      "nameJa": "DEEPNESS",
+      "nameEn": "DEEPNESS",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2253",
+      "line": [
+        [
+          72.3,
+          61.7
+        ],
+        [
+          67.5,
+          46.8
+        ],
+        [
+          62.8,
+          27.4
+        ]
+      ],
+      "startHolds": [
+        [
+          66.1,
+          53.5
+        ],
+        [
+          78.4,
+          69.9
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-5",
+      "nameJa": "エモーション",
+      "nameEn": "Emotion",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2254",
+      "line": [
+        [
+          62.8,
+          52.1
+        ],
+        [
+          50.4,
+          30
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-6",
+      "nameJa": "エモーションSD",
+      "nameEn": "Emotion Sit",
+      "grade": "1段",
+      "style": "power, technical, crimp",
+      "landing": "flat",
+      "photoId": "simple-rock-img-2254",
+      "line": [
+        [
+          65.9,
+          72.3
+        ],
+        [
+          62.8,
+          51.9
+        ],
+        [
+          50.2,
+          30.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-7",
+      "nameJa": "フィンガークラック",
+      "nameEn": "Finger Crack ",
+      "grade": "7級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2254",
+      "line": [
+        [
+          83.8,
+          60.4
+        ],
+        [
+          77.2,
+          41.7
+        ],
+        [
+          61.3,
+          30.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-8",
+      "nameJa": "フェース",
+      "nameEn": "Face",
+      "grade": "6級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2255",
+      "line": [
+        [
+          36.4,
+          56.9
+        ],
+        [
+          36,
+          43.9
+        ],
+        [
+          41.6,
+          32.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-9",
+      "nameJa": "フェースSD",
+      "nameEn": "Face Sit",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2255",
+      "line": [
+        [
+          42.8,
+          69.9
+        ],
+        [
+          36.2,
+          56.4
+        ],
+        [
+          41.6,
+          29.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-10",
+      "nameJa": "マントル",
+      "nameEn": "mantle",
+      "grade": "6級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2255",
+      "line": [
+        [
+          81.1,
+          45.4
+        ],
+        [
+          79.8,
+          36.2
+        ],
+        [
+          72.9,
+          33.5
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-11",
+      "nameJa": "プロテイン",
+      "nameEn": "Protein ",
+      "grade": "3級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2255",
+      "line": [
+        [
+          70.2,
+          47.6
+        ],
+        [
+          87.3,
+          36.6
+        ],
+        [
+          86.1,
+          31.1
+        ],
+        [
+          81.5,
+          27.9
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-12",
+      "nameJa": "スーパープロテイン",
+      "nameEn": "Super Protein",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2255",
+      "line": [
+        [
+          70,
+          47.6
+        ],
+        [
+          86.5,
+          36.8
+        ],
+        [
+          94.3,
+          30.8
+        ],
+        [
+          93.1,
+          26.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

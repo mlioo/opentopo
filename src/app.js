@@ -175,11 +175,15 @@ function resolveTheme() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function initialLanguage() {
+  if (document.documentElement.dataset.crawlerLang === "ja") return "ja";
+  return localStorage.getItem("opentopo-language") === "ja" ? "ja" : "en";
+}
+
 const state = {
   areas: [],
-  language: localStorage.getItem("opentopo-language") === "ja" ? "ja" : "en",
+  language: initialLanguage(),
   theme: resolveTheme(),
-  settingsOpen: false,
   gradeScale: ["jp", "v", "font"].includes(localStorage.getItem("opentopo-grade-scale")) ? localStorage.getItem("opentopo-grade-scale") : "jp",
   selectedId: null,
   viewMode: "list",
@@ -201,7 +205,13 @@ const state = {
   mobileTopoMapOpen: false,
   topoMapCollapsed: false,
   mobileTopoExpanded: false,
-  showAllTopoLines: true
+  showAllTopoLines: true,
+  pdfLayout: ["1", "2", "4"].includes(localStorage.getItem("opentopo-pdf-layout")) ? localStorage.getItem("opentopo-pdf-layout") : "1",
+  pdfLanguage: ["en", "ja"].includes(localStorage.getItem("opentopo-pdf-language")) ? localStorage.getItem("opentopo-pdf-language") : "",
+  pdfGradeScale: ["jp", "v", "font"].includes(localStorage.getItem("opentopo-pdf-grade-scale")) ? localStorage.getItem("opentopo-pdf-grade-scale") : "",
+  pdfIncludeInfo: localStorage.getItem("opentopo-pdf-include-info") !== "false",
+  pdfIncludeMap: localStorage.getItem("opentopo-pdf-include-map") !== "false",
+  pdfIncludeIndex: localStorage.getItem("opentopo-pdf-include-index") !== "false"
 };
 
 let areaMapInstance = null;
@@ -211,11 +221,10 @@ const prefetchedImages = new Set();
 
 const els = {
   search: document.querySelector("#search"),
-  access: Array.from(document.querySelectorAll("input[name='access']")),
-  approach: Array.from(document.querySelectorAll("input[name='approach']")),
+  approach: document.querySelector("#approach"),
   rock: Array.from(document.querySelectorAll("input[name='rock']")),
   style: Array.from(document.querySelectorAll("input[name='style']")),
-  parking: Array.from(document.querySelectorAll("input[name='parking']")),
+  parking: document.querySelector("#parking"),
   train: document.querySelector("#train"),
   toilets: document.querySelector("#toilets"),
   sort: document.querySelector("#sort"),
@@ -234,14 +243,8 @@ const els = {
   mobileFiltersToggle: document.querySelector("#mobileFiltersToggle"),
   mobileFiltersClose: document.querySelector("#mobileFiltersClose"),
   mobileFiltersDone: document.querySelector("#mobileFiltersDone"),
-  langEn: document.querySelector("#langEn"),
-  langJa: document.querySelector("#langJa"),
-  settingsToggle: document.querySelector("#settingsToggle"),
-  settingsMenu: document.querySelector("#settingsMenu"),
-  themeLight: document.querySelector("#themeLight"),
-  themeDark: document.querySelector("#themeDark"),
-  disclaimerDetails: document.querySelector("#disclaimerDetails"),
-  siteSettings: document.querySelector(".site-settings")
+  languageToggle: document.querySelector("#languageToggle"),
+  themeToggle: document.querySelector("#themeToggle")
 };
 
 const appShell = document.querySelector("#appShell");
@@ -266,6 +269,7 @@ const translations = {
   en: {
     "hero.title": "Open bouldering topo for Japan.",
     "site.title": "OpenTopo Japan",
+    "site.metaTitle": "Bouldering topos in Japan | OpenTopo",
     "hero.lede": "Search areas, problems, access notes, and practical crag logistics from community-maintained data.",
     "disclaimer.aria": "Disclaimer",
     "disclaimer.summary": "Disclaimer",
@@ -286,12 +290,62 @@ const translations = {
     "settings.aria": "Settings",
     "settings.title": "Settings",
     "settings.language": "Language",
+    "settings.languageEn": "English",
+    "settings.languageJa": "Japanese",
     "settings.theme": "Theme",
     "settings.themeLight": "Light",
     "settings.themeDark": "Dark",
     "action.close": "Close",
     "action.showResults": "Show results",
     "action.openTopo": "Open topo",
+    "action.exportPdf": "Export PDF",
+    "action.exportingPdf": "Preparing PDF…",
+    "pdf.failed": "Could not create the PDF.",
+    "pdf.problemCount": "{count} problems",
+    "pdf.noPhoto": "No photo yet",
+    "pdf.noPhotoBody": "This boulder does not have a topo photo yet. The problems are listed beside this note.",
+    "pdf.unassigned": "Not drawn on a photo",
+    "pdf.unassignedBody": "These problems do not have a line on a boulder photo yet.",
+    "pdf.reference": "Reference only. Support the local guidebook when one exists.",
+    "pdf.page": "{current} / {total}",
+    "pdf.photoOf": "Photo {current} of {total}",
+    "pdf.access": "Access",
+    "pdf.approach": "Approach",
+    "pdf.problems": "Problems",
+    "pdf.boulders": "Boulders",
+    "pdf.communityTopo": "Community topo",
+    "pdf.dangerous": "Dangerous landing",
+    "pdf.restricted": "Note",
+    "pdf.firstAscent": "FA",
+    "pdf.index": "Index",
+    "pdf.indexTitle": "Problems by grade",
+    "pdf.indexHint": "Easiest grade first. The letter matches the boulder map. The number is the problem on that boulder, and the page is where it appears in this PDF.",
+    "pdf.indexContinued": "Index, continued",
+    "pdf.indexNote": "A lettered boulder map is included. Every problem is indexed by grade at the end of this PDF.",
+    "pdf.mapTitle": "Boulder map",
+    "pdf.mapContinued": "Boulder map, continued",
+    "pdf.mapHint": "Each boulder has a letter. The same letter is on its pages and in the index. GPS is printed under the boulder.",
+    "pdf.mapMissing": "GPS not added yet",
+    "pdf.updated": "Updated {date}",
+    "pdf.mapNorth": "N",
+    "pdf.infoContinued": "Area information",
+    "pdf.unlinedSection": "Problems without a line",
+    "pdf.unlinedSectionBody": "These problems are not drawn on a photo. They follow every boulder photo.",
+    "pdf.onPage": "p. {page}",
+    "pdf.layout": "Boulders per page",
+    "pdf.layout1": "1 per page",
+    "pdf.layout2": "2 per page",
+    "pdf.layout4": "4 per page",
+    "pdf.layout1Detail": "One boulder face fills the page.",
+    "pdf.layout2Detail": "Each boulder uses half a page.",
+    "pdf.layout4Detail": "Four boulder faces share one page.",
+    "pdf.options": "PDF options",
+    "pdf.include": "Include",
+    "pdf.includeInfo": "Area information",
+    "pdf.includeMap": "Boulder map",
+    "pdf.includeIndex": "Grade index",
+    "pdf.noteMap": "A lettered boulder map is included.",
+    "pdf.noteIndex": "Every problem is indexed by grade at the end of this PDF.",
     "action.aroundArea": "Around the area",
     "action.backToArea": "Back to area",
     "action.areaSearch": "Area search",
@@ -302,7 +356,6 @@ const translations = {
     "filters.search": "Search",
     "filters.title": "Filters",
     "filters.refine": "Refine",
-    "filters.access": "Access",
     "filters.approach": "Approach",
     "filters.logistics": "Logistics",
     "filters.rock": "Rock",
@@ -355,8 +408,9 @@ const translations = {
     "attractions.checkNotes": "Confirm current hours and conditions before visiting.",
     "detail.rulesEyebrow": "Access / notes",
     "detail.rulesTitle": "Rules and local notes",
+    "detail.areaInfo": "Area information",
     "detail.gradeBreakdown": "Grade breakdown",
-    "detail.loadedProblems": "{count} loaded {count, plural, one {problem} other {problems}}",
+    "detail.loadedProblems": "{count} {count, plural, one {problem} other {problems}}",
     "detail.problemsNotPublished": "Not published",
     "detail.problemList": "Problem list",
     "detail.noProblemsLoaded": "No problems loaded for this area yet.",
@@ -375,7 +429,7 @@ const translations = {
     "detail.contributionSummary": "Last updated {date}. Add or edit topo lines locally, then include the generated JSON in a pull request.",
     "detail.contributionInfoSummary": "Last updated {date}. Contribute current access rules, notices, or verified public parking information.",
     "detail.improveArea": "Improve this area",
-    "summary.loaded": "{visible} of {total} loaded {total, plural, one {problem} other {problems}}.",
+    "summary.loaded": "{visible} of {total} {total, plural, one {problem} other {problems}}.",
     "summary.grade": "{visible} of {total} {total, plural, one {problem} other {problems}} in {grade}.",
     "sort.updated": "Recently updated",
     "sort.problems": "Most problems",
@@ -443,7 +497,9 @@ const translations = {
     "map.searchableAreas": "Searchable map of climbing areas",
     "topo.photo": "Photo topo",
     "topo.noPhoto": "No topo photo has been added yet.",
-    "topo.noPhotoShort": "No photo topo yet",
+    "topo.contributePhotoTitle": "No photo yet",
+    "topo.contributePhotoBody": "OpenTopo is community-built. If you have a photo of this boulder or problem, add it on GitHub.",
+    "topo.contributePhotoCta": "Contribute on GitHub",
     "topo.boulderPhotoAlt": "{name} topo photo",
     "topo.problemLines": "Boulder problem lines",
     "topo.selectProblem": "Select {name}",
@@ -460,10 +516,10 @@ const translations = {
     "topo.startArea": "Matched start",
     "topo.splitStart": "Split start",
     "topo.line": "Line number",
+    "topo.dangerousLanding": "Dangerous landing",
     "topo.restrictedLegend": "Restricted hold",
     "topo.restrictedLineLegend": "Off-limits section",
     "topo.instructions": "Select a problem to show its start holds. Use the editor link to add or adjust topo lines for a pull request.",
-    "topo.workspace": "Topo workspace",
     "topo.noBoulderData": "No boulder topo data has been added yet.",
     "topo.addBoulders": "Add boulders and topo photos through a pull request.",
     "topo.matching": "{problems} matching {problems, plural, one {problem} other {problems}} · {boulders} matching {boulders, plural, one {boulder} other {boulders}}",
@@ -481,19 +537,23 @@ const translations = {
     "topo.selectedProblem": "Selected problem",
     "topo.showAllLines": "Show all lines",
     "topo.hideAllLines": "Selected only",
+    "topo.continuesNext": "Continues",
+    "topo.continuesPrev": "Continued",
+    "topo.continuesNextLabel": "Show the rest of this line on the next photo",
+    "topo.continuesPrevLabel": "Show the start of this line on the previous photo",
+    "topo.photoCount": "{count} photos",
     "units.min": "{count} min",
     "units.minApproach": "{count} min approach",
-    "units.approachUnknown": "See official topo",
-    "units.approachUnknownCompact": "Approach in official topo",
     "rules.checkAccess": "Check current access",
     "rules.respectResidents": "Respect local residents",
     "rules.leaveNoTrace": "Leave no trace",
     "coordinates.notAdded": "Not added yet"
   },
   ja: {
-    "hero.title": "日本のボルダリング公開トポ。",
+    "hero.title": "日本ボルダー岩場トポ。",
     "site.title": "OpenTopo Japan",
-    "hero.lede": "エリア、課題、アクセス情報、現地の注意点をコミュニティ管理のデータから検索できます。",
+    "site.metaTitle": "日本ボルダー岩場トポ | OpenTopo Japan",
+    "hero.lede": "岩場とボルダートポ、課題、アクセスを検索できます。",
     "disclaimer.aria": "免責事項",
     "disclaimer.summary": "免責事項",
     "disclaimer.summaryHint": "",
@@ -513,12 +573,62 @@ const translations = {
     "settings.aria": "設定",
     "settings.title": "設定",
     "settings.language": "言語",
+    "settings.languageEn": "英語",
+    "settings.languageJa": "日本語",
     "settings.theme": "テーマ",
     "settings.themeLight": "ライト",
     "settings.themeDark": "ダーク",
     "action.close": "閉じる",
     "action.showResults": "結果を表示",
     "action.openTopo": "トポを見る",
+    "action.exportPdf": "PDFを書き出す",
+    "action.exportingPdf": "PDFを作成中…",
+    "pdf.failed": "PDFを作成できませんでした。",
+    "pdf.problemCount": "課題 {count} 件",
+    "pdf.noPhoto": "写真はまだありません",
+    "pdf.noPhotoBody": "この岩のトポ写真はまだありません。課題名とグレードを右にまとめています。",
+    "pdf.unassigned": "写真にラインがない課題",
+    "pdf.unassignedBody": "これらの課題は、まだ岩の写真にラインが描かれていません。",
+    "pdf.reference": "参考情報です。紙のガイドブックがある場合は購入してください。",
+    "pdf.page": "{current} / {total}",
+    "pdf.photoOf": "写真 {current} / {total}",
+    "pdf.access": "アクセス",
+    "pdf.approach": "アプローチ",
+    "pdf.problems": "課題",
+    "pdf.boulders": "岩",
+    "pdf.communityTopo": "コミュニティトポ",
+    "pdf.dangerous": "危険な着地",
+    "pdf.restricted": "注意",
+    "pdf.firstAscent": "初登",
+    "pdf.index": "索引",
+    "pdf.indexTitle": "グレード順の課題",
+    "pdf.indexHint": "易しいグレードから順に並んでいます。文字は岩の地図と対応しています。番号はその岩の課題番号、ページはこのPDFの掲載ページです。",
+    "pdf.indexContinued": "索引の続き",
+    "pdf.indexNote": "文字付きの岩の地図を入れています。グレード順の課題索引は、このPDFの最後に付けています。",
+    "pdf.mapTitle": "岩の地図",
+    "pdf.mapContinued": "岩の地図の続き",
+    "pdf.mapHint": "岩ごとに文字を付けています。同じ文字を各ページと索引に載せ、GPSは岩の下に記載しています。",
+    "pdf.mapMissing": "GPS未設定",
+    "pdf.updated": "更新日 {date}",
+    "pdf.mapNorth": "北",
+    "pdf.infoContinued": "エリア情報",
+    "pdf.unlinedSection": "ラインのない課題",
+    "pdf.unlinedSectionBody": "写真にラインが描かれていない課題です。写真のある岩のあとにまとめています。",
+    "pdf.onPage": "p.{page}",
+    "pdf.layout": "1ページの岩の数",
+    "pdf.layout1": "1岩/ページ",
+    "pdf.layout2": "2岩/ページ",
+    "pdf.layout4": "4岩/ページ",
+    "pdf.layout1Detail": "岩の写真1面で1ページを使います。",
+    "pdf.layout2Detail": "半ページずつ、1ページに2面です。",
+    "pdf.layout4Detail": "1ページに4面まとめて紙を節約します。",
+    "pdf.options": "PDFの設定",
+    "pdf.include": "含める",
+    "pdf.includeInfo": "エリア情報",
+    "pdf.includeMap": "岩の地図",
+    "pdf.includeIndex": "グレード索引",
+    "pdf.noteMap": "文字付きの岩の地図を入れています。",
+    "pdf.noteIndex": "グレード順の課題索引は、このPDFの最後に付けています。",
     "action.aroundArea": "周辺情報",
     "action.backToArea": "エリアに戻る",
     "action.areaSearch": "エリア検索",
@@ -529,7 +639,6 @@ const translations = {
     "filters.search": "検索",
     "filters.title": "絞り込み",
     "filters.refine": "条件",
-    "filters.access": "アクセス",
     "filters.approach": "アプローチ",
     "filters.logistics": "設備",
     "filters.rock": "岩質",
@@ -582,6 +691,7 @@ const translations = {
     "attractions.checkNotes": "訪問前に営業時間と利用条件を確認してください。",
     "detail.rulesEyebrow": "アクセス / 注意",
     "detail.rulesTitle": "ルールと現地メモ",
+    "detail.areaInfo": "エリア情報",
     "detail.gradeBreakdown": "グレード内訳",
     "detail.loadedProblems": "{count} 件の課題",
     "detail.problemsNotPublished": "非公開",
@@ -670,7 +780,9 @@ const translations = {
     "map.searchableAreas": "クライミングエリア検索地図",
     "topo.photo": "写真トポ",
     "topo.noPhoto": "トポ写真はまだ追加されていません。",
-    "topo.noPhotoShort": "写真トポはまだありません",
+    "topo.contributePhotoTitle": "写真はまだありません",
+    "topo.contributePhotoBody": "OpenTopo はコミュニティで作られています。この岩や課題の写真があれば、GitHub から追加してください。",
+    "topo.contributePhotoCta": "GitHub で貢献する",
     "topo.boulderPhotoAlt": "{name} のトポ写真",
     "topo.problemLines": "課題ライン",
     "topo.selectProblem": "{name} を選択",
@@ -687,10 +799,10 @@ const translations = {
     "topo.startArea": "マッチスタート",
     "topo.splitStart": "セパレートスタート",
     "topo.line": "ライン番号",
+    "topo.dangerousLanding": "着地危険",
     "topo.restrictedLegend": "限定ホールド",
     "topo.restrictedLineLegend": "立入禁止セクション",
     "topo.instructions": "課題を選ぶとスタートホールドが表示されます。トポ線の追加・調整はエディターから行い、プルリクエストに含めてください。",
-    "topo.workspace": "トポワークスペース",
     "topo.noBoulderData": "岩・トポデータはまだ追加されていません。",
     "topo.addBoulders": "岩とトポ写真をプルリクエストで追加してください。",
     "topo.matching": "{problems} 件の課題 · {boulders} 件の岩",
@@ -708,10 +820,13 @@ const translations = {
     "topo.selectedProblem": "選択中の課題",
     "topo.showAllLines": "全ライン表示",
     "topo.hideAllLines": "選択中のみ",
+    "topo.continuesNext": "続く",
+    "topo.continuesPrev": "続き",
+    "topo.continuesNextLabel": "次の写真でこのラインの続きを表示",
+    "topo.continuesPrevLabel": "前の写真でこのラインの始まりを表示",
+    "topo.photoCount": "{count}枚の写真",
     "units.min": "{count} 分",
     "units.minApproach": "アプローチ {count} 分",
-    "units.approachUnknown": "公式トポを確認",
-    "units.approachUnknownCompact": "アプローチは公式トポを確認",
     "rules.checkAccess": "最新のアクセス情報を確認",
     "rules.respectResidents": "近隣住民に配慮",
     "rules.leaveNoTrace": "痕跡を残さない",
@@ -719,8 +834,16 @@ const translations = {
   }
 };
 
+function contentLanguage() {
+  return pdfLocale?.language === "ja" || pdfLocale?.language === "en" ? pdfLocale.language : state.language;
+}
+
+function contentGradeScale() {
+  return ["jp", "v", "font"].includes(pdfLocale?.gradeScale) ? pdfLocale.gradeScale : state.gradeScale;
+}
+
 function t(key, params = {}) {
-  const template = translations[state.language]?.[key] ?? translations.en[key] ?? key;
+  const template = translations[contentLanguage()]?.[key] ?? translations.en[key] ?? key;
   return template
     .replace(/\{(\w+), plural, one \{([^{}]*)\} other \{([^{}]*)\}\}/g, (_, name, one, other) => Number(params[name]) === 1 ? one : other)
     .replace(/\{(\w+)\}/g, (_, name) => params[name] ?? "");
@@ -735,18 +858,35 @@ function escapeHtml(value = "") {
     .replaceAll("'", "&#039;");
 }
 
+function hasDangerousLanding(problem, boulder = null) {
+  return problem?.dangerousLanding === true || boulder?.dangerousLanding === true;
+}
+
+const LANDING_SKULL_MARK = `<g fill="currentColor"><g transform="translate(16 24.6)"><g transform="rotate(-26)"><rect x="-9.2" y="-1.15" width="18.4" height="2.3" rx="1.15"/><circle cx="-9.3" cy="0" r="1.9"/><circle cx="9.3" cy="0" r="1.9"/></g><g transform="rotate(26)"><rect x="-9.2" y="-1.15" width="18.4" height="2.3" rx="1.15"/><circle cx="-9.3" cy="0" r="1.9"/><circle cx="9.3" cy="0" r="1.9"/></g></g><path fill-rule="evenodd" d="M16 .4C10.8.4 7.3 3.7 7.3 7.6c0 2.5 1.3 4.5 3.1 5.5l-.5.9c0 1.05 1 1.9 2.2 1.9h7.8c1.2 0 2.2-.85 2.2-1.9l-.5-.9c1.8-1 3.1-3 3.1-5.5C24.7 3.7 21.2.4 16 .4zM9.5 7.4a2.55 2.85 0 1 0 5.1 0 2.55 2.85 0 1 0-5.1 0zm7.9 0a2.55 2.85 0 1 0 5.1 0 2.55 2.85 0 1 0-5.1 0zM16 11.5c-.8 0-1.2.65-1 1.2.18.42.55.68 1 .68s.82-.26 1-.68c.2-.55-.2-1.2-1-1.2z"/></g>`;
+
+function landingSkullSvg(label = "") {
+  if (!label) return `<svg class="landing-skull" viewBox="0 0 32 32" aria-hidden="true">${LANDING_SKULL_MARK}</svg>`;
+  const safeLabel = escapeHtml(label);
+  return `<svg class="landing-skull" viewBox="0 0 32 32" role="img" aria-label="${safeLabel}"><title>${safeLabel}</title>${LANDING_SKULL_MARK}</svg>`;
+}
+
+function renderLandingSkull(problem, boulder = null, { hidden = false } = {}) {
+  if (!hasDangerousLanding(problem, boulder)) return "";
+  return landingSkullSvg(hidden ? "" : t("topo.dangerousLanding"));
+}
+
 function localName(item) {
-  return state.language === "ja" ? (item?.nameJa || item?.nameEn || "") : (item?.nameEn || item?.nameJa || "");
+  return contentLanguage() === "ja" ? (item?.nameJa || item?.nameEn || "") : (item?.nameEn || item?.nameJa || "");
 }
 
 function localizedField(item, field) {
-  const preferred = state.language === "ja" ? item?.[`${field}Ja`] : item?.[`${field}En`];
-  const fallback = state.language === "ja" ? item?.[`${field}En`] : item?.[`${field}Ja`];
+  const preferred = contentLanguage() === "ja" ? item?.[`${field}Ja`] : item?.[`${field}En`];
+  const fallback = contentLanguage() === "ja" ? item?.[`${field}En`] : item?.[`${field}Ja`];
   return preferred || fallback || item?.[field] || "";
 }
 
 function secondaryName(item) {
-  return state.language === "ja" ? (item?.nameEn || "") : (item?.nameJa || "");
+  return contentLanguage() === "ja" ? (item?.nameEn || "") : (item?.nameJa || "");
 }
 
 function stripAreaSuffix(name = "") {
@@ -766,7 +906,7 @@ function areaSecondaryName(area) {
 
 function styleLabel(style = "") {
   const normalized = style.toLowerCase();
-  return translations[state.language]?.[`style.${normalized}`] ?? style;
+  return translations[contentLanguage()]?.[`style.${normalized}`] ?? style;
 }
 
 function styleText(style = "") {
@@ -839,7 +979,7 @@ function isUngradedGrade(grade = "") {
   return normalizeGrade(grade) === "ungraded";
 }
 
-function gradeDisplay(grade = "", scale = state.gradeScale) {
+function gradeDisplay(grade = "", scale = contentGradeScale()) {
   if (!grade) return "";
   if (isUngradedGrade(grade)) return t("grade.ungraded");
   const normalized = normalizeGrade(grade);
@@ -855,7 +995,7 @@ function gradeRangeDisplay(minGrade = "", maxGrade = "") {
   return `${min} - ${max}`;
 }
 
-function gradeFilterKey(grade = "", scale = state.gradeScale) {
+function gradeFilterKey(grade = "", scale = contentGradeScale()) {
   if (isUngradedGrade(grade)) return "ungraded";
   return `${scale}:${gradeDisplay(grade, scale)}`;
 }
@@ -923,7 +1063,7 @@ function areaStyleCategories(area) {
 }
 
 function accessLabel(status) {
-  return translations[state.language]?.[`access.${status}`] ?? status;
+  return translations[contentLanguage()]?.[`access.${status}`] ?? status;
 }
 
 function accessBadgeHtml(status) {
@@ -980,9 +1120,7 @@ function trainFactText(area) {
 }
 
 function approachText(area, compact = false) {
-  if (!Number.isFinite(area.approachMinutes)) {
-    return t(compact ? "units.approachUnknownCompact" : "units.approachUnknown");
-  }
+  if (!Number.isFinite(area.approachMinutes)) return "";
   return t(compact ? "units.minApproach" : "units.min", { count: area.approachMinutes });
 }
 
@@ -992,19 +1130,52 @@ function problemCountText(area) {
     : t("detail.loadedProblems", { count: area.problemCount });
 }
 
+function syncLanguageToggle() {
+  const name = state.language === "ja" ? t("settings.languageJa") : t("settings.languageEn");
+  els.languageToggle?.setAttribute("aria-label", `${t("settings.language")}: ${name}`);
+}
+
+function syncThemeToggle() {
+  const dark = state.theme === "dark";
+  els.themeToggle?.setAttribute("aria-pressed", String(dark));
+  els.themeToggle?.setAttribute("aria-label", t(dark ? "settings.themeDark" : "settings.themeLight"));
+}
+
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   localStorage.setItem("opentopo-theme", state.theme);
-  els.themeLight?.classList.toggle("active", state.theme === "light");
-  els.themeDark?.classList.toggle("active", state.theme === "dark");
-  els.themeLight?.setAttribute("aria-pressed", String(state.theme === "light"));
-  els.themeDark?.setAttribute("aria-pressed", String(state.theme === "dark"));
+  syncThemeToggle();
 }
+
+const GITHUB_REPO_URL = "https://github.com/mlioo/opentopo";
 
 function sitePath(relativePath) {
   const value = String(relativePath ?? "");
   if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value) || value.startsWith("/")) return value;
   return `/${value.replace(/^\.\//, "")}`;
+}
+
+function githubIconSvg() {
+  return `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg>`;
+}
+
+function photoPlaceholderIconSvg() {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.4"></circle><path d="m21 15-4.8-4.8a1.5 1.5 0 0 0-2.1 0L6 18"></path></svg>`;
+}
+
+function githubContributeLink(label) {
+  return `<a class="contribute" href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+}
+
+function renderMissingPhotoPlaceholder() {
+  return `
+    <a class="topo-photo-placeholder" href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">
+      <span class="topo-photo-placeholder-icon">${photoPlaceholderIconSvg()}</span>
+      <strong>${t("topo.contributePhotoTitle")}</strong>
+      <p>${t("topo.contributePhotoBody")}</p>
+      <span class="contribute topo-photo-placeholder-cta">${githubIconSvg()}${t("topo.contributePhotoCta")}</span>
+    </a>
+  `;
 }
 
 function requestedAreaId() {
@@ -1013,16 +1184,22 @@ function requestedAreaId() {
   return id;
 }
 
-function setSettingsOpen(open) {
-  state.settingsOpen = open;
-  if (els.settingsMenu) els.settingsMenu.hidden = !open;
-  els.settingsToggle?.setAttribute("aria-expanded", String(open));
-  if (open && els.disclaimerDetails) els.disclaimerDetails.open = false;
+let pdfUiRefreshQueued = false;
+
+function flushPdfUiRefresh() {
+  if (!pdfUiRefreshQueued || pdfLocale) return;
+  pdfUiRefreshQueued = false;
+  updateStaticTranslations();
+  render();
 }
 
 function updateStaticTranslations() {
+  if (pdfLocale) {
+    pdfUiRefreshQueued = true;
+    return;
+  }
   document.documentElement.lang = state.language;
-  document.title = t("site.title");
+  document.title = t("site.metaTitle");
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
   });
@@ -1032,10 +1209,8 @@ function updateStaticTranslations() {
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
     element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
   });
-  els.langEn.classList.toggle("active", state.language === "en");
-  els.langJa.classList.toggle("active", state.language === "ja");
-  els.langEn.setAttribute("aria-pressed", String(state.language === "en"));
-  els.langJa.setAttribute("aria-pressed", String(state.language === "ja"));
+  syncLanguageToggle();
+  syncThemeToggle();
   syncGradeScaleControls();
 }
 
@@ -1054,11 +1229,30 @@ function photoThumbSrc(photo) {
   return sitePath(photo?.thumb || photo?.src || photo?.originalSrc || "");
 }
 
+function photoHasDisplaySrc(photo) {
+  return Boolean(photo?.src || photo?.originalSrc);
+}
+
+function photoForProblem(boulder, problem) {
+  const photoId = problemLineSegments(problem)[0]?.photoId || problem?.photoId;
+  if (!boulder || !photoId) return null;
+  const photo = boulder.photos?.find((item) => item.id === photoId) ?? null;
+  return photoHasDisplaySrc(photo) ? photo : null;
+}
+
+function displayPhotoForSelection(boulder, problem = null, selectedPhotoId = state.selectedPhotoId) {
+  if (!boulder) return null;
+  const selected = boulder.photos?.find((item) => item.id === selectedPhotoId) ?? null;
+  if (problem && selected && problemUsesPhoto(problem, selected.id) && photoHasDisplaySrc(selected)) return selected;
+  if (problem) return photoForProblem(boulder, problem);
+  if (photoHasDisplaySrc(selected)) return selected;
+  return (boulder.photos ?? []).find((item) => photoHasDisplaySrc(item)) ?? null;
+}
+
 function findProblemPhoto(area, boulderId, problemId) {
   const boulder = area?.boulders?.find((item) => item.id === boulderId);
   const problem = boulder?.problems?.find((item) => item.id === problemId);
-  if (!boulder || !problem?.photoId) return null;
-  return boulder.photos?.find((photo) => photo.id === problem.photoId) ?? null;
+  return photoForProblem(boulder, problem);
 }
 
 function prefetchImage(src) {
@@ -1088,17 +1282,49 @@ function boulderProblems(boulder) {
   return boulder.problems ?? [];
 }
 
+function problemHasLine(problem) {
+  return problemLineSegments(problem).some((segment) => segment.line.length >= 2);
+}
+
+function indexedBoulderNames(problem, boulder) {
+  const sourceJa = String(problem.sourceBoulder ?? "").trim();
+  const sourceEn = String(problem.sourceBoulderEn ?? problem.sourceBoulder ?? "").trim();
+  if (sourceJa || sourceEn) {
+    return {
+      boulderNameJa: sourceJa || sourceEn,
+      boulderNameEn: sourceEn || sourceJa
+    };
+  }
+  if (problemHasLine(problem)) {
+    return {
+      boulderNameJa: boulder.nameJa ?? "",
+      boulderNameEn: boulder.nameEn ?? boulder.nameJa ?? ""
+    };
+  }
+  return { boulderNameJa: "", boulderNameEn: "" };
+}
+
+function problemMetaLine(problem) {
+  return [secondaryName(problem), localName({ nameJa: problem.boulderNameJa, nameEn: problem.boulderNameEn }), styleText(problem.style)]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 function allBoulderProblems(area) {
   return (area.boulders ?? []).flatMap((boulder) => boulderProblems(boulder).map((problem) => ({
     ...problem,
     boulderId: boulder.id,
-    boulderNameJa: problem.sourceBoulder ?? boulder.nameJa,
-    boulderNameEn: problem.sourceBoulderEn ?? problem.sourceBoulder ?? boulder.nameEn
+    ...indexedBoulderNames(problem, boulder),
+    dangerousLanding: hasDangerousLanding(problem, boulder)
   })));
 }
 
 function areaHasTopoPhotos(area) {
   return (area.boulders ?? []).some((boulder) => (boulder.photos ?? []).length > 0);
+}
+
+function areaCanExportPdf(area) {
+  return area?.problemsPublished !== false && (area?.boulders ?? []).length > 0;
 }
 
 function problemMatchesQuery(problem, query) {
@@ -1143,11 +1369,10 @@ function searchableText(area) {
 function getFilters() {
   return {
     query: els.search.value.trim().toLowerCase(),
-    access: els.access.filter((input) => input.checked).map((input) => input.value),
-    approach: Number(els.approach.find((input) => input.checked)?.value) || null,
+    approach: Number(els.approach.value) || null,
     rock: els.rock.filter((input) => input.checked).map((input) => input.value),
     style: els.style.filter((input) => input.checked).map((input) => input.value),
-    parking: els.parking.find((input) => input.checked)?.value ?? "any",
+    parking: els.parking.value || "any",
     train: els.train.checked,
     toilets: els.toilets.checked,
     sort: els.sort.value
@@ -1158,7 +1383,6 @@ function filterAreas() {
   const filters = getFilters();
   const areas = state.areas.filter((area) => {
     const matchesQuery = !filters.query || searchableText(area).includes(filters.query);
-    const matchesAccess = filters.access.length === 0 || filters.access.includes(area.accessStatus);
     const matchesApproach = !filters.approach || (Number.isFinite(area.approachMinutes) && area.approachMinutes <= filters.approach);
     const matchesRock = filters.rock.length === 0 || filters.rock.some((rock) => (area.rockTypes ?? []).includes(rock));
     const matchesStyle = filters.style.length === 0 || filters.style.some((style) => areaStyleCategories(area).includes(style));
@@ -1166,7 +1390,7 @@ function filterAreas() {
     const matchesTrain = !filters.train || area.trainFriendly;
     const matchesToilets = !filters.toilets || area.toilets;
 
-    return matchesQuery && matchesAccess && matchesApproach && matchesRock && matchesStyle && matchesParking && matchesTrain && matchesToilets;
+    return matchesQuery && matchesApproach && matchesRock && matchesStyle && matchesParking && matchesTrain && matchesToilets;
   });
 
   return areas.sort((a, b) => {
@@ -1235,16 +1459,11 @@ function gradeRank(grade) {
 
 function ensureTopoSelection(area) {
   const firstBoulder = area.boulders?.[0] ?? null;
-  const firstPhotoBoulder = area.boulders?.find((item) => (item.photos ?? []).length > 0) ?? null;
+  const firstPhotoBoulder = area.boulders?.find((item) => (item.photos ?? []).some((photo) => photoHasDisplaySrc(photo))) ?? null;
   const boulder = area.boulders?.find((item) => item.id === state.selectedBoulderId) ?? firstPhotoBoulder ?? firstBoulder;
+  const problem = boulder?.problems?.find((item) => item.id === state.selectedProblemId) ?? null;
+  const photo = displayPhotoForSelection(boulder, problem);
   state.selectedBoulderId = boulder?.id ?? null;
-
-  let photo = boulder?.photos.find((item) => item.id === state.selectedPhotoId) ?? boulder?.photos[0] ?? null;
-  const problem = boulder?.problems.find((item) => item.id === state.selectedProblemId) ?? null;
-  const problemPhoto = problem?.photoId
-    ? boulder?.photos.find((item) => item.id === problem.photoId) ?? null
-    : null;
-  if (problemPhoto) photo = problemPhoto;
   state.selectedPhotoId = photo?.id ?? null;
   state.selectedProblemId = problem?.id ?? null;
 }
@@ -1290,29 +1509,35 @@ function normalizeStartHold(hold) {
   return null;
 }
 
-function renderTopoLineGroups(problems, selectedProblemId) {
+function renderTopoLineGroups(problems, selectedProblemId, photoId = null) {
   return selectedProblemLast(problems, selectedProblemId).map((problem) => {
     const isActive = problem.id === selectedProblemId;
-    const restrictedLines = isActive ? (problem.restrictedLines ?? []).map((line) => `
+    const role = photoId ? problemLineRole(problem, photoId) : null;
+    const line = role ? role.line : (problem.line ?? []);
+    if (!line.length) return "";
+    const showRestrictions = isActive && (!role || role.isStart);
+    const restrictedLines = showRestrictions ? (problem.restrictedLines ?? []).map((restricted) => `
       <g class="topo-restricted-line" aria-label="${t("topo.restrictedLine")}">
-        <polyline points="${pointsAttribute(line)}"></polyline>
+        <polyline points="${pointsAttribute(restricted)}"></polyline>
       </g>
     `).join("") : "";
 
     return `
       <g class="topo-line ${isActive ? "active" : ""} ${state.showAllTopoLines && selectedProblemId && !isActive ? "dimmed" : ""}" data-problem-id="${problem.id}" tabindex="0" role="button" aria-label="${t("topo.selectProblem", { name: localName(problem) })}">
-        <polyline points="${pointsAttribute(problem.line)}"></polyline>
+        <polyline points="${pointsAttribute(line)}"></polyline>
+        ${role ? lineContinuationMarkup(line, role) : ""}
       </g>
       ${restrictedLines}
     `;
   }).join("");
 }
 
-function renderTopoStartAreas(problems, selectedProblemId) {
+function renderTopoStartAreas(problems, selectedProblemId, photoId = null) {
   if (!selectedProblemId) return "";
 
   return selectedProblemLast(problems, selectedProblemId).flatMap((problem) => {
     if (problem.id !== selectedProblemId) return [];
+    if (photoId && !problemLineRole(problem, photoId).isStart) return [];
     const name = localName(problem);
     return problemStartHolds(problem).flatMap((hold, holdIndex) => {
       if (!(hold.r > 0)) return [];
@@ -1360,55 +1585,103 @@ function distanceToStartHold(point, hold) {
   return Math.max(0, distance - (normalized.r || 0));
 }
 
-function topoNumberOffsets(problems) {
+function topoNumberOffsets(problems, pointFor = (problem) => problem.line?.at(-1), spacing = 22) {
   const groups = [];
 
   problems.forEach((problem) => {
-    const end = problem.line?.at(-1);
-    if (!end) return;
+    const point = pointFor(problem);
+    if (!point) return;
 
-    const nearbyGroup = groups.find((group) => Math.hypot(group.anchor[0] - end[0], group.anchor[1] - end[1]) <= 4);
+    const nearbyGroup = groups.find((group) => Math.hypot(group.anchor[0] - point[0], group.anchor[1] - point[1]) <= 4);
     if (nearbyGroup) {
       nearbyGroup.problems.push(problem);
       return;
     }
 
-    groups.push({ anchor: end, problems: [problem] });
+    groups.push({ anchor: point, problems: [problem] });
   });
 
   return groups.reduce((offsets, group) => {
     if (group.problems.length < 2) return offsets;
 
     group.problems.forEach((problem, index) => {
-      offsets.set(problem.id, (index - ((group.problems.length - 1) / 2)) * 22);
+      offsets.set(problem.id, (index - ((group.problems.length - 1) / 2)) * spacing);
     });
     return offsets;
   }, new Map());
 }
 
-function renderTopoMarkers(problems, selectedProblemId, orderedProblems = problems) {
-  const numberOffsets = topoNumberOffsets(problems);
+function lineStartNumberPoint(line) {
+  if (!line?.length) return null;
+
+  const start = line[0];
+  const next = line.find((point, index) => index > 0 && Math.hypot(point[0] - start[0], point[1] - start[1]) >= 1) ?? line[1] ?? start;
+  const dx = start[0] - next[0];
+  const dy = start[1] - next[1];
+  const length = Math.hypot(dx, dy);
+  const distance = 3.6;
+  const offsetX = length < 0.4 ? 0 : (dx / length) * distance;
+  const offsetY = length < 0.4 ? distance : (dy / length) * distance;
+
+  return [
+    Math.min(97, Math.max(3, start[0] + offsetX)),
+    Math.min(96, Math.max(4, start[1] + offsetY))
+  ];
+}
+
+function renderTopoMarkers(problems, selectedProblemId, orderedProblems = problems, boulder = null, photoId = null) {
+  const lineFor = (problem) => (photoId ? problemLineOnPhoto(problem, photoId) : (problem.line ?? []));
+  const numberOffsets = topoNumberOffsets(problems, (problem) => lineFor(problem).at(-1));
+  const startNumberOffsets = topoNumberOffsets(problems, (problem) => {
+    const role = photoId ? problemLineRole(problem, photoId) : null;
+    if (role && !role.isStart) return null;
+    return lineStartNumberPoint(lineFor(problem));
+  }, 16);
 
   return selectedProblemLast(problems, selectedProblemId).map((problem) => {
     const index = orderedProblems.findIndex((item) => item.id === problem.id);
     const isActive = problem.id === selectedProblemId;
     const isDimmed = Boolean(selectedProblemId) && !isActive;
+    const role = photoId ? problemLineRole(problem, photoId) : null;
+    const line = lineFor(problem);
+    const isStart = role ? role.isStart : true;
+    const isEnd = role ? role.isEnd : true;
     const name = localName(problem);
-    const starts = isActive ? problemStartHolds(problem) : [];
+    const starts = isActive && isStart ? problemStartHolds(problem) : [];
     const startMarkers = starts.map((hold, holdIndex) => `
       <button class="topo-marker start ${hold.r > 0 ? "area" : ""} active" type="button" data-problem-id="${problem.id}" style="left:${hold.x}%;top:${hold.y}%;" aria-label="${t("topo.startHold", { name, number: holdIndex + 1 })}">
         ${starts.length > 1 ? `<i>S</i>` : ""}
       </button>
     `).join("");
-    const end = problem.line?.at(-1);
+    const end = isEnd ? line.at(-1) : line.at(-1);
+    const startPoint = isStart ? lineStartNumberPoint(line) : null;
     const numberOffset = numberOffsets.has(problem.id) ? ` --topo-number-offset-x:${numberOffsets.get(problem.id)}px;` : "";
-    const number = end ? `<button class="topo-number ${isActive ? "active" : ""} ${isDimmed ? "dimmed" : ""}" type="button" data-problem-id="${problem.id}" style="left:${end[0]}%;top:${Math.max(4, end[1] - 3)}%;${numberOffset}" aria-label="${t("topo.lineNumber", { name, number: index + 1 })}">${index + 1}</button>` : "";
-    const restrictions = isActive ? (problem.restrictedHolds ?? []).map(([x, y]) => `
+    const startOffset = startNumberOffsets.has(problem.id) ? ` --topo-number-offset-x:${startNumberOffsets.get(problem.id)}px;` : "";
+    const dangerous = hasDangerousLanding(problem, boulder);
+    const lineLabel = t("topo.lineNumber", { name, number: index + 1 });
+    const numberLabel = dangerous ? `${lineLabel}, ${t("topo.dangerousLanding")}` : lineLabel;
+    const numberClass = `${isActive ? "active" : ""} ${isDimmed ? "dimmed" : ""}`;
+    const startNumber = startPoint ? `<button class="topo-number start ${numberClass}" type="button" data-problem-id="${problem.id}" style="left:${startPoint[0]}%;top:${startPoint[1]}%;${startOffset}" aria-label="${escapeHtml(numberLabel)}">${index + 1}</button>` : "";
+    const number = end ? `<button class="topo-number ${numberClass}" type="button" data-problem-id="${problem.id}" style="left:${end[0]}%;top:${Math.max(4, end[1] - 3)}%;${numberOffset}" aria-label="${escapeHtml(numberLabel)}">${index + 1}${isEnd ? renderLandingSkull(problem, boulder, { hidden: true }) : ""}</button>` : "";
+    const restrictions = isActive && isStart ? (problem.restrictedHolds ?? []).map(([x, y]) => `
       <button class="topo-marker restricted" type="button" data-problem-id="${problem.id}" style="left:${x}%;top:${y}%;" aria-label="${t("topo.restrictedHold", { name })}"></button>
     `).join("") : "";
 
-    return `${startMarkers}${number}${restrictions}`;
+    return `${startMarkers}${startNumber}${number}${restrictions}`;
   }).join("");
+}
+
+function renderLineContinuation(problem, photoId) {
+  if (!problem || problem.id !== state.selectedProblemId) return "";
+  const role = problemLineRole(problem, photoId);
+  if (!role.continuesAfter && !role.continuesBefore) return "";
+  const previous = role.continuesBefore
+    ? `<button class="topo-continue prev" type="button" data-continue-photo="${escapeHtml(role.prevPhotoId)}" aria-label="${t("topo.continuesPrevLabel")}">${t("topo.continuesPrev")}</button>`
+    : "";
+  const next = role.continuesAfter
+    ? `<button class="topo-continue next" type="button" data-continue-photo="${escapeHtml(role.nextPhotoId)}" aria-label="${t("topo.continuesNextLabel")}">${t("topo.continuesNext")}</button>`
+    : "";
+  return `<div class="topo-continue-links">${previous}${next}</div>`;
 }
 
 function renderRestrictionNote(problem) {
@@ -1421,13 +1694,14 @@ function renderFirstAscensionist(problem) {
   return `<p class="problem-credit"><strong>${t("topo.firstAscensionist")}</strong> ${problem.firstAscensionist}</p>`;
 }
 
-function renderSelectedProblemCaption(problem) {
+function renderSelectedProblemCaption(problem, boulder = null) {
   if (!problem) return "";
   const credit = problem.firstAscensionist ? ` · ${t("topo.firstAscensionist")} ${problem.firstAscensionist}` : "";
+  const skull = renderLandingSkull(problem, boulder);
   return `
     <div class="topo-selected-caption" aria-live="polite">
       <strong>${localName(problem)}</strong>
-      <em>${gradeDisplay(problem.grade)} · ${styleText(problem.style)}${credit}</em>
+      <em>${gradeDisplay(problem.grade)} · ${styleText(problem.style)}${skull ? ` ${skull}` : ""}${credit}</em>
     </div>
   `;
 }
@@ -1725,7 +1999,7 @@ function renderAttractionsScreen(area) {
         </div>
         <div class="detail-empty">
           <p>${t("attractions.emptyHint")}</p>
-          <a class="contribute" href="https://github.com/mlioo/opentopo" target="_blank" rel="noopener noreferrer">${t("detail.improveArea")}</a>
+          ${githubContributeLink(t("detail.improveArea"))}
         </div>
       </div>
     `;
@@ -1768,6 +2042,21 @@ function renderAttractionsScreen(area) {
 
 function localizedGuidebookField(guidebook, field) {
   return localizedField(guidebook, field);
+}
+
+function renderAreaReferences(area) {
+  const references = (area.references ?? []).filter((item) => item?.url);
+  if (references.length === 0) return "";
+
+  return `
+    <div class="reference-list">
+      ${references.map((item) => `
+        <a class="secondary-action reference-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+          ${escapeHtml(localName(item) || t("detail.areaInfo"))}
+        </a>
+      `).join("")}
+    </div>
+  `;
 }
 
 function renderGuidebookInfo(area) {
@@ -1939,7 +2228,7 @@ function renderResults() {
         <p class="summary">${localizedField(area, "summary")}</p>
         <div class="meta-row">
           <span>${problemCountText(area)}</span>
-          <span>${approachText(area, true)}</span>
+          ${Number.isFinite(area.approachMinutes) ? `<span>${approachText(area, true)}</span>` : ""}
           ${gradeRangeDisplay(area.gradeMin, area.gradeMax) ? `<span>${gradeRangeDisplay(area.gradeMin, area.gradeMax)}</span>` : ""}
         </div>
         <div class="chips">
@@ -2000,6 +2289,15 @@ function renderAreaMap(areas) {
   initAreaMap(areas, selectedArea);
 }
 
+function publishedCoordinates(coordinates) {
+  return Number.isFinite(Number(coordinates?.lat)) && Number.isFinite(Number(coordinates?.lng));
+}
+
+function areaHasBoulderMap(area) {
+  if (publishedCoordinates(area?.coordinates)) return true;
+  return (area?.boulders ?? []).some((boulder) => publishedCoordinates(boulder?.coordinates));
+}
+
 function boulderLatLng(area, boulder) {
   if (boulder.coordinates) return [boulder.coordinates.lat, boulder.coordinates.lng];
   if (!boulder.map) return null;
@@ -2056,7 +2354,7 @@ function renderLocalMapFallback(area, boulders, selectedBoulder, visibleBoulderI
         </button>
       `;
       }).join("")}
-      ${boulders.map((boulder) => `
+      ${boulders.filter((boulder) => boulder.coordinates || boulder.map).map((boulder) => `
         <button class="boulder-pin ${boulder.id === selectedBoulder?.id ? "active" : ""} ${visibleBoulderIds.has(boulder.id) ? "" : "muted"} ${boulder.accessStatus && boulder.accessStatus !== "open" ? boulder.accessStatus : ""}" style="left:${boulder.map?.x ?? 50}%;top:${boulder.map?.y ?? 50}%;" data-boulder-id="${boulder.id}" tabindex="-1">
           <span></span>
           <strong>${localName(boulder)}</strong>
@@ -2445,10 +2743,12 @@ function updateProblemSelectionInPlace(problemId) {
   const area = state.areas.find((item) => item.id === state.selectedId);
   const boulder = area?.boulders?.find((item) => item.id === state.selectedBoulderId);
   const nextProblem = boulder?.problems.find((problem) => problem.id === problemId) ?? null;
+  const nextPhoto = displayPhotoForSelection(boulder, nextProblem);
+  const nextPhotoId = nextPhoto?.id ?? null;
 
-  if (nextProblem?.photoId && nextProblem.photoId !== state.selectedPhotoId) {
-    state.selectedProblemId = nextProblem.id;
-    state.selectedPhotoId = nextProblem.photoId;
+  if (nextPhotoId !== (state.selectedPhotoId ?? null)) {
+    state.selectedProblemId = nextProblem?.id ?? null;
+    state.selectedPhotoId = nextPhotoId;
     const panel = els.detail.querySelector(".topo-photo-panel");
     if (area && panel) {
       panel.innerHTML = renderTopoViewer(area);
@@ -2470,17 +2770,25 @@ function updateProblemSelectionInPlace(problemId) {
     .find((problem) => problem.id === selectedId);
   const photo = boulder?.photos?.find((item) => item.id === state.selectedPhotoId) ?? null;
   const visibleProblems = photo
-    ? boulder?.problems.filter((problem) => problem.photoId === photo.id) ?? []
+    ? boulder?.problems.filter((problem) => problemUsesPhoto(problem, photo.id)) ?? []
     : boulder?.problems ?? [];
   const overlayProblems = state.showAllTopoLines ? visibleProblems : (selectedProblem ? [selectedProblem] : []);
   const overlay = els.detail.querySelector(".topo-overlay");
   if (overlay) {
-    overlay.innerHTML = `${renderTopoStartAreas(overlayProblems, selectedId)}${renderTopoLineGroups(overlayProblems, selectedId)}`;
+    overlay.innerHTML = `${renderTopoStartAreas(overlayProblems, selectedId, photo?.id)}${renderTopoLineGroups(overlayProblems, selectedId, photo?.id)}`;
   }
 
   const markerLayer = els.detail.querySelector(".topo-marker-layer");
   if (markerLayer) {
-    markerLayer.innerHTML = renderTopoMarkers(overlayProblems, selectedId, boulder?.problems ?? visibleProblems);
+    markerLayer.innerHTML = renderTopoMarkers(overlayProblems, selectedId, boulder?.problems ?? visibleProblems, boulder, photo?.id);
+  }
+
+  const stage = els.detail.querySelector("#topoStage");
+  stage?.querySelector(".topo-continue-links")?.remove();
+  const continuation = renderLineContinuation(selectedProblem, photo?.id);
+  if (stage && continuation) {
+    stage.insertAdjacentHTML("beforeend", continuation);
+    bindLineContinuation();
   }
 
   const topoSidebar = els.detail.querySelector(".topo-sidebar");
@@ -2514,7 +2822,7 @@ function selectNearestProblemFromPhoto(event) {
   const nearest = boulder.problems
     .filter((problem) => visibleProblemIds.has(problem.id))
     .map((problem) => {
-      const lineDistance = distanceToProblemLine(point, problem.line);
+      const lineDistance = distanceToProblemLine(point, problemLineOnPhoto(problem, state.selectedPhotoId));
       const startDistance = problem.id === state.selectedProblemId
         ? problemStartHolds(problem).reduce((closest, hold) => (
           Math.min(closest, distanceToStartHold(point, hold))
@@ -2537,7 +2845,9 @@ function selectProblem(area, boulderId, problemId) {
   const wasInTopo = state.areaView === "topo";
   const boulder = (area.boulders ?? []).find((item) => item.id === boulderId);
   const problem = boulder?.problems.find((item) => item.id === problemId) ?? null;
-  const targetPhotoId = problem?.photoId || null;
+  const targetPhotoId = problem && state.selectedPhotoId && problemUsesPhoto(problem, state.selectedPhotoId)
+    ? state.selectedPhotoId
+    : (problemLineSegments(problem)[0]?.photoId || problem?.photoId || null);
   const samePhoto = !targetPhotoId || state.selectedPhotoId === targetPhotoId;
   const pageScrollY = window.scrollY;
   const detailScrollTop = els.detail.scrollTop;
@@ -2597,12 +2907,13 @@ function renderTopoViewer(area) {
 
   ensureTopoSelection(area);
   const boulder = boulders.find((item) => item.id === state.selectedBoulderId) ?? boulders[0];
-  const photo = boulder.photos.find((item) => item.id === state.selectedPhotoId) ?? boulder.photos[0] ?? null;
   const allProblems = boulder.problems ?? [];
-  const photoProblems = photo
-    ? boulder.problems.filter((problem) => problem.photoId === photo.id)
-    : boulder.problems;
   const selectedProblem = allProblems.find((problem) => problem.id === state.selectedProblemId) ?? null;
+  const photo = displayPhotoForSelection(boulder, selectedProblem);
+  const boulderPhotos = boulder.photos ?? [];
+  const photoProblems = photo
+    ? allProblems.filter((problem) => problemUsesPhoto(problem, photo.id))
+    : allProblems;
   const topoLineProblems = state.showAllTopoLines ? photoProblems : (selectedProblem ? [selectedProblem] : []);
 
   return `
@@ -2618,15 +2929,16 @@ function renderTopoViewer(area) {
       </div>
 
       <div class="topo-workbench">
-        ${photo ? `<div class="topo-media">
-          <div class="topo-photo-frame ${boulder.photos.length > 1 ? "has-photo-rail" : ""}">
-            <div class="topo-stage" id="topoStage"${topoPhotoFrameStyle(photo)}>
+        <div class="topo-media">
+          <div class="topo-photo-frame ${boulderPhotos.length > 1 ? "has-photo-rail" : ""}">
+            ${photo ? `<div class="topo-stage" id="topoStage"${topoPhotoFrameStyle(photo)}>
               <img src="${photoDisplaySrc(photo)}" alt="${t("topo.boulderPhotoAlt", { name: localName(boulder) })}" decoding="async" fetchpriority="high">
               <svg class="topo-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="${t("topo.problemLines")}">
-                ${renderTopoStartAreas(topoLineProblems, state.selectedProblemId)}
-                ${renderTopoLineGroups(topoLineProblems, state.selectedProblemId)}
+                ${renderTopoStartAreas(topoLineProblems, state.selectedProblemId, photo.id)}
+                ${renderTopoLineGroups(topoLineProblems, state.selectedProblemId, photo.id)}
               </svg>
-              <div class="topo-marker-layer" aria-hidden="true">${renderTopoMarkers(topoLineProblems, state.selectedProblemId, allProblems)}</div>
+              <div class="topo-marker-layer" aria-hidden="true">${renderTopoMarkers(topoLineProblems, state.selectedProblemId, allProblems, boulder, photo.id)}</div>
+              ${renderLineContinuation(selectedProblem, photo.id)}
               <div class="topo-stage-controls">
                 <button class="topo-lines-toggle" id="topoLinesToggle" type="button" aria-pressed="${state.showAllTopoLines}">
                   ${state.showAllTopoLines ? t("topo.hideAllLines") : t("topo.showAllLines")}
@@ -2635,28 +2947,29 @@ function renderTopoViewer(area) {
               <button class="topo-expand-toggle" id="topoExpandToggle" type="button" aria-pressed="${state.mobileTopoExpanded}" aria-label="${state.mobileTopoExpanded ? t("topo.exitExpanded") : t("topo.expandPhoto")}">
                 ${state.mobileTopoExpanded ? t("topo.exitExpanded") : t("topo.expandPhoto")}
               </button>
-              ${renderSelectedProblemCaption(selectedProblem)}
-            </div>
-            ${boulder.photos.length > 1 ? `<div class="photo-tabs" aria-label="${t("topo.photo")}">
-              ${boulder.photos.map((item, index) => `
-                <button class="photo-tab ${item.id === photo.id ? "active" : ""}" data-photo-id="${item.id}" title="${localizedField(item, "caption")}">
+              ${renderSelectedProblemCaption(selectedProblem, boulder)}
+            </div>` : renderMissingPhotoPlaceholder()}
+            ${boulderPhotos.length > 1 ? `<div class="photo-tabs" aria-label="${t("topo.photo")}">
+              ${boulderPhotos.map((item, index) => `
+                <button class="photo-tab ${item.id === photo?.id ? "active" : ""} ${selectedProblem && problemLineSegments(selectedProblem).length > 1 && problemUsesPhoto(selectedProblem, item.id) ? "has-line" : ""}" data-photo-id="${item.id}" title="${localizedField(item, "caption")}">
                   <img src="${photoThumbSrc(item)}" alt="" loading="lazy" decoding="async">
                   <span>${index + 1}</span>
                 </button>
               `).join("")}
             </div>` : ""}
           </div>
-          <div class="topo-legend" aria-label="${t("topo.legend")}">
+          ${photo ? `<div class="topo-legend" aria-label="${t("topo.legend")}">
             <span><i class="legend-line"></i> ${t("topo.problemLine")}</span>
             <span><i class="legend-line active"></i> ${t("topo.selectedLine")}</span>
             <span><i class="legend-start"></i> ${t("topo.start")}</span>
             <span><i class="legend-start-area"></i> ${t("topo.startArea")}</span>
             <span><i class="legend-start active">S</i> ${t("topo.splitStart")}</span>
             <span><i class="legend-number">1</i> ${t("topo.line")}</span>
+            <span>${landingSkullSvg()} ${t("topo.dangerousLanding")}</span>
             <span><i class="legend-restricted"></i> ${t("topo.restrictedLegend")}</span>
             <span><i class="legend-restricted-line"></i> ${t("topo.restrictedLineLegend")}</span>
-          </div>
-        </div>` : `<div class="topo-empty">${t("topo.noPhotoShort")}</div>`}
+          </div>` : ""}
+        </div>
 
         <div class="topo-sidebar">
           <div class="problem-list topo-problems">
@@ -2664,9 +2977,9 @@ function renderTopoViewer(area) {
               <button class="problem-row problem-select ${problem.id === state.selectedProblemId ? "active" : ""}" data-problem-id="${problem.id}">
                 <div>
                   <strong>${index + 1}. ${localName(problem)}</strong>
-                  <p class="subtitle">${secondaryName(problem)} · ${styleText(problem.style)}</p>
+                  <p class="subtitle">${secondaryName(problem)} · ${styleText(problem.style)}${problemLineSegments(problem).length > 1 ? ` · ${t("topo.photoCount", { count: problemLineSegments(problem).length })}` : ""}</p>
                 </div>
-                <span class="chip">${gradeDisplay(problem.grade)}</span>
+                <div class="chips">${renderLandingSkull(problem, boulder)}<span class="chip">${gradeDisplay(problem.grade)}</span></div>
               </button>
             `).join("")}
           </div>
@@ -2680,6 +2993,15 @@ function renderTopoViewer(area) {
 }
 
 function bindPhotoTopoEvents() {
+  els.detail.querySelectorAll(".topo-stage > img").forEach((img) => {
+    img.addEventListener("error", () => {
+      const stage = img.closest(".topo-stage");
+      if (!stage || stage.dataset.photoFailed) return;
+      stage.dataset.photoFailed = "true";
+      stage.outerHTML = renderMissingPhotoPlaceholder();
+    });
+  });
+
   els.detail.querySelectorAll(".photo-tab").forEach((button) => {
     button.addEventListener("click", () => {
       const area = state.areas.find((item) => item.id === state.selectedId);
@@ -2687,8 +3009,12 @@ function bindPhotoTopoEvents() {
       if (!area || !panel) return;
 
       state.selectedPhotoId = button.dataset.photoId;
-      state.selectedProblemId = null;
-      state.showAllTopoLines = true;
+      const boulder = area.boulders?.find((item) => item.id === state.selectedBoulderId);
+      const problem = boulder?.problems?.find((item) => item.id === state.selectedProblemId);
+      if (!problem || !problemUsesPhoto(problem, state.selectedPhotoId)) {
+        state.selectedProblemId = null;
+        state.showAllTopoLines = true;
+      }
       panel.innerHTML = renderTopoViewer(area);
       bindPhotoTopoEvents();
     });
@@ -2757,8 +3083,25 @@ function bindPhotoTopoEvents() {
       updateProblemSelectionInPlace(problemId === state.selectedProblemId ? null : problemId);
       return;
     }
-    if (event.target.closest(".topo-selected-caption")) return;
+    if (event.target.closest(".topo-selected-caption, .topo-continue")) return;
     selectNearestProblemFromPhoto(event);
+  });
+
+  bindLineContinuation();
+}
+
+function bindLineContinuation() {
+  els.detail.querySelectorAll("[data-continue-photo]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const area = state.areas.find((item) => item.id === state.selectedId);
+      const panel = els.detail.querySelector(".topo-photo-panel");
+      if (!area || !panel || !button.dataset.continuePhoto) return;
+      state.selectedPhotoId = button.dataset.continuePhoto;
+      panel.innerHTML = renderTopoViewer(area);
+      bindPhotoTopoEvents();
+    });
   });
 }
 
@@ -2770,7 +3113,6 @@ function renderTopoScreen(area) {
       <div class="topo-screen">
         <div class="topo-screen-head">
           <div>
-            <p class="eyebrow">${t("topo.workspace")}</p>
             <h2>${areaName(area)}</h2>
             <p class="subtitle">${t("topo.noBoulderData")}</p>
           </div>
@@ -2778,7 +3120,10 @@ function renderTopoScreen(area) {
             <button class="secondary-action" id="browseBack">${t("action.areaSearch")}</button>
           </div>
         </div>
-        <div class="detail-empty">${t("topo.addBoulders")}</div>
+        <div class="detail-empty">
+          <p>${t("topo.addBoulders")}</p>
+          ${githubContributeLink(t("topo.contributePhotoCta"))}
+        </div>
       </div>
     `;
   }
@@ -2790,19 +3135,20 @@ function renderTopoScreen(area) {
   const visibleBoulders = boulders.filter((boulder) => visibleBoulderIds.has(boulder.id));
   const selectedBoulder = boulders.find((boulder) => boulder.id === state.selectedBoulderId) ?? visibleBoulders[0] ?? boulders[0];
   const selectedPhoto = selectedBoulder?.photos.find((photo) => photo.id === state.selectedPhotoId) ?? selectedBoulder?.photos[0] ?? null;
-  const mapExpanded = isMobileViewport() ? state.mobileTopoMapOpen : !state.topoMapCollapsed;
+  const showBoulderMap = areaHasBoulderMap(area);
+  const mapExpanded = showBoulderMap && (isMobileViewport() ? state.mobileTopoMapOpen : !state.topoMapCollapsed);
 
   return `
     <div class="topo-screen ${state.mobileTopoExpanded ? "topo-expanded" : ""}">
       <div class="topo-screen-head">
         <div>
-          <p class="eyebrow">${t("topo.workspace")}</p>
           <h2>${areaName(area)}</h2>
           <p class="subtitle">${t("topo.matching", { problems: visibleProblems.length, boulders: visibleBoulders.length })}</p>
         </div>
         <div class="topo-head-actions">
           <button class="secondary-action" id="browseBack">${t("action.areaSearch")}</button>
-          <button class="secondary-action mobile-topo-map-toggle" id="topoMapToggle" type="button" aria-expanded="${mapExpanded}">${isMobileViewport() ? (state.mobileTopoMapOpen ? t("topo.hideMap") : t("topo.showMap")) : (state.topoMapCollapsed ? t("topo.showMap") : t("topo.hideMap"))}</button>
+          ${showBoulderMap ? `<button class="secondary-action mobile-topo-map-toggle" id="topoMapToggle" type="button" aria-expanded="${mapExpanded}">${isMobileViewport() ? (state.mobileTopoMapOpen ? t("topo.hideMap") : t("topo.showMap")) : (state.topoMapCollapsed ? t("topo.showMap") : t("topo.hideMap"))}</button>` : ""}
+          ${areaCanExportPdf(area) ? `<button class="secondary-action" id="exportPdfButton" type="button" aria-haspopup="dialog" aria-expanded="false">${t("action.exportPdf")}</button>` : ""}
           ${selectedBoulder ? `<a class="topo-editor-action" href="${sitePath(`editor.html?area=${encodeURIComponent(area.id)}&boulder=${encodeURIComponent(selectedBoulder.id)}${selectedPhoto ? `&photo=${encodeURIComponent(selectedPhoto.id)}` : ""}`)}" aria-label="${t("topo.openEditor")}" title="${t("topo.openEditor")}">✎</a>` : ""}
         </div>
       </div>
@@ -2828,8 +3174,8 @@ function renderTopoScreen(area) {
         ${(state.selectedGrade || state.selectedBoulderStyle !== "all" || state.problemSearch || state.topoProblemSort !== "guide") ? `<button class="secondary-action" id="clearTopoFilters">${t("action.clear")}</button>` : ""}
       </div>
 
-      <div class="topo-layout ${state.mobileTopoMapOpen ? "mobile-map-open" : ""} ${state.topoMapCollapsed ? "map-collapsed" : ""}">
-        <aside class="topo-map-panel">
+      <div class="topo-layout ${showBoulderMap ? "" : "no-boulder-map"} ${showBoulderMap && state.mobileTopoMapOpen ? "mobile-map-open" : ""} ${showBoulderMap && state.topoMapCollapsed ? "map-collapsed" : ""}">
+        ${showBoulderMap ? `<aside class="topo-map-panel">
           <button class="topo-panel-head topo-map-head topo-map-collapse-toggle" type="button" aria-expanded="${mapExpanded}">
             <p class="eyebrow">${t("topo.boulderMap")}</p>
             <span class="topo-map-head-meta">
@@ -2838,7 +3184,7 @@ function renderTopoScreen(area) {
             </span>
           </button>
           ${renderLocalMap(area, boulders, selectedBoulder, visibleBoulderIds, "topo-local-map")}
-        </aside>
+        </aside>` : ""}
 
         <aside class="topo-problem-panel">
           <div class="topo-panel-head">
@@ -2850,9 +3196,10 @@ function renderTopoScreen(area) {
               <button class="boulder-row problem-index-row ${problem.id === state.selectedProblemId ? "active" : ""}" data-search-text="${[problem.nameJa, problem.nameEn, gradeSearchText(problem.grade), problem.style, problem.boulderNameJa, problem.boulderNameEn].join(" ").toLowerCase()}" data-boulder-id="${problem.boulderId}" data-problem-id="${problem.id}">
                 <div>
                   <strong>${localName(problem)}</strong>
-                  <p class="subtitle">${secondaryName(problem)} · ${localName({ nameJa: problem.boulderNameJa, nameEn: problem.boulderNameEn })} · ${styleText(problem.style)}</p>
+                  <p class="subtitle">${problemMetaLine(problem)}</p>
                 </div>
                 <div class="chips">
+                  ${renderLandingSkull(problem)}
                   <span class="chip">${gradeDisplay(problem.grade)}</span>
                 </div>
               </button>
@@ -2909,12 +3256,13 @@ function renderDetail() {
       <div class="topo-head-actions">
         ${areaHasAttractions(area) ? `<button class="secondary-action" id="openAttractions" type="button">${t("action.aroundArea")}</button>` : ""}
         ${area.problemsPublished !== false && (area.boulders ?? []).length > 0 ? `<button class="secondary-action" id="openTopo">${t("action.openTopo")}</button>` : ""}
+        ${areaCanExportPdf(area) ? `<button class="secondary-action" id="exportPdfButton" type="button" aria-haspopup="dialog" aria-expanded="false">${t("action.exportPdf")}</button>` : ""}
       </div>
     </div>
     <div class="area-facts">
       ${area.accessStatus && area.accessStatus !== "open" ? `<div class="fact-card"><span>${t("detail.status")}</span><strong>${accessLabel(area.accessStatus)}</strong></div>` : ""}
       <div class="fact-card"><span>${t("detail.problems")}</span><strong>${area.problemsPublished === false ? t("detail.problemsNotPublished") : area.problemCount}</strong></div>
-      <div class="fact-card"><span>${t("detail.approach")}</span><strong>${approachText(area)}</strong></div>
+      ${Number.isFinite(area.approachMinutes) ? `<div class="fact-card"><span>${t("detail.approach")}</span><strong>${approachText(area)}</strong></div>` : ""}
       ${area.coordinates
         ? `<a class="fact-card gps-card" href="${coordinatesLink(area.coordinates)}" target="_blank" rel="noreferrer"><span>${t("detail.gps")}</span><strong>${coordinatesText(area.coordinates)}</strong></a>`
         : `<div class="fact-card gps-card"><span>${t("detail.gps")}</span><strong>${coordinatesText(area.coordinates)}</strong></div>`}
@@ -2941,6 +3289,7 @@ function renderDetail() {
         ${accessBadgeHtml(area.accessStatus)}
       </div>
       <p class="access-note">${localizedField(area, "accessNote")}</p>
+      ${renderAreaReferences(area)}
       ${renderBoulderAccessNotes(area)}
       <div class="rule-list">${renderRuleChips(area)}</div>
     </section>
@@ -2989,9 +3338,9 @@ function renderDetail() {
           <button class="problem-row representative-problem ${hidden ? "is-filtered" : ""}" data-search-text="${searchText}" data-boulder-id="${problem.boulderId}" data-problem-id="${problem.id}" ${hidden ? "hidden" : ""}>
             <div>
               <strong>${localName(problem)}</strong>
-              <p class="subtitle">${secondaryName(problem)} · ${localName({ nameJa: problem.boulderNameJa, nameEn: problem.boulderNameEn })} · ${styleText(problem.style)}</p>
+              <p class="subtitle">${problemMetaLine(problem)}</p>
             </div>
-            <span class="chip">${gradeDisplay(problem.grade)}</span>
+            <div class="chips">${renderLandingSkull(problem)}<span class="chip">${gradeDisplay(problem.grade)}</span></div>
           </button>
         `}).join("") || `<div class="topo-empty small">${t("detail.noProblemsLoaded")}</div>`}
         <div class="topo-empty small area-problem-empty" ${visibleOverviewCount > 0 || selectedGradeProblems.length === 0 ? "hidden" : ""}>${t("detail.noProblemsMatch")}</div>
@@ -3001,7 +3350,7 @@ function renderDetail() {
     <div class="detail-section">
       <h3>${t("detail.contribution")}</h3>
       <p class="summary">${t(area.problemsPublished === false ? "detail.contributionInfoSummary" : "detail.contributionSummary", { date: area.updated })}</p>
-      <a class="contribute" href="https://github.com/mlioo/opentopo" target="_blank" rel="noopener noreferrer">${t("detail.improveArea")}</a>
+      ${githubContributeLink(t("detail.improveArea"))}
     </div>
   `;
 
@@ -3137,6 +3486,14 @@ function bindTopoEvents() {
     });
   });
 
+  els.detail.querySelector("#exportPdfButton")?.addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    if (button.dataset.exporting === "true" || pdfExporting) return;
+    const area = state.areas.find((item) => item.id === state.selectedId);
+    if (!area || typeof exportAreaPdf !== "function") return;
+    openPdfExportMenu(area, button);
+  });
+
   els.detail.querySelector("#openTopo")?.addEventListener("click", () => {
     state.areaFocused = true;
     state.areaView = "topo";
@@ -3198,8 +3555,189 @@ function bindTopoEvents() {
 }
 
 function render() {
+  if (pdfLocale) {
+    pdfUiRefreshQueued = true;
+    return;
+  }
+  closePdfExportMenu();
   renderResults();
   syncGradeScaleControls();
+}
+
+let pdfExportMenu = null;
+let pdfExportMenuCleanup = null;
+let pdfExporting = false;
+
+function closePdfExportMenu() {
+  pdfExportMenu?.remove();
+  pdfExportMenu = null;
+  pdfExportMenuCleanup?.();
+  pdfExportMenuCleanup = null;
+  document.querySelector("#exportPdfButton")?.setAttribute("aria-expanded", "false");
+}
+
+function placePdfExportMenu(menu, button) {
+  const rect = button.getBoundingClientRect();
+  const width = menu.offsetWidth;
+  const height = menu.offsetHeight;
+  const left = Math.min(Math.max(8, rect.right - width), window.innerWidth - width - 8);
+  let top = rect.bottom + 6;
+  if (top + height > window.innerHeight - 8) top = Math.max(8, rect.top - height - 6);
+  menu.style.top = `${top}px`;
+  menu.style.left = `${left}px`;
+}
+
+function pdfExportSettings() {
+  return {
+    layout: ["1", "2", "4"].includes(state.pdfLayout) ? state.pdfLayout : "1",
+    language: state.pdfLanguage || state.language,
+    gradeScale: state.pdfGradeScale || state.gradeScale,
+    includeInfo: state.pdfIncludeInfo !== false,
+    includeMap: state.pdfIncludeMap !== false,
+    includeIndex: state.pdfIncludeIndex !== false
+  };
+}
+
+function pressPdfChoices(menu, selector, value) {
+  menu.querySelectorAll(selector).forEach((item) => {
+    item.setAttribute("aria-pressed", String(item.dataset.value === value));
+  });
+}
+
+function openPdfExportMenu(area, button) {
+  if (pdfExportMenu) {
+    closePdfExportMenu();
+    return;
+  }
+  const settings = pdfExportSettings();
+  const menu = document.createElement("div");
+  menu.className = "pdf-export-menu";
+  menu.setAttribute("role", "dialog");
+  menu.setAttribute("aria-label", t("pdf.options"));
+  const choice = (group, value, label, pressed) => `
+    <button type="button" class="pdf-choice" data-group="${group}" data-value="${value}" aria-pressed="${pressed ? "true" : "false"}">${label}</button>
+  `;
+  menu.innerHTML = `
+    <p>${t("settings.language")}</p>
+    <div class="pdf-export-switch" role="group" aria-label="${t("settings.language")}">
+      ${choice("language", "en", "EN", settings.language === "en")}
+      ${choice("language", "ja", "日本語", settings.language === "ja")}
+    </div>
+    <p>${t("filters.gradeScale")}</p>
+    <div class="pdf-export-switch pdf-export-switch-3" role="group" aria-label="${t("filters.gradeScale")}">
+      ${["jp", "v", "font"].map((scale) => choice("grade", scale, t(`grade.${scale}`), settings.gradeScale === scale)).join("")}
+    </div>
+    <p>${t("pdf.layout")}</p>
+    <div class="pdf-export-switch pdf-export-switch-3" role="group" aria-label="${t("pdf.layout")}">
+      ${["1", "2", "4"].map((value) => choice("layout", value, value, settings.layout === value)).join("")}
+    </div>
+    <p class="pdf-export-hint" data-layout-hint>${t(`pdf.layout${settings.layout}Detail`)}</p>
+    <p>${t("pdf.include")}</p>
+    <label class="pdf-export-check"><input type="checkbox" data-include="info" ${settings.includeInfo ? "checked" : ""}><span>${t("pdf.includeInfo")}</span></label>
+    <label class="pdf-export-check"><input type="checkbox" data-include="map" ${settings.includeMap ? "checked" : ""}><span>${t("pdf.includeMap")}</span></label>
+    <label class="pdf-export-check"><input type="checkbox" data-include="index" ${settings.includeIndex ? "checked" : ""}><span>${t("pdf.includeIndex")}</span></label>
+    <button type="button" class="pdf-export-submit">${t("action.exportPdf")}</button>
+  `;
+  document.body.appendChild(menu);
+  pdfExportMenu = menu;
+  button.setAttribute("aria-expanded", "true");
+  placePdfExportMenu(menu, button);
+  menu.querySelector(".pdf-export-submit")?.focus();
+
+  const onPointerDown = (event) => {
+    if (menu.contains(event.target) || button.contains(event.target)) return;
+    closePdfExportMenu();
+  };
+  const onKeyDown = (event) => {
+    if (event.key === "Escape") {
+      closePdfExportMenu();
+      button.focus();
+    }
+  };
+  const onReflow = () => {
+    if (!button.isConnected) {
+      closePdfExportMenu();
+      return;
+    }
+    placePdfExportMenu(menu, button);
+  };
+  document.addEventListener("pointerdown", onPointerDown, true);
+  document.addEventListener("keydown", onKeyDown);
+  window.addEventListener("resize", onReflow);
+  window.addEventListener("scroll", onReflow, true);
+  pdfExportMenuCleanup = () => {
+    document.removeEventListener("pointerdown", onPointerDown, true);
+    document.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("resize", onReflow);
+    window.removeEventListener("scroll", onReflow, true);
+  };
+
+  menu.querySelectorAll("[data-group='language']").forEach((option) => {
+    option.addEventListener("click", () => {
+      const language = option.dataset.value;
+      if (language !== "en" && language !== "ja") return;
+      state.pdfLanguage = language;
+      localStorage.setItem("opentopo-pdf-language", language);
+      pressPdfChoices(menu, "[data-group='language']", language);
+    });
+  });
+  menu.querySelectorAll("[data-group='grade']").forEach((option) => {
+    option.addEventListener("click", () => {
+      const scale = option.dataset.value;
+      if (!["jp", "v", "font"].includes(scale)) return;
+      state.pdfGradeScale = scale;
+      localStorage.setItem("opentopo-pdf-grade-scale", scale);
+      pressPdfChoices(menu, "[data-group='grade']", scale);
+    });
+  });
+  menu.querySelectorAll("[data-group='layout']").forEach((option) => {
+    option.addEventListener("click", () => {
+      const layout = option.dataset.value;
+      if (!["1", "2", "4"].includes(layout)) return;
+      state.pdfLayout = layout;
+      localStorage.setItem("opentopo-pdf-layout", layout);
+      pressPdfChoices(menu, "[data-group='layout']", layout);
+      const hint = menu.querySelector("[data-layout-hint]");
+      if (hint) hint.textContent = t(`pdf.layout${layout}Detail`);
+    });
+  });
+  menu.querySelectorAll("[data-include]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const include = input.dataset.include;
+      const fields = { info: "pdfIncludeInfo", map: "pdfIncludeMap", index: "pdfIncludeIndex" };
+      const keys = { info: "opentopo-pdf-include-info", map: "opentopo-pdf-include-map", index: "opentopo-pdf-include-index" };
+      if (!fields[include]) return;
+      state[fields[include]] = input.checked;
+      localStorage.setItem(keys[include], String(input.checked));
+    });
+  });
+  menu.querySelector(".pdf-export-submit")?.addEventListener("click", () => {
+    closePdfExportMenu();
+    runPdfExport(area, button, pdfExportSettings());
+  });
+}
+
+async function runPdfExport(area, button, options) {
+  if (pdfExporting || !button.isConnected || button.dataset.exporting === "true") return;
+  pdfExporting = true;
+  button.dataset.exporting = "true";
+  button.disabled = true;
+  button.textContent = t("action.exportingPdf");
+  try {
+    await exportAreaPdf(area, options);
+    if (button.isConnected) button.textContent = t("action.exportPdf");
+  } catch (error) {
+    console.error(error);
+    if (button.isConnected) button.textContent = t("pdf.failed");
+    await new Promise((resolve) => setTimeout(resolve, 1800));
+    if (button.isConnected) button.textContent = t("action.exportPdf");
+  } finally {
+    pdfExporting = false;
+    if (button.isConnected) {
+      button.disabled = false;
+      button.dataset.exporting = "false";
+    }
+  }
 }
 
 function openMobileFilters() {
@@ -3226,7 +3764,7 @@ function enterDiscoveryMode(mode) {
 }
 
 function bindEvents() {
-  [els.search, els.train, els.toilets, els.sort, ...els.access, ...els.approach, ...els.rock, ...els.style, ...els.parking].forEach((input) => {
+  [els.search, els.train, els.toilets, els.sort, els.approach, els.parking, ...els.rock, ...els.style].forEach((input) => {
     input.addEventListener("input", () => {
       state.areaMapView = null;
       render();
@@ -3260,43 +3798,16 @@ function bindEvents() {
     enterDiscoveryMode("map");
   });
 
-  [els.langEn, els.langJa].forEach((button) => {
-    button.addEventListener("click", () => {
-      const nextLanguage = button.dataset.lang;
-      if (!nextLanguage || nextLanguage === state.language) return;
-      state.language = nextLanguage;
-      localStorage.setItem("opentopo-language", state.language);
-      updateStaticTranslations();
-      render();
-    });
+  els.languageToggle?.addEventListener("click", () => {
+    state.language = state.language === "ja" ? "en" : "ja";
+    localStorage.setItem("opentopo-language", state.language);
+    updateStaticTranslations();
+    render();
   });
 
-  els.settingsToggle?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    setSettingsOpen(!state.settingsOpen);
-  });
-
-  els.settingsMenu?.addEventListener("click", (event) => {
-    event.stopPropagation();
-  });
-
-  [els.themeLight, els.themeDark].forEach((button) => {
-    button?.addEventListener("click", () => {
-      const nextTheme = button.dataset.theme;
-      if (!nextTheme || nextTheme === state.theme) return;
-      state.theme = nextTheme;
-      applyTheme();
-    });
-  });
-
-  els.disclaimerDetails?.addEventListener("toggle", () => {
-    if (els.disclaimerDetails.open) setSettingsOpen(false);
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!state.settingsOpen) return;
-    if (els.siteSettings?.contains(event.target)) return;
-    setSettingsOpen(false);
+  els.themeToggle?.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
   });
 
   els.mobileFiltersToggle.addEventListener("click", openMobileFilters);
@@ -3306,10 +3817,6 @@ function bindEvents() {
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    if (state.settingsOpen) {
-      setSettingsOpen(false);
-      return;
-    }
     if (!state.mobileFiltersOpen) return;
     closeMobileFilters();
   });
@@ -3364,6 +3871,8 @@ async function loadAreas() {
 }
 
 async function init() {
+  syncLanguageToggle();
+  applyTheme();
   state.areas = await loadAreas();
   const areaId = requestedAreaId();
   if (areaId && state.areas.some((area) => area.id === areaId)) {

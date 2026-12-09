@@ -1,0 +1,76 @@
+{
+  "id": "madakana-bashi",
+  "guideLetter": "N",
+  "nameJa": "まだかな橋",
+  "nameEn": "まだかな橋",
+  "map": {
+    "x": 68.8,
+    "y": 69.3
+  },
+  "coordinates": {
+    "lat": 36.38083,
+    "lng": 140.270004
+  },
+  "photos": [
+    {
+      "id": "madakana-bashi-img-2276",
+      "src": "boulders/madakana-bashi/madakana-bashi-img-2276.jpg",
+      "caption": "IMG_2276",
+      "width": 1200,
+      "height": 900
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-new-boulder-1",
+      "nameJa": "まだかな橋",
+      "nameEn": "New Problem",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "madakana-bashi-img-2276",
+      "line": [
+        [
+          66.6,
+          51.6
+        ],
+        [
+          28.8,
+          37.2
+        ],
+        [
+          17.5,
+          18.4
+        ]
+      ],
+      "startHolds": [
+        [
+          66.6,
+          51.6
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            61.5,
+            44.2
+          ],
+          [
+            48.2,
+            30.6
+          ],
+          [
+            36,
+            17.1
+          ],
+          [
+            20.5,
+            16.8
+          ]
+        ]
+      ],
+      "restrictionNote": "The lip after the start is off bounds until the far left arete"
+    }
+  ]
+}

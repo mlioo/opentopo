@@ -1,0 +1,58 @@
+{
+  "id": "chigobutai-yamiagari",
+  "nameJa": "闇上がり",
+  "nameEn": "Yamiagari",
+  "guideLetter": "B",
+  "photos": [
+    {
+      "id": "chigobutai-yamiagari",
+      "src": "boulders/yamiagari/yamiagari.jpg",
+      "caption": "Yamiagari",
+      "captionEn": "Yamiagari",
+      "captionJa": "闇上がり",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "chigobutai-yamiagari-2",
+      "src": "boulders/yamiagari/yamiagari-2.jpg",
+      "caption": "Yamiagari, second angle",
+      "captionEn": "Yamiagari, second angle",
+      "captionJa": "闇上がり、別アングル",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "chigobutai-yamiagari-sd",
+      "nameJa": "闇上がりSD",
+      "nameEn": "Yamiagari SD",
+      "grade": "1段",
+      "gradeRaw": "初段",
+      "style": "sit start",
+      "landing": "unknown",
+      "photoId": "chigobutai-yamiagari",
+      "line": [
+        [
+          55.9,
+          68.7
+        ],
+        [
+          68.5,
+          34.1
+        ],
+        [
+          58.4,
+          18
+        ]
+      ],
+      "startHolds": [
+        [
+          55.9,
+          68.7
+        ]
+      ]
+    }
+  ]
+}

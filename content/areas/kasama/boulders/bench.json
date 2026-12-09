@@ -2,45 +2,269 @@
   "id": "bench",
   "nameJa": "ベンチ周辺",
   "nameEn": "Bench Area",
+  "guideLetter": "A",
+  "coordinates": {
+    "lat": 36.382112,
+    "lng": 140.268095
+  },
   "map": {
-    "x": 62,
-    "y": 8
+    "x": 48.9,
+    "y": 52.5
   },
   "photos": [
     {
-      "id": "bench-1",
-      "src": "boulders/bench/bench-1.jpg",
-      "caption": "Bench photo 1.",
-      "width": 900,
-      "height": 1200,
-      "captionEn": "Bench photo 1.",
-      "captionJa": "ベンチの写真1。"
+      "id": "bench-img-2235",
+      "src": "boulders/bench/bench-img-2235.jpg",
+      "caption": "IMG_2235",
+      "width": 1200,
+      "height": 900
     },
     {
-      "id": "bench-2",
-      "src": "boulders/bench/bench-2.jpg",
-      "caption": "Bench photo 2.",
+      "id": "bench-img-2234",
+      "src": "boulders/bench/bench-img-2234.jpg",
+      "caption": "IMG_2234",
       "width": 1200,
-      "height": 675,
-      "captionEn": "Bench photo 2.",
-      "captionJa": "ベンチの写真2。"
+      "height": 900
     }
   ],
   "problems": [
     {
       "id": "kasama-001-sd",
       "guideNumber": 1,
-      "nameJa": "SD",
-      "nameEn": "SD",
+      "nameJa": "ベンチSD",
+      "nameEn": "Bench Sit",
       "grade": "2級",
       "style": "sit start",
       "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "ベンチ周辺"
+      "line": [
+        [
+          58,
+          63.3
+        ],
+        [
+          54.9,
+          10.4
+        ]
+      ],
+      "sourceBoulder": "ベンチ周辺",
+      "photoId": "bench-img-2235",
+      "startHolds": [
+        [
+          50.4,
+          59.3,
+          4.9
+        ],
+        [
+          65.7,
+          67.3,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": []
+    },
+    {
+      "id": "new-bench-area-2",
+      "nameJa": "ストロングモスキートス",
+      "nameEn": "Strong Mosquito ",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "bench-img-2235",
+      "line": [
+        [
+          58,
+          62.6
+        ],
+        [
+          36.8,
+          64.9
+        ]
+      ],
+      "startHolds": [
+        [
+          49.7,
+          58.9,
+          4
+        ],
+        [
+          66.3,
+          66.3,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "segments": [
+        {
+          "photoId": "bench-img-2235",
+          "line": [
+            [
+              58,
+              62.6
+            ],
+            [
+              36.8,
+              64.9
+            ]
+          ]
+        },
+        {
+          "photoId": "bench-img-2234",
+          "line": [
+            [
+              74,
+              54.1
+            ],
+            [
+              68,
+              53
+            ],
+            [
+              66.8,
+              41.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-bench-area-3",
+      "nameJa": "テントットSD",
+      "nameEn": "Tentoto",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "bench-img-2234",
+      "line": [
+        [
+          48.5,
+          49.9
+        ],
+        [
+          48.3,
+          34.5
+        ]
+      ],
+      "startHolds": [
+        [
+          42.1,
+          50.6
+        ],
+        [
+          54.9,
+          49.2
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-bench-area-4",
+      "nameJa": "沖野ハンドトラバース",
+      "nameEn": "Hang traverse",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "bench-img-2234",
+      "line": [
+        [
+          29.4,
+          53.2
+        ],
+        [
+          22.7,
+          53.7
+        ],
+        [
+          19.9,
+          50.9
+        ],
+        [
+          20.5,
+          44.2
+        ],
+        [
+          24.1,
+          40.9
+        ]
+      ],
+      "startHolds": [
+        [
+          29.4,
+          53.2,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-bench-area-5",
+      "nameJa": "今日登れたのはこれだけです",
+      "nameEn": "This is all I climbed today",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "bench-img-2235",
+      "line": [
+        [
+          75.2,
+          51.2
+        ],
+        [
+          67.6,
+          48.3
+        ],
+        [
+          66.2,
+          39.1
+        ]
+      ],
+      "startHolds": [
+        [
+          82,
+          52.2
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "segments": [
+        {
+          "photoId": "bench-img-2235",
+          "line": [
+            [
+              82,
+              52.2
+            ],
+            [
+              37.4,
+              50.3
+            ]
+          ]
+        },
+        {
+          "photoId": "bench-img-2234",
+          "line": [
+            [
+              75.2,
+              51.2
+            ],
+            [
+              67.6,
+              48.3
+            ],
+            [
+              66.2,
+              39.1
+            ]
+          ]
+        }
+      ]
     }
-  ],
-  "coordinates": {
-    "lat": 36.38266,
-    "lng": 140.2684527
-  }
+  ]
 }

@@ -2,19 +2,22 @@
   "id": "boss-iwa",
   "nameJa": "ボス岩",
   "nameEn": "Boss Iwa",
+  "guideLetter": "K",
+  "coordinates": {
+    "lat": 36.381231,
+    "lng": 140.267569
+  },
   "map": {
-    "x": 10,
-    "y": 20
+    "x": 43.4,
+    "y": 64.1
   },
   "photos": [
     {
-      "id": "boss-iwa-1",
-      "src": "boulders/boss-iwa/boss-iwa-1.jpg",
-      "caption": "Boss Iwa photo 1.",
-      "width": 768,
-      "height": 1024,
-      "captionEn": "Boss Iwa photo 1.",
-      "captionJa": "ボス岩の写真1。"
+      "id": "boss-iwa-img-2261",
+      "src": "boulders/boss-iwa/boss-iwa-img-2261.jpg",
+      "caption": "IMG_2261",
+      "width": 900,
+      "height": 1200
     }
   ],
   "problems": [
@@ -28,7 +31,11 @@
       "style": "unknown",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ボス岩"
+      "sourceBoulder": "ボス岩",
+      "photoId": "",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": []
     },
     {
       "id": "kasama-052-the-big-boss",
@@ -37,14 +44,29 @@
       "nameEn": "The Big Boss",
       "grade": "1段",
       "gradeRaw": "初段",
-      "style": "boulder",
+      "style": "slab, power, technical",
       "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "ボス岩"
+      "line": [
+        [
+          60,
+          67.9
+        ],
+        [
+          65.4,
+          35.2
+        ],
+        [
+          48.8,
+          4.3
+        ]
+      ],
+      "sourceBoulder": "ボス岩",
+      "photoId": "boss-iwa-img-2261",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "dangerousLanding": true
     }
-  ],
-  "coordinates": {
-    "lat": 36.3825571,
-    "lng": 140.2678116
-  }
+  ]
 }

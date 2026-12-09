@@ -2,9 +2,14 @@
   "id": "way-of-gill",
   "nameJa": "石倉岩 / ギル岩",
   "nameEn": "Ishikura / Gill Rocks",
+  "guideLetter": "B",
+  "coordinates": {
+    "lat": 36.382043,
+    "lng": 140.268427
+  },
   "map": {
-    "x": 52,
-    "y": 18
+    "x": 52.4,
+    "y": 53.4
   },
   "photos": [
     {
@@ -209,9 +214,5 @@
       ],
       "restrictionNote": ""
     }
-  ],
-  "coordinates": {
-    "lat": 36.3825743,
-    "lng": 140.2683295
-  }
+  ]
 }

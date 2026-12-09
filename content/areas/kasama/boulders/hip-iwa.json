@@ -2,11 +2,23 @@
   "id": "hip-iwa",
   "nameJa": "ヒップ岩",
   "nameEn": "Hip Iwa",
+  "guideLetter": "E",
+  "coordinates": {
+    "lat": 36.381283,
+    "lng": 140.269071
+  },
   "map": {
-    "x": 51,
-    "y": 73
+    "x": 59.1,
+    "y": 63.4
   },
   "photos": [
+    {
+      "id": "hip-iwa-img-2269",
+      "src": "boulders/hip-iwa/hip-iwa-img-2269.jpg",
+      "caption": "IMG_2269",
+      "width": 900,
+      "height": 1200
+    },
     {
       "id": "hip-iwa-2",
       "src": "boulders/hip-iwa/hip-iwa-2.jpg",
@@ -26,8 +38,26 @@
       "grade": "7級",
       "style": "slab",
       "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "line": [
+        [
+          44.4,
+          81.3
+        ],
+        [
+          84.6,
+          45.3
+        ],
+        [
+          83.6,
+          8.5
+        ]
+      ],
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     },
     {
       "id": "kasama-036-aero-dancer",
@@ -37,8 +67,30 @@
       "grade": "4級",
       "style": "slab",
       "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "line": [
+        [
+          22.6,
+          87.9
+        ],
+        [
+          15.5,
+          51.4
+        ],
+        [
+          10.5,
+          38.8
+        ],
+        [
+          14.8,
+          26.4
+        ]
+      ],
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     },
     {
       "id": "kasama-037-fist-crack",
@@ -49,7 +101,8 @@
       "style": "crack",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2"
     },
     {
       "id": "kasama-038-under-traverse",
@@ -60,7 +113,8 @@
       "style": "traverse",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2"
     },
     {
       "id": "kasama-039-slab",
@@ -71,7 +125,8 @@
       "style": "slab",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2"
     },
     {
       "id": "kasama-040-face-man",
@@ -82,7 +137,8 @@
       "style": "face",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2"
     },
     {
       "id": "kasama-041-black-dis-man",
@@ -93,7 +149,8 @@
       "style": "boulder",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2"
     },
     {
       "id": "kasama-042-foot-traverse",
@@ -105,7 +162,8 @@
       "style": "traverse",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2"
     },
     {
       "id": "kasama-043-slab",
@@ -117,11 +175,109 @@
       "style": "slab",
       "landing": "unknown",
       "line": [],
-      "sourceBoulder": "ヒップ岩"
+      "sourceBoulder": "ヒップ岩",
+      "photoId": "hip-iwa-2"
+    },
+    {
+      "id": "new-hip-iwa-10",
+      "nameJa": "モラン",
+      "nameEn": "Moran",
+      "grade": "1段+",
+      "style": "",
+      "landing": "",
+      "photoId": "hip-iwa-img-2269",
+      "line": [
+        [
+          38.3,
+          54.9
+        ],
+        [
+          31,
+          41
+        ],
+        [
+          24,
+          38.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "Do not use the crack ",
+      "dangerousLanding": true
+    },
+    {
+      "id": "new-hip-iwa-11",
+      "nameJa": "色",
+      "nameEn": "Shiki",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "hip-iwa-img-2269",
+      "line": [
+        [
+          38.5,
+          55.2
+        ],
+        [
+          17.4,
+          43.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-hip-iwa-12",
+      "nameJa": "直登スラブ",
+      "nameEn": "Straight slab",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "hip-iwa-2",
+      "line": [
+        [
+          22.4,
+          87.5
+        ],
+        [
+          52.3,
+          53.9
+        ],
+        [
+          58.7,
+          12.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            68.5,
+            57.8
+          ],
+          [
+            63.6,
+            44.7
+          ],
+          [
+            67.9,
+            23.6
+          ],
+          [
+            72.3,
+            14.8
+          ],
+          [
+            80.5,
+            7.3
+          ]
+        ]
+      ],
+      "restrictionNote": "Do not use the crack "
     }
-  ],
-  "coordinates": {
-    "lat": 36.3821029,
-    "lng": 140.2683171
-  }
+  ]
 }

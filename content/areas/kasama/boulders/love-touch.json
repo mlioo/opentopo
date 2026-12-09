@@ -2,9 +2,14 @@
   "id": "love-touch",
   "nameJa": "ラブ岩",
   "nameEn": "Love Rock",
+  "guideLetter": "C",
+  "coordinates": {
+    "lat": 36.381896,
+    "lng": 140.268492
+  },
   "map": {
-    "x": 49,
-    "y": 34
+    "x": 53,
+    "y": 55.3
   },
   "photos": [
     {
@@ -108,10 +113,111 @@
         ]
       ],
       "restrictionNote": ""
+    },
+    {
+      "id": "new-love-rock-3",
+      "nameJa": "カンテ",
+      "nameEn": "Arete",
+      "grade": "5級",
+      "style": "",
+      "landing": "",
+      "photoId": "love-touch-2",
+      "line": [
+        [
+          33.3,
+          63.8
+        ],
+        [
+          32.2,
+          45.1
+        ],
+        [
+          47.3,
+          25.5
+        ],
+        [
+          63.8,
+          13.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-love-rock-4",
+      "nameJa": "グリコ",
+      "nameEn": "グリコ",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "love-touch-2",
+      "line": [
+        [
+          68.8,
+          64.3
+        ],
+        [
+          79.3,
+          32.5
+        ],
+        [
+          76.2,
+          13.8
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-love-rock-5",
+      "nameJa": "ラブイズオーヴァー",
+      "nameEn": "Love is over",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "love-touch-3",
+      "line": [
+        [
+          47.5,
+          47.3
+        ],
+        [
+          44.5,
+          38.6
+        ],
+        [
+          53.3,
+          22.6
+        ]
+      ],
+      "startHolds": [
+        [
+          47.5,
+          47.3
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            60.5,
+            46.7
+          ],
+          [
+            59.3,
+            32.1
+          ],
+          [
+            59.1,
+            20.2
+          ]
+        ]
+      ],
+      "restrictionNote": "arete is off"
     }
-  ],
-  "coordinates": {
-    "lat": 36.3824371,
-    "lng": 140.2682925
-  }
+  ]
 }

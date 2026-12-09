@@ -1,8 +1,17 @@
 {
   "id": "pinch-overhang",
   "guideNumber": 34,
-  "nameJa": "フィット岩",
-  "nameEn": "Fit Iwa / Pinch Overhang",
+  "nameJa": "ピンチ岩",
+  "nameEn": "Pinch Iwa / Pinch Overhang",
+  "guideLetter": "D",
+  "coordinates": {
+    "lat": 35.80049,
+    "lng": 139.184069
+  },
+  "map": {
+    "x": 52.8,
+    "y": 65.9
+  },
   "photos": [
     {
       "id": "pinch-overhang-main",

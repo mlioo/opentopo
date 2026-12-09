@@ -2,6 +2,15 @@
   "id": "rocky-boulder",
   "nameJa": "ロッキーボルダー",
   "nameEn": "Rocky Boulder",
+  "guideLetter": "E",
+  "coordinates": {
+    "lat": 35.80424,
+    "lng": 139.19152
+  },
+  "map": {
+    "x": 100,
+    "y": 16.6
+  },
   "photos": [
     {
       "id": "rocky-boulder-1",

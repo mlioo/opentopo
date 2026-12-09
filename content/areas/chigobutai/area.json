@@ -1,0 +1,55 @@
+{
+  "id": "chigobutai",
+  "nameJa": "稚児舞台ボルダー",
+  "nameEn": "Chigobutai Boulders",
+  "prefecture": "Fukushima",
+  "region": "Tohoku",
+  "accessStatus": "sensitive",
+  "season": [],
+  "bestSeason": [],
+  "approachMinutes": null,
+  "trainFriendly": null,
+  "parking": "unknown",
+  "rockTypes": [
+    "granite"
+  ],
+  "toilets": null,
+  "styles": [
+    "power",
+    "sit start",
+    "mantle"
+  ],
+  "gradeMin": "",
+  "gradeMax": "",
+  "updated": "2026-12-07",
+  "summary": "Granite boulders. The location is not published here. Talk with a local climber before visiting, and use the linked area guide for information.",
+  "summaryEn": "Granite boulders. The location is not published here. Talk with a local climber before visiting, and use the linked area guide for information.",
+  "summaryJa": "花崗岩のボルダー。場所は掲載していません。訪問前に地元のクライマーに相談し、情報はリンク先のエリアガイドを参照してください。",
+  "accessNote": "Location information is sensitive and is not published on OpenTopo. Talk with a local climber before visiting to confirm current access rules.",
+  "accessNoteEn": "Location information is sensitive and is not published on OpenTopo. Talk with a local climber before visiting to confirm current access rules.",
+  "accessNoteJa": "場所の情報は敏感なため、OpenTopo には掲載していません。訪問前に地元のクライマーに相談し、最新のアクセスルールを確認してください。",
+  "rules": [
+    "Location information is sensitive and is not published",
+    "Talk with a local climber before visiting to confirm access rules"
+  ],
+  "rulesEn": [
+    "Location information is sensitive and is not published",
+    "Talk with a local climber before visiting to confirm access rules"
+  ],
+  "rulesJa": [
+    "場所の情報は敏感なため掲載しない",
+    "訪問前に地元のクライマーに相談し、アクセスルールを確認する"
+  ],
+  "references": [
+    {
+      "nameEn": "Chigobutai boulder guide",
+      "nameJa": "稚児舞台ボルダーガイド",
+      "url": "http://www.honjo.gr.jp/iori/area_guide/chigobutai.html"
+    }
+  ],
+  "boulders": [
+    "boulders/gakido.json",
+    "boulders/yamiagari.json",
+    "boulders/mantle.json"
+  ]
+}

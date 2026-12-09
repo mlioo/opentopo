@@ -1,0 +1,102 @@
+{
+  "id": "dainichi",
+  "nameJa": "大日ボルダー",
+  "nameEn": "Dainichi Boulders",
+  "prefecture": "Fukushima",
+  "region": "Tohoku",
+  "coordinates": {
+    "lat": 37.666939,
+    "lng": 140.502949
+  },
+  "accessStatus": "open",
+  "season": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "bestSeason": [
+    "winter"
+  ],
+  "approachMinutes": 10,
+  "trainFriendly": false,
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Dainichi Iwa pull-off",
+      "type": "limited",
+      "capacity": "",
+      "coordinates": {
+        "lat": 37.667771,
+        "lng": 140.503256
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/1D3ofxrkbshpD5ey6",
+      "notes": "Small lot for three to six cars, depending on how people park. Private property: park considerately and do not block the road. The drive in is an unpaved road for about 150 m.",
+      "notesEn": "Small lot for three to six cars, depending on how people park. Private property: park considerately and do not block the road. The drive in is an unpaved road for about 150 m.",
+      "notesJa": "停め方によって3〜6台入る小さな駐車場。私有地なので、丁寧に停め、道路を塞がないこと。進入路の約150mは未舗装。",
+      "warnings": [
+        "Private property. Park considerately and do not block the road.",
+        "The drive in is unpaved for about 150 m.",
+        "There is no toilet."
+      ],
+      "warningsEn": [
+        "Private property. Park considerately and do not block the road.",
+        "The drive in is unpaved for about 150 m.",
+        "There is no toilet."
+      ],
+      "warningsJa": [
+        "私有地です。丁寧に停め、道路を塞がないでください。",
+        "進入路の約150mは未舗装です。",
+        "トイレはありません。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "granite"
+  ],
+  "toilets": false,
+  "styles": [
+    "slab",
+    "technical",
+    "power",
+    "traverse",
+    "sit start"
+  ],
+  "gradeMin": "4級",
+  "gradeMax": "4段",
+  "updated": "2026-12-07",
+  "summary": "Granite boulders on the Abukuma riverbed below the Dainichi Iwa cliff. South-facing, with a 5–10 minute walk down a steep path.",
+  "summaryEn": "Granite boulders on the Abukuma riverbed below the Dainichi Iwa cliff. South-facing, with a 5–10 minute walk down a steep path.",
+  "summaryJa": "大日岩の下、阿武隈川の河原にある花崗岩ボルダー。南向きで、急な道を下りて徒歩5〜10分。",
+  "accessNote": "A small parking lot fits three to six cars, depending on how people park. The lot is private property: park considerately and do not block the road. The drive in is an unpaved road for about 150 m. Crossing the river can be difficult at times, so take care. No night climbing. A dam sound is a warning — listen for it and evacuate if you hear it. There is no toilet.",
+  "accessNoteEn": "A small parking lot fits three to six cars, depending on how people park. The lot is private property: park considerately and do not block the road. The drive in is an unpaved road for about 150 m. Crossing the river can be difficult at times, so take care. No night climbing. A dam sound is a warning — listen for it and evacuate if you hear it. There is no toilet.",
+  "accessNoteJa": "小さな駐車場があり、停め方によって3〜6台入る。駐車場は私有地なので、丁寧に停め、道路を塞がないこと。進入路の約150mは未舗装。川を渡るのが難しいときがあるので注意。夜間のクライミングは禁止。ダムの音が鳴ることがある。聞こえたら警戒し、避難すること。トイレはない。",
+  "rules": [
+    "No night climbing",
+    "Listen for the dam sound and evacuate if you hear it",
+    "Crossing the river can be difficult; take care",
+    "Parking is private property; park considerately and do not block the road",
+    "Pack out trash"
+  ],
+  "rulesEn": [
+    "No night climbing",
+    "Listen for the dam sound and evacuate if you hear it",
+    "Crossing the river can be difficult; take care",
+    "Parking is private property; park considerately and do not block the road",
+    "Pack out trash"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "ダムの音が聞こえたら警戒し、避難する",
+    "川の横断が難しいときがあるので注意する",
+    "駐車場は私有地。丁寧に停め、道路を塞がない",
+    "ゴミは持ち帰る"
+  ],
+  "boulders": [
+    "boulders/dainichi-tenben.json",
+    "boulders/dainichi-hagibis.json",
+    "boulders/dainichi-new-boulder.json",
+    "boulders/dainichi-new-boulder-2.json",
+    "boulders/dainichi-new-boulder-3.json",
+    "boulders/dainichi-new-boulder-4.json"
+  ]
+}

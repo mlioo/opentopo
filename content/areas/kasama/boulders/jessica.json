@@ -1,0 +1,81 @@
+{
+  "id": "jessica",
+  "guideLetter": "L",
+  "nameJa": "ジェシカ",
+  "nameEn": "Jessica boulder",
+  "map": {
+    "x": 48.2,
+    "y": 73.6
+  },
+  "coordinates": {
+    "lat": 36.380506,
+    "lng": 140.26803
+  },
+  "photos": [
+    {
+      "id": "jessica-img-2274",
+      "src": "boulders/jessica/jessica-img-2274.jpg",
+      "caption": "IMG_2274",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-jessica-boulder-1",
+      "nameJa": "ジェシカ",
+      "nameEn": "Jessica",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "jessica-img-2274",
+      "line": [
+        [
+          51.4,
+          46.1
+        ],
+        [
+          61.7,
+          40.3
+        ],
+        [
+          53.5,
+          23
+        ]
+      ],
+      "startHolds": [
+        [
+          51.4,
+          46.1,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            38,
+            40.7
+          ],
+          [
+            35.4,
+            31.4
+          ],
+          [
+            36.8,
+            27.4
+          ],
+          [
+            39.5,
+            23.6
+          ],
+          [
+            47.1,
+            21.5
+          ]
+        ]
+      ],
+      "restrictionNote": "Arete is off"
+    }
+  ]
+}

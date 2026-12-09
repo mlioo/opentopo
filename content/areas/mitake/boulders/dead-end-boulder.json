@@ -4,13 +4,14 @@
   "nameJa": "デッドエンド岩",
   "nameEn": "Dead End Boulder",
   "coordinates": {
-    "lat": 35.79989,
-    "lng": 139.183731
+    "lat": 35.80116,
+    "lng": 139.175861
   },
   "map": {
-    "x": 49.3,
-    "y": 73.8
+    "x": 0,
+    "y": 57.1
   },
+  "guideLetter": "A",
   "photos": [
     {
       "id": "dead-end-main",

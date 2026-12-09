@@ -1,0 +1,48 @@
+{
+  "id": "mumei-iwa",
+  "guideLetter": "O",
+  "nameJa": "無名岩",
+  "nameEn": "Unknown",
+  "map": {
+    "x": 50,
+    "y": 50
+  },
+  "photos": [
+    {
+      "id": "mumei-iwa-img-2270",
+      "src": "boulders/mumei-iwa/mumei-iwa-img-2270.jpg",
+      "caption": "IMG_2270",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-unknown-1",
+      "nameJa": "無名",
+      "nameEn": "Unknown",
+      "grade": "ungraded",
+      "style": "",
+      "landing": "",
+      "photoId": "mumei-iwa-img-2270",
+      "line": [
+        [
+          41.3,
+          58.3
+        ],
+        [
+          62.4,
+          43.6
+        ],
+        [
+          80.8,
+          32.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}
