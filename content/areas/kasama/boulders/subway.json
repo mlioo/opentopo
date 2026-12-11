@@ -13,16 +13,16 @@
   },
   "photos": [
     {
-      "id": "subway-img-2230",
-      "src": "boulders/subway/subway-img-2230.jpg",
-      "caption": "IMG_2230",
+      "id": "subway-img-2231",
+      "src": "boulders/subway/subway-img-2231.jpg",
+      "caption": "IMG_2231",
       "width": 1200,
       "height": 900
     },
     {
-      "id": "subway-img-2231",
-      "src": "boulders/subway/subway-img-2231.jpg",
-      "caption": "IMG_2231",
+      "id": "subway-img-2230",
+      "src": "boulders/subway/subway-img-2230.jpg",
+      "caption": "IMG_2230",
       "width": 1200,
       "height": 900
     },
@@ -42,12 +42,251 @@
       "grade": "1段",
       "style": "technical, crimp",
       "landing": "flat",
-      "photoId": "subway-img-2232",
-      "line": [],
-      "startHolds": [],
+      "photoId": "subway-img-2231",
+      "line": [
+        [
+          37.7,
+          63.3
+        ],
+        [
+          58.4,
+          48
+        ],
+        [
+          70.6,
+          30.2
+        ]
+      ],
+      "startHolds": [
+        [
+          24.4,
+          67.1
+        ],
+        [
+          51,
+          59.6
+        ]
+      ],
       "restrictedHolds": [],
       "restrictedLines": [],
+      "restrictionNote": "",
+      "segments": [
+        {
+          "photoId": "subway-img-2231",
+          "line": [
+            [
+              37.7,
+              63.3
+            ],
+            [
+              58.4,
+              48
+            ],
+            [
+              70.6,
+              30.2
+            ]
+          ]
+        },
+        {
+          "photoId": "subway-img-2230",
+          "line": [
+            [
+              18.5,
+              78.3
+            ],
+            [
+              66.9,
+              52
+            ],
+            [
+              77.2,
+              20.7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-subway-2",
+      "nameJa": "暮春",
+      "nameEn": "Late Spring",
+      "grade": "2段",
+      "style": "power, technical",
+      "landing": "",
+      "photoId": "subway-img-2231",
+      "line": [
+        [
+          24.7,
+          67.4
+        ],
+        [
+          49.2,
+          63.6
+        ],
+        [
+          70.4,
+          30.3
+        ]
+      ],
+      "startHolds": [
+        [
+          24.7,
+          67.4,
+          3
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "segments": [
+        {
+          "photoId": "subway-img-2231",
+          "line": [
+            [
+              24.7,
+              67.4
+            ],
+            [
+              49.2,
+              63.6
+            ],
+            [
+              70.4,
+              30.3
+            ]
+          ]
+        },
+        {
+          "photoId": "subway-img-2230",
+          "line": [
+            [
+              17.4,
+              78.6
+            ],
+            [
+              41.8,
+              65
+            ],
+            [
+              26.3,
+              39.6
+            ],
+            [
+              27.6,
+              28.9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-subway-3",
+      "nameJa": "笠間人",
+      "nameEn": "Kasama Man",
+      "grade": "1段",
+      "style": "power, technical",
+      "landing": "",
+      "photoId": "subway-img-2232",
+      "line": [
+        [
+          68.8,
+          74.2
+        ],
+        [
+          55.1,
+          68.3
+        ],
+        [
+          55.5,
+          26.9
+        ]
+      ],
+      "startHolds": [
+        [
+          68.8,
+          74.2,
+          2.5
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            41.7,
+            71.5
+          ],
+          [
+            46,
+            59.2
+          ],
+          [
+            49,
+            24.3
+          ]
+        ]
+      ],
       "restrictionNote": ""
+    },
+    {
+      "id": "new-subway-4",
+      "nameJa": "前田ハング",
+      "nameEn": "Maeda's hang",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "subway-img-2232",
+      "line": [
+        [
+          69,
+          74
+        ],
+        [
+          43.4,
+          67.6
+        ],
+        [
+          22.3,
+          63.9
+        ],
+        [
+          20.4,
+          37.4
+        ],
+        [
+          27.1,
+          30.2
+        ]
+      ],
+      "startHolds": [
+        [
+          69,
+          74,
+          3
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            43.4,
+            28.4
+          ],
+          [
+            38.5,
+            56
+          ],
+          [
+            42.4,
+            56.5
+          ],
+          [
+            46.4,
+            29.1
+          ]
+        ]
+      ],
+      "restrictionNote": "The right crack is off"
     }
   ]
 }

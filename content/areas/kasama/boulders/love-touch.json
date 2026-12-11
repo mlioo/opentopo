@@ -218,6 +218,74 @@
         ]
       ],
       "restrictionNote": "arete is off"
+    },
+    {
+      "id": "new-love-rock-6",
+      "nameJa": "ラブトラ",
+      "nameEn": "Love Traverse",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "love-touch-2",
+      "line": [
+        [
+          34.7,
+          64.5
+        ],
+        [
+          61.2,
+          47.3
+        ],
+        [
+          85.1,
+          51.6
+        ]
+      ],
+      "startHolds": [
+        [
+          34.7,
+          64.5
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "segments": [
+        {
+          "photoId": "love-touch-2",
+          "line": [
+            [
+              34.7,
+              64.5
+            ],
+            [
+              61.2,
+              47.3
+            ],
+            [
+              85.1,
+              51.6
+            ]
+          ]
+        },
+        {
+          "photoId": "love-touch-1",
+          "line": [
+            [
+              18.3,
+              50.6
+            ],
+            [
+              42.5,
+              55.9
+            ],
+            [
+              38.4,
+              7.7
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

@@ -274,7 +274,7 @@ Large boulders can have multiple photos. Problem lines reference a specific `pho
 
 `line` points use `[x, y]` percentages from the top-left corner of the photo. A line starts at the problem start and moves upward toward the topout.
 
-A long traverse can continue across more photos of the same boulder. `photoId` and `line` stay the first piece. Extra pieces live in `segments`, in the same order as the boulder photos, each with its own percentage coordinates. Omit `segments` when the line fits on one photo.
+A long traverse can continue across more photos of the same boulder. `photoId` and `line` stay the first piece, where the problem starts. Extra pieces live in `segments`, in climb order from the start toward the topout. That order can run against the photo order, for example from the second photo back to the first. Omit `segments` when the line fits on one photo.
 
 ```json
 {

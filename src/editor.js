@@ -35,7 +35,8 @@ const editorState = {
   lineSpan: false,
   spanPhotoIds: [],
   spanDismissedProblemId: null,
-  draftSegments: []
+  draftSegments: [],
+  startPhotoId: null
 };
 
 const DEFAULT_START_AREA_RADIUS = 4;
@@ -197,8 +198,8 @@ function hydrateDraftFromProblem(problem) {
       if (!segments.some((segment) => segment.photoId === id)) segments.push({ photoId: id, line: [] });
     }
   }
-  segments.sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId));
   editorState.draftSegments = segments;
+  editorState.startPhotoId = segments.find((segment) => segment.line.length)?.photoId || null;
   const current = photoId ? segments.find((segment) => segment.photoId === photoId) : null;
   if (current) {
     editorState.draftPoints = current.line;
@@ -235,7 +236,9 @@ function ensureDraftHydrated() {
 }
 
 function pointFromStageEvent(event, stage) {
-  const rect = stage.getBoundingClientRect();
+  const overlay = stage.querySelector?.(":scope > .topo-overlay");
+  const overlayRect = overlay?.getBoundingClientRect();
+  const rect = overlayRect?.width > 1 && overlayRect?.height > 1 ? overlayRect : stage.getBoundingClientRect();
   if (!rect.width || !rect.height) return null;
   const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
   const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
@@ -252,12 +255,59 @@ function orderPhotoIds(ids) {
   return [...new Set(ids)].filter((id) => photoOrderIndex(id) !== 999).sort((left, right) => photoOrderIndex(left) - photoOrderIndex(right));
 }
 
+function hasDraftMarks() {
+  return editorState.draftStartHolds.length > 0
+    || editorState.draftRestrictedHolds.length > 0
+    || editorState.draftRestrictedLines.some((line) => line.length > 0);
+}
+
 function lineStartPhotoId() {
-  if (editorState.lineSpan && editorState.spanPhotoIds?.length) return editorState.spanPhotoIds[0];
-  const withLine = [...editorState.draftSegments]
-    .filter((segment) => segment.line.length)
-    .sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId))[0];
-  return withLine?.photoId || editorState.photo?.id || "";
+  const drawn = editorState.draftSegments.find((segment) => segment.line.length);
+  if (drawn) return drawn.photoId;
+  if (hasDraftMarks() && editorState.startPhotoId) return editorState.startPhotoId;
+  return "";
+}
+
+function claimStartPhoto(photoId) {
+  if (!photoId || editorState.draftSegments.some((segment) => segment.line.length)) return;
+  editorState.startPhotoId = photoId;
+  const index = editorState.draftSegments.findIndex((segment) => segment.photoId === photoId);
+  if (index > 0) {
+    const [segment] = editorState.draftSegments.splice(index, 1);
+    editorState.draftSegments.unshift(segment);
+  }
+}
+
+function adoptClimbPhoto(photoId) {
+  if (!photoId) return;
+  const segments = editorState.draftSegments;
+  const index = segments.findIndex((segment) => segment.photoId === photoId);
+  if (index < 0) return;
+  const segment = segments[index];
+  const othersDrawn = segments.some((item) => item.photoId !== photoId && item.line.length);
+  const lockedStart = editorState.startPhotoId && hasDraftMarks() && editorState.startPhotoId !== photoId;
+  if (!othersDrawn && !lockedStart) {
+    if (index !== 0) {
+      segments.splice(index, 1);
+      segments.unshift(segment);
+    }
+    editorState.startPhotoId = photoId;
+    return;
+  }
+  if (photoId === editorState.startPhotoId) {
+    if (index !== 0) {
+      segments.splice(index, 1);
+      segments.unshift(segment);
+    }
+    return;
+  }
+  const without = segments.filter((item) => item.photoId !== photoId);
+  let insertAt = 0;
+  without.forEach((item, itemIndex) => {
+    if (item.line.length || item.photoId === editorState.startPhotoId) insertAt = itemIndex + 1;
+  });
+  without.splice(insertAt, 0, segment);
+  editorState.draftSegments = without;
 }
 
 function attachDraftLine() {
@@ -267,7 +317,6 @@ function attachDraftLine() {
   if (!segment) {
     segment = { photoId, line: editorState.draftPoints };
     editorState.draftSegments.push(segment);
-    editorState.draftSegments.sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId));
     return editorState.draftPoints;
   }
   if (segment.line !== editorState.draftPoints) {
@@ -286,7 +335,6 @@ function focusSpanPhoto(photoId) {
   if (!segment) {
     segment = { photoId, line: [] };
     editorState.draftSegments.push(segment);
-    editorState.draftSegments.sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId));
   }
   editorState.draftPoints = segment.line;
 }
@@ -364,11 +412,14 @@ function removeSpanPhoto(photoId) {
     editorState.draftRestrictedHolds = [];
     editorState.draftRestrictedLines = [];
     editorState.selectedStartHoldIndex = null;
+    editorState.startPhotoId = null;
   }
   editorState.spanPhotoIds = editorState.spanPhotoIds.filter((id) => id !== photoId);
   editorState.draftSegments = editorState.draftSegments.filter((item) => item.photoId !== photoId);
+  editorState.startPhotoId = editorState.draftSegments.find((item) => item.line.length)?.photoId || editorState.startPhotoId;
+  if (editorState.startPhotoId === photoId) editorState.startPhotoId = null;
   if (editorState.photo?.id === photoId) {
-    const nextId = editorState.spanPhotoIds[0];
+    const nextId = editorState.startPhotoId || editorState.spanPhotoIds[0];
     editorState.photo = editorState.boulder?.photos?.find((photo) => photo.id === nextId) ?? null;
   }
   const next = editorState.draftSegments.find((item) => item.photoId === editorState.photo?.id);
@@ -387,6 +438,26 @@ function removeSpanPhoto(photoId) {
   renderEditor();
 }
 
+function reverseLineDirection() {
+  attachDraftLine();
+  const drawn = editorState.draftSegments.filter((segment) => segment.line.length);
+  if (drawn.length < 2) return;
+  const empty = editorState.draftSegments.filter((segment) => !segment.line.length);
+  drawn.reverse();
+  editorState.draftSegments = [...drawn, ...empty];
+  editorState.startPhotoId = drawn[0].photoId;
+  editorState.draftStartHolds = [];
+  editorState.draftRestrictedHolds = [];
+  editorState.draftRestrictedLines = [];
+  editorState.selectedStartHoldIndex = null;
+  editorState.startInspectorOpen = false;
+  const startPhoto = editorState.boulder?.photos?.find((photo) => photo.id === drawn[0].photoId) ?? null;
+  if (startPhoto) editorState.photo = startPhoto;
+  editorState.draftPoints = drawn[0].line;
+  commitDraftToSelectedProblem();
+  renderEditor();
+}
+
 function undoActiveLinePoint() {
   attachDraftLine();
   if (editorState.draftPoints.length) {
@@ -394,7 +465,7 @@ function undoActiveLinePoint() {
     return;
   }
   if (!editorState.lineSpan) return;
-  const ordered = [...editorState.draftSegments].sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId));
+  const ordered = editorState.draftSegments;
   const index = ordered.findIndex((segment) => segment.photoId === editorState.photo?.id);
   for (let cursor = index - 1; cursor >= 0; cursor -= 1) {
     if (!ordered[cursor].line.length) continue;
@@ -413,16 +484,16 @@ function clearActiveLine() {
     });
     const current = editorState.draftSegments.find((segment) => segment.photoId === editorState.photo?.id);
     editorState.draftPoints = current?.line ?? [];
-    return;
+  } else {
+    editorState.draftPoints.length = 0;
   }
-  editorState.draftPoints.length = 0;
+  if (!hasDraftMarks()) editorState.startPhotoId = null;
 }
 
 function committedLineSegments() {
   attachDraftLine();
   const seen = new Set();
-  return [...editorState.draftSegments]
-    .sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId))
+  return editorState.draftSegments
     .filter((segment) => {
       if (!segment.photoId || !segment.line.length || seen.has(segment.photoId)) return false;
       seen.add(segment.photoId);
@@ -448,9 +519,7 @@ function editorLineRole(problem, photoId) {
   if (problem?.id !== editorState.selectedProblemId || editorState.draftHydratedProblemId !== problem.id) {
     return problemLineRole(problem, photoId);
   }
-  const ordered = [...editorState.draftSegments]
-    .filter((segment) => segment.line.length)
-    .sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId));
+  const ordered = editorState.draftSegments.filter((segment) => segment.line.length);
   const index = ordered.findIndex((segment) => segment.photoId === photoId);
   const line = editorState.draftSegments.find((segment) => segment.photoId === photoId)?.line ?? [];
   if (index < 0) {
@@ -491,14 +560,14 @@ function editorModeHelp() {
       : "Line kept on this photo. Choose a tool to edit again.";
   }
   const lineCount = currentToolPointCount();
-  const onFirstPhoto = editorState.lineSpan ? " Start holds and off-limits marks stay on the first photo." : "";
+  const onStartPhoto = editorState.lineSpan ? " Start holds and off-limits marks stay on the photo where the line starts." : "";
   if (editorState.draftMode === "start") {
     return editorState.draftStartHolds.length
-      ? `Drag a start to move it, or click the rock to add another. Resize matched starts with the handle.${onFirstPhoto}`
-      : `Click the first photo to place a start hold. Drag to move it, then optionally expand it into a matched area.${onFirstPhoto}`;
+      ? `Drag a start to move it, or click the rock to add another. Resize matched starts with the handle.${onStartPhoto}`
+      : `Click the photo where the problem starts. Drag to move it, then optionally expand it into a matched area.${onStartPhoto}`;
   }
   if (editorState.draftMode === "restricted") {
-    return `Click to mark an off-limits hold. Drag to move, or switch to Erase to remove.${onFirstPhoto}`;
+    return `Click to mark an off-limits hold. Drag to move, or switch to Erase to remove.${onStartPhoto}`;
   }
   if (editorState.draftMode === "restricted-line") {
     const finished = finishedRestrictedLineCount();
@@ -510,17 +579,17 @@ function editorModeHelp() {
       const which = activeRestrictedLineIndex() + 1;
       return `${finished} separate bounds. Extending bound ${which}. Choose another, or New bound for a different arete.`;
     }
-    return `Click along a bound. New bound starts a separate one, for a second arete or another off-limits section.${onFirstPhoto}`;
+    return `Click along a bound. New bound starts a separate one, for a second arete or another off-limits section.${onStartPhoto}`;
   }
   if (editorState.draftMode === "delete") {
     return "Click any point to remove it. Switch back to Line to keep drawing from the last remaining point.";
   }
   if (lineCount) {
-    const across = editorState.lineSpan ? " Photos run left to right. Draw each piece from where the line enters to where it leaves." : "";
+    const across = editorState.lineSpan ? " The line follows the order you draw, so it can start on a later photo." : "";
     return `Click to extend · drag to move · click a segment to insert · ${lineCount} pts.${across}`;
   }
   if (editorState.lineSpan) {
-    return "Click across the photos from the start toward the topout. Each point stays on the photo you click.";
+    return "Click the photo where the problem starts, then continue onto the other photos. The start does not have to be the first photo.";
   }
   if (editorState.draftStartHolds.length > 1) {
     return "Click the rock to extend the line from between the start holds.";
@@ -646,9 +715,13 @@ function retargetLinelessProblem(problem, photoId) {
 
 function syncPhotoForProblem(problem) {
   if (!problem) return;
-  if (problemLineSegments(problem).length > 0 && problem.photoId) {
-    editorState.photo = editorState.boulder?.photos?.find((item) => item.id === problem.photoId) ?? null;
-    return;
+  const startId = problemLineSegments(problem)[0]?.photoId || problem.photoId;
+  if (startId) {
+    const startPhoto = editorState.boulder?.photos?.find((item) => item.id === startId) ?? null;
+    if (startPhoto) {
+      editorState.photo = startPhoto;
+      return;
+    }
   }
   if (editorState.photo && problemBelongsOnPhoto(problem, editorState.photo)) return;
   const assigned = problem.photoId
@@ -1061,25 +1134,28 @@ function ensureLineStartsFromHolds() {
 function insertOrAppendLinePoint(point) {
   attachDraftLine();
   const line = editorState.draftPoints;
+  const wasEmpty = line.length === 0;
   ensureLineStartsFromHolds();
+  let action = "append";
   if (line.length === 0) {
     line.push(point);
-    return "append";
+  } else if (nearestVertexIndex(point, line, VERTEX_HIT_DISTANCE) !== null) {
+    return "vertex";
+  } else {
+    let best = null;
+    for (let index = 0; index < line.length - 1; index += 1) {
+      const hit = closestPointOnSegment(point, line[index], line[index + 1]);
+      if (!best || hit.distance < best.distance) best = { ...hit, index };
+    }
+    if (best && best.distance <= LINE_INSERT_DISTANCE && best.t > 0.08 && best.t < 0.92) {
+      line.splice(best.index + 1, 0, [Number(best.point[0].toFixed(1)), Number(best.point[1].toFixed(1))]);
+      action = "insert";
+    } else {
+      line.push(point);
+    }
   }
-  if (nearestVertexIndex(point, line, VERTEX_HIT_DISTANCE) !== null) return "vertex";
-
-  let best = null;
-  for (let index = 0; index < line.length - 1; index += 1) {
-    const hit = closestPointOnSegment(point, line[index], line[index + 1]);
-    if (!best || hit.distance < best.distance) best = { ...hit, index };
-  }
-  if (best && best.distance <= LINE_INSERT_DISTANCE && best.t > 0.08 && best.t < 0.92) {
-    line.splice(best.index + 1, 0, [Number(best.point[0].toFixed(1)), Number(best.point[1].toFixed(1))]);
-    return "insert";
-  }
-
-  line.push(point);
-  return "append";
+  if (wasEmpty && line.length > 0) adoptClimbPhoto(editorState.photo?.id);
+  return action;
 }
 
 function removeNearestPoint(point) {
@@ -2261,6 +2337,7 @@ function renderEmptyStage() {
 }
 
 function finishEditorRender() {
+  watchTopoPhotoFrames(app);
   if (editorState.lineSpan && editorState.photo?.id) {
     const pane = app.querySelector(`.topo-span-photo[data-photo-id="${CSS.escape(editorState.photo.id)}"]`);
     pane?.scrollIntoView({ inline: "nearest", block: "nearest" });
@@ -2375,15 +2452,7 @@ function applyEditorPhotoOrder(photoIds) {
   const byId = new Map(photos.map((photo) => [photo.id, photo]));
   if (photoIds.some((id) => !byId.has(id))) return false;
   editorState.boulder.photos = photoIds.map((id) => byId.get(id));
-  const order = new Map(photoIds.map((id, index) => [id, index]));
-  for (const problem of editorState.boulder.problems ?? []) {
-    if (!Array.isArray(problem.segments) || problem.segments.length < 2) continue;
-    problem.segments = [...problem.segments].sort((left, right) => (order.get(left.photoId) ?? 999) - (order.get(right.photoId) ?? 999));
-    problem.photoId = problem.segments[0].photoId;
-    problem.line = problem.segments[0].line;
-  }
   if (editorState.lineSpan) editorState.spanPhotoIds = orderPhotoIds(editorState.spanPhotoIds);
-  editorState.draftSegments.sort((left, right) => photoOrderIndex(left.photoId) - photoOrderIndex(right.photoId));
   markBoulderDirty();
   return true;
 }
@@ -2495,6 +2564,7 @@ function renderPhotoTabs() {
 function resetDraft() {
   editorState.draftPoints = [];
   editorState.draftSegments = [];
+  editorState.startPhotoId = null;
   editorState.draftStartHolds = [];
   editorState.draftRestrictedHolds = [];
   editorState.draftRestrictedLines = [];
@@ -2937,17 +3007,61 @@ function renderToolButton(mode, label, title, enabled) {
   `;
 }
 
-function renderEditorCanvasTools(activeProblem) {
+function drawingInspectorOpen(activeProblem) {
   const enabled = Boolean(activeProblem);
-  const editingStarts = editorState.draftMode === "start";
+  return startInspectorVisible(enabled)
+    || (enabled && (editorState.draftMode === "restricted" || editorState.draftMode === "restricted-line"));
+}
+
+function renderStartInspector() {
   const selectedStart = selectedDraftStartHold();
   const selectedStartRadius = selectedStart ? (normalizeStartHold(selectedStart.hold)?.r ?? 0) : 0;
-  const toolCount = currentToolPointCount();
+  return `
+    <div class="editor-inspector editor-start-inspector">
+      <strong>${selectedStart ? `S${selectedStart.index + 1}` : "Start"}</strong>
+      <div class="editor-start-kind" role="tablist" aria-label="Start hold type">
+        <button class="${selectedStart && selectedStartRadius === 0 ? "active" : ""}" id="makePointStart" type="button" ${selectedStart ? "" : "disabled"}>Point</button>
+        <button class="${selectedStart && selectedStartRadius > 0 ? "active" : ""}" id="makeMatchedStart" type="button" ${selectedStart ? "" : "disabled"}>Area</button>
+      </div>
+      ${selectedStart && selectedStartRadius > 0 ? `
+        <label class="editor-start-radius-mini" for="startHoldRadius">
+          <input id="startHoldRadius" type="range" min="0.5" max="${MAX_START_AREA_RADIUS}" step="0.5" value="${selectedStartRadius}">
+          <span>${selectedStartRadius.toFixed(1)}</span>
+        </label>
+      ` : `<input class="visually-hidden" id="startHoldRadius" type="range" min="0" max="${MAX_START_AREA_RADIUS}" step="0.5" value="${selectedStartRadius}" ${selectedStart ? "" : "disabled"}>`}
+      <button class="editor-inspector-action" id="removeStartHold" type="button" ${selectedStart ? "" : "disabled"} aria-label="Remove start hold">Remove</button>
+    </div>
+  `;
+}
+
+function renderRestrictionInspector() {
+  return `
+    <div class="editor-inspector editor-restriction-inspector">
+      ${editorState.draftMode === "restricted-line" ? renderBoundSectionControls() : ""}
+      <label class="editor-inspector-label" for="restrictionNote">Off-limits note</label>
+      <textarea id="restrictionNote" rows="2" placeholder="Optional">${escapeHtml(editorState.restrictionNote)}</textarea>
+    </div>
+  `;
+}
+
+function renderDrawingBar(activeProblem) {
+  if (!drawingInspectorOpen(activeProblem)) return "";
+  const showStartInspector = startInspectorVisible(Boolean(activeProblem));
+  return `
+    <div class="editor-drawing-bar">
+      ${showStartInspector ? renderStartInspector() : renderRestrictionInspector()}
+      <p class="editor-mode-hint">${editorModeHelp()}</p>
+    </div>
+  `;
+}
+
+function renderEditorCanvasTools(activeProblem) {
+  const enabled = Boolean(activeProblem);
   const showStartInspector = startInspectorVisible(enabled);
   const startToolTitle = showStartInspector
     ? "Hide point and area controls"
     : "Place or edit start holds";
-  const showRestrictionInspector = enabled && (editorState.draftMode === "restricted" || editorState.draftMode === "restricted-line");
+  const toolCount = currentToolPointCount();
   const clearLabel = editorState.draftMode === "start"
     ? "Clear starts"
     : editorState.draftMode === "restricted"
@@ -2959,31 +3073,8 @@ function renderEditorCanvasTools(activeProblem) {
           : "Clear line";
 
   return `
-    <div class="editor-canvas-tools ${showStartInspector || showRestrictionInspector ? "has-inspector" : ""} ${editorState.canvasToolsPosition ? "is-moved" : ""}" id="editorCanvasTools">
-      ${showStartInspector ? `
-        <div class="editor-inspector editor-start-inspector">
-          <strong>${selectedStart ? `S${selectedStart.index + 1}` : "Start"}</strong>
-          <div class="editor-start-kind" role="tablist" aria-label="Start hold type">
-            <button class="${selectedStart && selectedStartRadius === 0 ? "active" : ""}" id="makePointStart" type="button" ${selectedStart ? "" : "disabled"}>Point</button>
-            <button class="${selectedStart && selectedStartRadius > 0 ? "active" : ""}" id="makeMatchedStart" type="button" ${selectedStart ? "" : "disabled"}>Area</button>
-          </div>
-          ${selectedStart && selectedStartRadius > 0 ? `
-            <label class="editor-start-radius-mini" for="startHoldRadius">
-              <input id="startHoldRadius" type="range" min="0.5" max="${MAX_START_AREA_RADIUS}" step="0.5" value="${selectedStartRadius}">
-              <span>${selectedStartRadius.toFixed(1)}</span>
-            </label>
-          ` : `<input class="visually-hidden" id="startHoldRadius" type="range" min="0" max="${MAX_START_AREA_RADIUS}" step="0.5" value="${selectedStartRadius}" ${selectedStart ? "" : "disabled"}>`}
-          <button class="editor-inspector-action" id="removeStartHold" type="button" ${selectedStart ? "" : "disabled"} aria-label="Remove start hold">Remove</button>
-        </div>
-      ` : ""}
-      ${showRestrictionInspector ? `
-        <div class="editor-inspector">
-          ${editorState.draftMode === "restricted-line" ? renderBoundSectionControls() : ""}
-          <label class="editor-inspector-label" for="restrictionNote">Off-limits note</label>
-          <textarea id="restrictionNote" rows="2" placeholder="Optional note about restricted holds or sections">${escapeHtml(editorState.restrictionNote)}</textarea>
-        </div>
-      ` : ""}
-      <p class="editor-mode-hint">${editorModeHelp()}</p>
+    <div class="editor-canvas-tools ${editorState.canvasToolsPosition ? "is-moved" : ""}" id="editorCanvasTools">
+      ${drawingInspectorOpen(activeProblem) ? "" : `<p class="editor-mode-hint">${editorModeHelp()}</p>`}
       <div class="editor-canvas-toolbar" role="toolbar" aria-label="Topo drawing tools">
         <button class="editor-tools-drag" id="editorToolsDrag" type="button" title="Drag to move tools. Double-click to reset." aria-label="Move drawing tools">
           ${EDITOR_TOOL_ICONS.drag}
@@ -3199,6 +3290,7 @@ function renderEditor() {
     ? (editorState.boulder.photos ?? []).filter((photo) => editorState.spanPhotoIds.includes(photo.id))
     : [];
 
+  const drawingBar = renderDrawingBar(photoActiveProblem);
   const stageHead = `
     <div class="editor-stage-head">
       <h2>${escapeHtml(editorState.boulder.nameJa || editorState.boulder.id)}<span>${escapeHtml(editorState.boulder.nameEn || "")}</span></h2>
@@ -3211,23 +3303,28 @@ function renderEditor() {
           ${stageHead}
           ${editorState.photoStatus ? `<p class="editor-photo-status${editorState.photoStatusError ? " is-error" : ""}">${escapeHtml(editorState.photoStatus)}</p>` : ""}
           ${spanPhotos.length > 1 ? `
+            ${drawingBar}
             <div class="topo-stage is-span ${editorState.drawing ? "drawing" : ""} mode-${editorState.draftMode}" id="topoStage">
               <div class="topo-span-bar">
-                <p>Left to right follows the photo order. Draw each piece from where the line enters to where it leaves.</p>
-                <button id="spanAddPhoto" type="button" ${nextSpanPhotoId() ? "" : "disabled"}>Add photo</button>
+                <p>Draw from the start toward the topout. The start can be on a later photo, and the line can run back to an earlier one.</p>
+                <div class="topo-span-actions">
+                  <button id="reverseLineDirection" type="button" ${editorState.draftSegments.filter((segment) => segment.line.length).length > 1 ? "" : "disabled"} title="Make the line start on the other photo">Reverse</button>
+                  <button id="spanAddPhoto" type="button" ${nextSpanPhotoId() ? "" : "disabled"}>Add photo</button>
+                </div>
               </div>
               <div class="topo-span-scroll">
                 <div class="topo-span-row">
                   ${spanPhotos.map((photo) => renderEditorPhotoPane(photo, {
                     allProblems,
                     activeProblem: photoActiveProblem,
-                    showMarks: photo.id === lineStartPhotoId()
+                    showMarks: lineStartPhotoId() ? photo.id === lineStartPhotoId() : photo.id === editorState.photo?.id
                   })).join("")}
                 </div>
               </div>
               ${renderEditorCanvasTools(photoActiveProblem)}
             </div>
           ` : editorState.photo ? `
+            ${drawingBar}
             <div class="topo-stage ${editorState.drawing ? "drawing" : ""} mode-${editorState.draftMode}" id="topoStage"${topoPhotoFrameStyle(editorState.photo)}>
               <img src="${escapeHtml(selectedPhotoPreviewSrc())}" alt="${escapeHtml(editorState.boulder.nameJa)} topo photo" decoding="async" fetchpriority="high">
               <svg class="topo-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Boulder problem lines">
@@ -4316,6 +4413,10 @@ function bindEditorEvents() {
         suppressPhotoTabClick = false;
         return;
       }
+      const scrollTops = [".editor-stage-column", ".editor-nav", ".editor-inspector"].map((selector) => {
+        const element = app.querySelector(selector);
+        return [selector, element?.scrollTop ?? 0];
+      });
       commitDraftToSelectedProblem();
       const previousPhotoId = editorState.photo?.id ?? "";
       const photo = editorState.boulder.photos.find((item) => item.id === button.dataset.photoId) ?? editorState.photo;
@@ -4335,6 +4436,10 @@ function bindEditorEvents() {
       resetDraft();
       syncEditorUrl();
       renderEditor();
+      scrollTops.forEach(([selector, top]) => {
+        const element = app.querySelector(selector);
+        if (element) element.scrollTop = top;
+      });
     });
   });
 
@@ -4513,6 +4618,13 @@ function bindEditorEvents() {
     event.preventDefault();
     event.stopPropagation();
     addSpanPhoto();
+  });
+
+  app.querySelector("#reverseLineDirection")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!window.confirm("Reverse this line so it starts on the other photo? Start holds and off-limits marks will be cleared so you can place them on the new start.")) return;
+    reverseLineDirection();
   });
 
   app.querySelectorAll("[data-span-remove]").forEach((button) => {
@@ -4791,8 +4903,14 @@ function bindEditorEvents() {
 
     const pane = event.target.closest?.(".topo-span-photo");
     if (editorState.lineSpan && !pane) return;
+    const clickedPhotoId = pane?.dataset.photoId || editorState.photo?.id || "";
+    const startPhotoId = lineStartPhotoId();
     const markTool = editorState.drawing && ["start", "restricted", "restricted-line"].includes(editorState.draftMode);
-    if (markTool && pane?.dataset.photoId && pane.dataset.photoId !== lineStartPhotoId()) return;
+    if (markTool && startPhotoId && clickedPhotoId && clickedPhotoId !== startPhotoId) return;
+    if (editorState.drawing && editorState.draftMode === "line" && startPhotoId && clickedPhotoId && clickedPhotoId !== startPhotoId) {
+      const startSegment = editorState.draftSegments.find((segment) => segment.photoId === startPhotoId);
+      if (!startSegment?.line.length) return;
+    }
     if (pane?.dataset.photoId) focusSpanPhoto(pane.dataset.photoId);
     const point = pointFromStageEvent(event, pane || event.currentTarget);
     if (!point) return;
@@ -4800,6 +4918,11 @@ function bindEditorEvents() {
     if (!editorState.drawing) {
       selectEditorProblemFromPhoto(event, point);
       return;
+    }
+
+    if (markTool && !lineStartPhotoId()) {
+      attachDraftLine();
+      claimStartPhoto(editorState.photo?.id);
     }
 
     if (editorState.draftMode === "start") {
@@ -4812,7 +4935,9 @@ function bindEditorEvents() {
       editorState.draftStartHolds.push(point);
       editorState.selectedStartHoldIndex = editorState.draftStartHolds.length - 1;
       editorState.startInspectorOpen = true;
+      const lineBeforeSeed = editorState.draftPoints.length;
       ensureLineStartsFromHolds();
+      if (lineBeforeSeed === 0 && editorState.draftPoints.length > 0) adoptClimbPhoto(editorState.photo?.id);
     } else if (editorState.draftMode === "delete") {
       removeNearestPoint(point);
       pruneRestrictedLines();

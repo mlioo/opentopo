@@ -985,6 +985,10 @@ body.topo-expanded .theme-toggle {
   --topo-stage-height: min(920px, calc(100dvh - 150px));
 }
 
+.editor-page .editor-stage-column .editor-photo-stack:has(.editor-drawing-bar) {
+  --topo-stage-height: min(780px, calc(100dvh - 340px));
+}
+
 .editor-inspector {
   display: grid;
   align-content: start;
@@ -2031,12 +2035,6 @@ input[type="radio"] {
   cursor: pointer;
 }
 
-.mobile-topo-map-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .topo-filterbar {
   position: sticky;
   top: 0;
@@ -2055,19 +2053,17 @@ input[type="radio"] {
 .topo-layout {
   display: grid;
   grid-template-columns: minmax(320px, .68fr) minmax(0, 1fr);
-  grid-template-areas:
-    "map photo"
-    "problems photo";
   gap: 10px;
   align-items: start;
   min-height: 0;
 }
 
-.topo-layout.map-collapsed {
-  grid-template-columns: minmax(320px, .68fr) minmax(0, 1fr);
-  grid-template-areas:
-    "map photo"
-    "problems photo";
+.topo-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
 }
 
 .topo-map-panel,
@@ -2091,16 +2087,11 @@ input[type="radio"] {
   display: none;
 }
 
-.topo-layout.no-boulder-map {
-  grid-template-areas: "problems photo";
-}
-
 .boulder-pin.muted {
   opacity: .35;
 }
 
 .topo-problem-panel {
-  grid-area: problems;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   max-height: var(--topo-problem-panel-max-height);
@@ -2110,14 +2101,14 @@ input[type="radio"] {
 }
 
 .topo-map-panel {
-  grid-area: map;
   display: grid;
   gap: 8px;
   align-content: start;
 }
 
 .topo-photo-panel {
-  grid-area: photo;
+  min-width: 0;
+  overflow-anchor: none;
 }
 
 .topo-panel-head {
@@ -3723,14 +3714,14 @@ body.area-focused .lede {
 
 .topo-screen.topo-expanded .topo-screen-head,
 .topo-screen.topo-expanded .topo-filterbar,
+.topo-screen.topo-expanded .topo-rail,
 .topo-screen.topo-expanded .topo-map-panel,
 .topo-screen.topo-expanded .topo-problem-panel,
 .topo-screen.topo-expanded .photo-tabs {
   display: none;
 }
 
-.topo-screen.topo-expanded .topo-layout,
-.topo-screen.topo-expanded .topo-layout.mobile-map-open {
+.topo-screen.topo-expanded .topo-layout {
   display: block;
   height: 100%;
 }
@@ -3783,6 +3774,167 @@ body.area-focused .lede {
   height: auto;
   max-height: var(--topo-stage-height);
   object-fit: contain;
+}
+
+.topo-screen.topo-expanded .topo-photo-frame:has(.topo-photo-scroller) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.topo-screen.topo-expanded .topo-media:has(.topo-photo-scroller),
+.topo-screen.topo-expanded .topo-workbench:has(.topo-photo-scroller) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.topo-screen.topo-expanded .topo-photo-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  display: grid;
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  min-height: 46px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 999px;
+  background: rgb(15 23 42 / 78%);
+  color: white;
+  padding: 0;
+  box-shadow: 0 10px 24px rgb(15 23 42 / 28%);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.topo-screen.topo-expanded .topo-photo-nav.prev {
+  left: 8px;
+}
+
+.topo-screen.topo-expanded .topo-photo-nav.next {
+  right: 8px;
+}
+
+.topo-screen.topo-expanded .topo-photo-nav svg {
+  width: 22px;
+  height: 22px;
+}
+
+.topo-screen.topo-expanded .topo-photo-nav:hover:not(:disabled) {
+  background: rgb(15 23 42 / 92%);
+}
+
+.topo-screen.topo-expanded .topo-photo-nav:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.topo-screen.topo-expanded .topo-photo-nav:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.topo-screen.topo-expanded .topo-photo-scroller {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  cursor: grab;
+}
+
+.topo-screen.topo-expanded .topo-photo-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.topo-screen.topo-expanded .topo-photo-scroller.is-instant,
+.topo-screen.topo-expanded .topo-photo-scroller.is-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.topo-screen.topo-expanded .topo-photo-scroller.is-dragging {
+  user-select: none;
+}
+
+.topo-screen.topo-expanded .topo-photo-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.topo-screen.topo-expanded .topo-photo-scroller .topo-stage,
+.topo-screen.topo-expanded .topo-photo-scroller img {
+  cursor: grab;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.topo-screen.topo-expanded .topo-photo-scroller.is-dragging .topo-stage,
+.topo-screen.topo-expanded .topo-photo-scroller.is-dragging img {
+  cursor: grabbing;
+}
+
+.topo-screen.topo-expanded .topo-expanded-chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.topo-screen.topo-expanded .topo-expanded-chrome,
+.topo-screen.topo-expanded .topo-expanded-chrome * {
+  pointer-events: none;
+}
+
+.topo-screen.topo-expanded .topo-expanded-chrome .topo-expand-toggle,
+.topo-screen.topo-expanded .topo-expanded-chrome .topo-lines-toggle {
+  pointer-events: auto;
+}
+
+.topo-screen.topo-expanded .topo-photo-status {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.topo-screen.topo-expanded .topo-photo-status .topo-selected-caption {
+  position: static;
+  width: min(100%, 720px);
+}
+
+.topo-photo-pager {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: rgb(15 23 42 / 72%);
+  color: white;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
 .topo-screen.topo-expanded .topo-selected-caption {
@@ -5199,6 +5351,12 @@ textarea#lineJson.editor-json-multiple {
   line-height: 1.35;
 }
 
+.topo-span-actions {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
 .topo-span-bar button,
 .topo-span-remove {
   border: 0;
@@ -5303,28 +5461,38 @@ textarea#lineJson.editor-json-multiple {
 .topo-photo-panel .topo-continue,
 .topo-screen.topo-expanded .topo-continue {
   position: absolute;
-  top: 50%;
   z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  transform: translateY(-50%);
-  pointer-events: auto;
+  display: grid;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  place-items: center;
+  padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgb(15 23 42 / 78%);
+  background: rgb(37 99 235 / 94%);
   color: white;
-  padding: 8px 12px;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 800;
+  box-shadow: 0 6px 16px rgb(15 23 42 / 32%);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
   cursor: pointer;
 }
 
-.topo-continue.prev { left: 8px; }
-.topo-continue.next { right: 8px; }
+.topo-continue svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(var(--continue-angle, 0deg));
+}
 
-.topo-continue.prev::before { content: "← "; }
-.topo-continue.next::after { content: " →"; }
+.topo-continue:hover {
+  background: rgb(29 78 216 / 96%);
+}
+
+.topo-continue:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
 
 .editor-page .topo-stage img,
 .editor-page .topo-stage .topo-overlay,
@@ -5370,13 +5538,20 @@ textarea#lineJson.editor-json-multiple {
 .editor-canvas-toolbar,
 .editor-canvas-drawer,
 .editor-inspector,
-.editor-mode-hint,
 .editor-tools-drag {
   pointer-events: auto;
 }
 
-.editor-canvas-tools.has-inspector .editor-mode-hint {
-  display: none;
+.editor-drawing-bar {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: min(100%, 420px);
+  justify-self: center;
+}
+
+.editor-drawing-bar .editor-mode-hint {
+  max-width: 100%;
 }
 
 .editor-mode-hint {
@@ -5392,8 +5567,10 @@ textarea#lineJson.editor-json-multiple {
   font-weight: 650;
   line-height: 1.3;
   text-align: center;
+  pointer-events: none;
 }
 
+.editor-drawing-bar .editor-inspector,
 .editor-canvas-tools .editor-inspector {
   order: 1;
   display: grid;
@@ -5406,7 +5583,11 @@ textarea#lineJson.editor-json-multiple {
   padding: 10px;
 }
 
-.editor-start-inspector {
+.editor-drawing-bar .editor-restriction-inspector {
+  width: min(360px, calc(100vw - 48px));
+}
+
+.editor-drawing-bar .editor-start-inspector {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -5569,9 +5750,14 @@ textarea#lineJson.editor-json-multiple {
   font-weight: 750;
 }
 
+.editor-drawing-bar textarea#restrictionNote {
+  min-height: 56px;
+}
+
+.editor-drawing-bar .editor-inspector textarea,
 .editor-canvas-tools .editor-inspector textarea {
   width: 100%;
-  min-height: 58px;
+  min-height: 34px;
   resize: vertical;
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 10px;
@@ -6192,29 +6378,11 @@ textarea#lineJson {
 
   .topo-layout {
     grid-template-columns: minmax(240px, .52fr) minmax(0, 1fr);
-    grid-template-areas:
-      "map photo"
-      "problems photo";
     gap: 10px;
   }
 
   .topo-photo-panel {
     --topo-stage-height: clamp(360px, calc(100dvh - 320px), 540px);
-  }
-
-  .topo-map-panel {
-    grid-area: map;
-  }
-
-  .topo-layout.map-collapsed {
-    grid-template-columns: minmax(240px, .52fr) minmax(0, 1fr);
-    grid-template-areas:
-      "map photo"
-      "problems photo";
-  }
-
-  .topo-layout.no-boulder-map {
-    grid-template-areas: "problems photo";
   }
 
   .topo-layout.no-boulder-map .topo-problem-panel {
@@ -6223,7 +6391,6 @@ textarea#lineJson {
   }
 
   .topo-problem-panel {
-    grid-area: problems;
     --topo-problem-panel-max-height: min(44dvh, 420px);
     max-height: var(--topo-problem-panel-max-height);
     gap: 8px;
@@ -6232,10 +6399,6 @@ textarea#lineJson {
   .topo-index-list {
     max-height: calc(var(--topo-problem-panel-max-height) - 48px);
     padding-right: 4px;
-  }
-
-  .topo-photo-panel {
-    grid-area: photo;
   }
 
   .topo-workbench {
@@ -6713,10 +6876,31 @@ textarea#lineJson {
 
   .topo-screen {
     gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "filters"
+      "problems"
+      "photo";
+  }
+
+  .topo-screen:has(.topo-map-panel) {
+    grid-template-areas:
+      "head"
+      "map"
+      "filters"
+      "problems"
+      "photo";
   }
 
   .topo-screen-head {
+    position: relative;
+    grid-area: head;
     gap: 8px;
+  }
+
+  .topo-screen-head:has(.topo-editor-action) > div:first-child {
+    padding-right: 46px;
   }
 
   .topo-screen-head h2 {
@@ -6736,18 +6920,14 @@ textarea#lineJson {
   }
 
   .topo-head-actions .topo-editor-action {
-    justify-self: end;
+    position: absolute;
+    top: 0;
+    right: 0;
   }
 
   .topo-head-actions .secondary-action {
     min-height: 38px;
     padding: 8px 10px;
-  }
-
-  .mobile-topo-map-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .topo-editor-action {
@@ -6757,6 +6937,7 @@ textarea#lineJson {
 
   .topo-filterbar {
     position: static;
+    grid-area: filters;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     border-radius: 10px;
@@ -6779,28 +6960,12 @@ textarea#lineJson {
     grid-column: 1 / -1;
   }
 
+  .topo-rail {
+    display: contents;
+  }
+
   .topo-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "photo"
-      "problems";
-    gap: 10px;
-    align-items: start;
-  }
-
-  .topo-layout.no-boulder-map {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "photo"
-      "problems";
-  }
-
-  .topo-layout.mobile-map-open {
-    grid-template-areas:
-      "map"
-      "photo"
-      "problems";
+    display: contents;
   }
 
   .topo-map-panel {
@@ -6880,6 +7045,7 @@ textarea#lineJson {
 
   .topo-photo-panel {
     grid-area: photo;
+    scroll-margin-top: 8px;
     --topo-stage-height: min(70dvh, 520px);
   }
 
@@ -6893,14 +7059,25 @@ textarea#lineJson {
     display: block;
   }
 
-  .topo-stage {
+  .topo-photo-panel .photo-tabs {
+    flex-direction: row;
     width: 100%;
+    max-height: none;
+    margin-top: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .topo-stage {
+    width: min(100%, calc(var(--topo-stage-height) * var(--topo-photo-ratio, 1)));
     max-height: var(--topo-stage-height);
     border-radius: 10px;
   }
 
   .topo-stage img {
-    max-height: var(--topo-stage-height);
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
     object-fit: contain;
   }
 
@@ -6985,14 +7162,14 @@ textarea#lineJson {
 
   .topo-screen.topo-expanded .topo-screen-head,
   .topo-screen.topo-expanded .topo-filterbar,
+  .topo-screen.topo-expanded .topo-rail,
   .topo-screen.topo-expanded .topo-map-panel,
   .topo-screen.topo-expanded .topo-problem-panel,
   .topo-screen.topo-expanded .photo-tabs {
     display: none;
   }
 
-  .topo-screen.topo-expanded .topo-layout,
-  .topo-screen.topo-expanded .topo-layout.mobile-map-open {
+  .topo-screen.topo-expanded .topo-layout {
     display: block;
   }
 
@@ -7016,6 +7193,13 @@ textarea#lineJson {
     height: auto;
     max-height: var(--topo-stage-height);
     object-fit: contain;
+  }
+
+  .topo-screen.topo-expanded .topo-photo-nav {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
   }
 
   .topo-screen.topo-expanded .topo-selected-caption {

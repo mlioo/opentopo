@@ -92,3 +92,80 @@ function lineDirectionArrow(from, to, place = "end") {
   const format = (point) => `${point[0].toFixed(2)},${point[1].toFixed(2)}`;
   return `<polyline points="${format(left)} ${format(tip)} ${format(right)}"></polyline>`;
 }
+
+function renderedPhotoBox(frame) {
+  const img = frame.querySelector(":scope > img");
+  if (!img) return null;
+  const naturalWidth = img.naturalWidth;
+  const naturalHeight = img.naturalHeight;
+  const elemW = img.clientWidth;
+  const elemH = img.clientHeight;
+  if (!naturalWidth || !naturalHeight || elemW < 1 || elemH < 1) return null;
+
+  const fit = getComputedStyle(img).objectFit;
+  const elemRatio = elemW / elemH;
+  const imageRatio = naturalWidth / naturalHeight;
+  let width = elemW;
+  let height = elemH;
+  if (fit === "cover") {
+    if (imageRatio > elemRatio) width = elemH * imageRatio;
+    else height = elemW / imageRatio;
+  } else if (fit !== "fill") {
+    if (imageRatio > elemRatio) height = elemW / imageRatio;
+    else width = elemH * imageRatio;
+  }
+
+  return {
+    left: img.offsetLeft + ((elemW - width) / 2),
+    top: img.offsetTop + ((elemH - height) / 2),
+    width,
+    height
+  };
+}
+
+function alignTopoPhotoFrame(frame) {
+  const box = renderedPhotoBox(frame);
+  if (!box) return;
+  const left = `${box.left}px`;
+  const top = `${box.top}px`;
+  const width = `${box.width}px`;
+  const height = `${box.height}px`;
+  frame.querySelectorAll(":scope > .topo-overlay, :scope > .topo-marker-layer").forEach((layer) => {
+    layer.style.left = left;
+    layer.style.top = top;
+    layer.style.width = width;
+    layer.style.height = height;
+    layer.style.right = "auto";
+    layer.style.bottom = "auto";
+  });
+}
+
+let topoPhotoFrameObserver = null;
+
+function watchTopoPhotoFrames(root) {
+  topoPhotoFrameObserver?.disconnect();
+  topoPhotoFrameObserver = null;
+  if (!root) return;
+  const frames = [...root.querySelectorAll(".topo-stage, .topo-span-photo")];
+  if (!frames.length) return;
+
+  const align = (frame) => alignTopoPhotoFrame(frame);
+  if (typeof ResizeObserver !== "undefined") {
+    topoPhotoFrameObserver = new ResizeObserver((entries) => {
+      entries.forEach((entry) => {
+        const frame = entry.target.matches(".topo-stage, .topo-span-photo")
+          ? entry.target
+          : entry.target.closest(".topo-stage, .topo-span-photo");
+        if (frame) align(frame);
+      });
+    });
+  }
+  frames.forEach((frame) => {
+    topoPhotoFrameObserver?.observe(frame);
+    const img = frame.querySelector(":scope > img");
+    if (!img) return;
+    topoPhotoFrameObserver?.observe(img);
+    if (!img.complete) img.addEventListener("load", () => align(frame), { once: true });
+    align(frame);
+  });
+}

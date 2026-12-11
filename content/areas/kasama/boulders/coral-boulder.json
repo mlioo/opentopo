@@ -89,7 +89,12 @@
           26.9
         ]
       ],
-      "startHolds": [],
+      "startHolds": [
+        [
+          13.7,
+          52.2
+        ]
+      ],
       "restrictedHolds": [],
       "restrictedLines": [],
       "restrictionNote": ""
@@ -153,7 +158,7 @@
     {
       "id": "new-coral-boulder-4",
       "nameJa": "琉人ランジ",
-      "nameEn": "New Problem",
+      "nameEn": "Ryujin Lunge",
       "grade": "1級",
       "style": "",
       "landing": "",
@@ -202,6 +207,99 @@
           67.2,
           46.6,
           2.2
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-coral-boulder-6",
+      "nameJa": "保持柱",
+      "nameEn": "Support Pillar",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2277",
+      "line": [
+        [
+          44,
+          66.8
+        ],
+        [
+          44.1,
+          52
+        ]
+      ],
+      "startHolds": [
+        [
+          44,
+          66.8
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-coral-boulder-7",
+      "nameJa": "ジュカイン",
+      "nameEn": "Jucain?",
+      "grade": "5級",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2277",
+      "line": [
+        [
+          43.9,
+          66.8
+        ],
+        [
+          9.8,
+          73.9
+        ],
+        [
+          0.5,
+          51.8
+        ]
+      ],
+      "startHolds": [
+        [
+          43.9,
+          66.8,
+          2.5
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "Stem the two rocks and only use the start hold on the right rock. "
+    },
+    {
+      "id": "new-coral-boulder-8",
+      "nameJa": "名も無き課題",
+      "nameEn": "Problem without a name",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "coral-boulder-img-2279",
+      "line": [
+        [
+          18.6,
+          72.1
+        ],
+        [
+          20.3,
+          59.1
+        ]
+      ],
+      "startHolds": [
+        [
+          12.2,
+          74
+        ],
+        [
+          25.1,
+          70.2
         ]
       ],
       "restrictedHolds": [],
