@@ -258,13 +258,40 @@ function isMobileViewport() {
   return window.matchMedia("(max-width: 720px)").matches;
 }
 
-function scrollMobileTopoPhotoIntoView(behavior = "smooth") {
+function releaseProblemRowFocus() {
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement)) return;
+  if (active.closest(".problem-index-row, .problem-select, .representative-problem")) active.blur();
+}
+
+function scrollMobileTopoPhotoIntoView(anchorX = window.scrollX, anchorY = window.scrollY) {
   if (!isMobileViewport() || state.mobileTopoExpanded) return;
-  const photo = els.detail?.querySelector(".topo-photo-panel");
-  if (!photo) return;
-  requestAnimationFrame(() => {
-    photo.scrollIntoView({ block: "start", behavior });
-  });
+  releaseProblemRowFocus();
+  const pin = () => {
+    const max = Math.max(0, (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight);
+    const top = Math.max(0, Math.min(anchorY, max));
+    if (Math.abs(window.scrollY - top) > 1 || Math.abs(window.scrollX - anchorX) > 1) {
+      window.scrollTo(anchorX, top);
+    }
+  };
+  const glide = () => {
+    pin();
+    const panel = els.detail?.querySelector(".topo-photo-panel")
+      ?? els.detail?.querySelector(".topo-stage");
+    if (!panel) return;
+    const overflowBelow = panel.getBoundingClientRect().bottom - window.innerHeight;
+    if (overflowBelow <= 16) return;
+    const scroller = document.scrollingElement || document.documentElement;
+    const max = Math.max(0, scroller.scrollHeight - window.innerHeight);
+    const next = Math.min(max, window.scrollY + overflowBelow + 12);
+    if (next - window.scrollY < 8) return;
+    window.scrollTo({ top: next, behavior: "smooth" });
+  };
+  // Keep the current position across the rebuild, then glide to the bottom
+  // of the boulder photos so every picture is on screen.
+  pin();
+  setTimeout(pin, 0);
+  requestAnimationFrame(() => requestAnimationFrame(glide));
 }
 
 function scrollToAreaDetail() {
@@ -2772,6 +2799,7 @@ function syncProblemListSelection(selectedId) {
   // Pin the selected row near the top of the list so it isn't left at the
   // bottom of a tall panel (often below the browser fold).
   if (outOfView) {
+    if (isMobileViewport()) releaseProblemRowFocus();
     list.scrollTop += rowRect.top - listRect.top - padding;
   }
 
@@ -2811,11 +2839,14 @@ function replaceTopoPhotoPanel(area, anchor = null) {
   panel.innerHTML = renderTopoViewer(area);
   bindPhotoTopoEvents();
 
-  const restore = () => {
+  const restoreScroll = () => {
     window.scrollTo(scrollX, scrollY);
     els.detail.scrollTop = detailTop;
     const nextList = els.detail.querySelector(".topo-index-list");
     if (nextList) nextList.scrollTop = listTop;
+  };
+  const alignAnchor = () => {
+    restoreScroll();
     const nextAnchor = (keepTab ? panel.querySelector(".photo-tab.active") : null)
       ?? panel.querySelector(".topo-photo-frame")
       ?? panel;
@@ -2825,16 +2856,20 @@ function replaceTopoPhotoPanel(area, anchor = null) {
     if (scroller === els.detail) scroller.scrollTop += delta;
     else window.scrollBy(0, delta);
   };
-  restore();
-  requestAnimationFrame(restore);
+  restoreScroll();
+  requestAnimationFrame(alignAnchor);
 }
 
-function updateProblemSelectionInPlace(problemId) {
+function updateProblemSelectionInPlace(problemId, { stayOnPhoto = false } = {}) {
   const area = state.areas.find((item) => item.id === state.selectedId);
   const boulder = area?.boulders?.find((item) => item.id === state.selectedBoulderId);
   const nextProblem = boulder?.problems.find((problem) => problem.id === problemId) ?? null;
+  const currentPhotoId = state.selectedPhotoId ?? null;
+  const stayHere = stayOnPhoto && nextProblem && currentPhotoId && problemUsesPhoto(nextProblem, currentPhotoId);
   const nextPhoto = nextProblem
-    ? photoForProblem(boulder, nextProblem)
+    ? (stayHere
+      ? boulder.photos?.find((item) => item.id === currentPhotoId) ?? photoForProblem(boulder, nextProblem)
+      : photoForProblem(boulder, nextProblem))
     : displayPhotoForSelection(boulder, null);
   const nextPhotoId = nextPhoto?.id ?? null;
 
@@ -2910,7 +2945,7 @@ function selectNearestProblemFromPhoto(event) {
     .sort((a, b) => a.distance - b.distance)[0];
 
   if (nearest && nearest.distance <= 7) {
-    updateProblemSelectionInPlace(nearest.problem.id === state.selectedProblemId ? null : nearest.problem.id);
+    updateProblemSelectionInPlace(nearest.problem.id === state.selectedProblemId ? null : nearest.problem.id, { stayOnPhoto: true });
     return;
   }
 
@@ -2923,15 +2958,16 @@ function selectProblem(area, boulderId, problemId) {
   const boulder = (area.boulders ?? []).find((item) => item.id === boulderId);
   const problem = boulder?.problems.find((item) => item.id === problemId) ?? null;
   const targetPhotoId = problemLineSegments(problem)[0]?.photoId || problem?.photoId || null;
-  const samePhoto = !targetPhotoId || state.selectedPhotoId === targetPhotoId;
+  const pageScrollX = window.scrollX;
   const pageScrollY = window.scrollY;
   const detailScrollTop = els.detail.scrollTop;
   const problemListScrollTop = els.detail.querySelector(".topo-index-list")?.scrollTop ?? 0;
 
-  if (sameBoulder && samePhoto && wasInTopo && els.detail.querySelector(".topo-stage")) {
+  if (sameBoulder && wasInTopo && els.detail.querySelector(".topo-stage")) {
     const nextId = problemId === state.selectedProblemId ? null : problemId;
+    releaseProblemRowFocus();
     updateProblemSelectionInPlace(nextId);
-    if (nextId) scrollMobileTopoPhotoIntoView();
+    if (nextId) scrollMobileTopoPhotoIntoView(pageScrollX, pageScrollY);
     return;
   }
 
@@ -2939,6 +2975,7 @@ function selectProblem(area, boulderId, problemId) {
     focusBoulderOnMap(area, boulder);
   }
 
+  releaseProblemRowFocus();
   state.selectedBoulderId = boulderId;
   state.selectedProblemId = problemId;
   state.selectedPhotoId = targetPhotoId;
@@ -2947,7 +2984,7 @@ function selectProblem(area, boulderId, problemId) {
   render();
 
   if (isMobileViewport()) {
-    scrollMobileTopoPhotoIntoView(wasInTopo ? "smooth" : "auto");
+    scrollMobileTopoPhotoIntoView(pageScrollX, pageScrollY);
     return;
   }
 
@@ -3452,7 +3489,7 @@ function renderTopoViewer(area) {
 
 function bindTopoProblemTargets(root) {
   const toggle = (target) => {
-    updateProblemSelectionInPlace(target.dataset.problemId === state.selectedProblemId ? null : target.dataset.problemId);
+    updateProblemSelectionInPlace(target.dataset.problemId === state.selectedProblemId ? null : target.dataset.problemId, { stayOnPhoto: true });
   };
   root.querySelectorAll(".topo-line, .topo-start-area").forEach((target) => {
     target.addEventListener("click", (event) => {
@@ -3546,7 +3583,7 @@ function bindPhotoTopoEvents() {
       if (problemTarget) {
         event.stopPropagation();
         const problemId = problemTarget.dataset.problemId;
-        updateProblemSelectionInPlace(problemId === state.selectedProblemId ? null : problemId);
+        updateProblemSelectionInPlace(problemId === state.selectedProblemId ? null : problemId, { stayOnPhoto: true });
         return;
       }
       if (event.target.closest(".topo-selected-caption, .topo-continue")) return;

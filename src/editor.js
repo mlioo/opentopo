@@ -713,8 +713,9 @@ function retargetLinelessProblem(problem, photoId) {
   markBoulderDirty();
 }
 
-function syncPhotoForProblem(problem) {
+function syncPhotoForProblem(problem, { stayIfVisible = false } = {}) {
   if (!problem) return;
+  if (stayIfVisible && editorState.photo && problemUsesPhoto(problem, editorState.photo.id)) return;
   const startId = problemLineSegments(problem)[0]?.photoId || problem.photoId;
   if (startId) {
     const startPhoto = editorState.boulder?.photos?.find((item) => item.id === startId) ?? null;
@@ -2630,7 +2631,7 @@ function selectEditorProblemFromPhoto(event, point) {
   editorState.selectedProblemId = problemId;
   const problem = selectedProblem();
   adoptSpanForProblem(problem);
-  syncPhotoForProblem(problem);
+  syncPhotoForProblem(problem, { stayIfVisible: true });
   resetDraft();
   renderEditor();
   return true;
@@ -4800,7 +4801,7 @@ function bindEditorEvents() {
       editorState.selectedProblemId = problemId;
       const problem = selectedProblem();
       adoptSpanForProblem(problem);
-      syncPhotoForProblem(problem);
+      syncPhotoForProblem(problem, { stayIfVisible: true });
       resetDraft();
       renderEditor();
     });
