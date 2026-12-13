@@ -30,7 +30,7 @@
   "problems": [
     {
       "id": "new-boston-rock-1",
-      "nameJa": "ボストン楽部",
+      "nameJa": "ボストン倶楽部",
       "nameEn": "Boston Club",
       "grade": "1段",
       "style": "",
@@ -53,7 +53,7 @@
     },
     {
       "id": "new-boston-rock-2",
-      "nameJa": "ワシントン楽部",
+      "nameJa": "ワシントン倶楽部",
       "nameEn": "Washington club",
       "grade": "2級",
       "style": "",

@@ -22,22 +22,6 @@
   ],
   "problems": [
     {
-      "id": "kasama-051-unknown",
-      "guideNumber": 51,
-      "nameJa": "?",
-      "nameEn": "?",
-      "grade": "ungraded",
-      "gradeRaw": "?",
-      "style": "unknown",
-      "landing": "unknown",
-      "line": [],
-      "sourceBoulder": "ボス岩",
-      "photoId": "",
-      "startHolds": [],
-      "restrictedHolds": [],
-      "restrictedLines": []
-    },
-    {
       "id": "kasama-052-the-big-boss",
       "guideNumber": 52,
       "nameJa": "The Big Boss",
