@@ -148,7 +148,7 @@
     {
       "id": "new-love-rock-4",
       "nameJa": "グリコ",
-      "nameEn": "グリコ",
+      "nameEn": "Glico",
       "grade": "",
       "style": "",
       "landing": "",
@@ -226,27 +226,19 @@
       "grade": "2段",
       "style": "",
       "landing": "",
-      "photoId": "love-touch-1",
+      "photoId": "love-touch-2",
       "line": [
         [
           33,
           63.6
         ],
         [
-          17.8,
-          49.4
+          63.7,
+          47.1
         ],
         [
-          33.5,
-          56.2
-        ],
-        [
-          42.6,
-          55.9
-        ],
-        [
-          37.2,
-          6.6
+          85.6,
+          50.3
         ]
       ],
       "startHolds": [
@@ -260,12 +252,25 @@
       "restrictionNote": "",
       "segments": [
         {
-          "photoId": "love-touch-1",
+          "photoId": "love-touch-2",
           "line": [
             [
               33,
               63.6
             ],
+            [
+              63.7,
+              47.1
+            ],
+            [
+              85.6,
+              50.3
+            ]
+          ]
+        },
+        {
+          "photoId": "love-touch-1",
+          "line": [
             [
               17.8,
               49.4
@@ -281,23 +286,6 @@
             [
               37.2,
               6.6
-            ]
-          ]
-        },
-        {
-          "photoId": "love-touch-2",
-          "line": [
-            [
-              33,
-              63.6
-            ],
-            [
-              63.7,
-              47.1
-            ],
-            [
-              85.6,
-              50.3
             ]
           ]
         }
