@@ -1,0 +1,80 @@
+{
+  "id": "kasama-new-boulder-6",
+  "guideLetter": "W",
+  "nameJa": "ワニワニ",
+  "nameEn": "Aligator Aligator",
+  "map": {
+    "x": 51.4,
+    "y": 58.3
+  },
+  "coordinates": {
+    "lat": 36.381672,
+    "lng": 140.268336
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-6-img-2374",
+      "src": "boulders/kasama-new-boulder-6/kasama-new-boulder-6-img-2374.jpg",
+      "caption": "IMG_2374",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-aligator-aligator-1",
+      "nameJa": "ワニワニ",
+      "nameEn": "Aligator Aligator",
+      "grade": "3級",
+      "style": "technical",
+      "landing": "",
+      "photoId": "kasama-new-boulder-6-img-2374",
+      "line": [
+        [
+          53,
+          58.3
+        ],
+        [
+          55.7,
+          35.1
+        ]
+      ],
+      "startHolds": [
+        [
+          31.9,
+          59.9
+        ],
+        [
+          74.1,
+          56.6
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "Start upside-down and mantle up "
+    },
+    {
+      "id": "new-aligator-aligator-2",
+      "nameJa": "ワニワニハンドSD",
+      "nameEn": "Aligator Aligator Hand Sit",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-6-img-2374",
+      "line": [
+        [
+          24.5,
+          52.6
+        ],
+        [
+          46.2,
+          27.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "Start separately with the gap on the left and the gap under the rock, and get through the gap between the rocks"
+    }
+  ]
+}

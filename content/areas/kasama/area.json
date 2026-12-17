@@ -45,12 +45,12 @@
   ],
   "gradeMin": "10級",
   "gradeMax": "2段",
-  "problemCount": 73,
+  "problemCount": 118,
   "map": {
     "x": 72,
     "y": 57
   },
-  "updated": "2026-12-09",
+  "updated": "2026-12-17",
   "summary": "Granite with classic slabs, mantles, cracks, and traverses.",
   "accessNote": "Use accepted parking only and confirm current approach details locally before visiting.",
   "rules": [
@@ -76,7 +76,16 @@
     "boulders/mumei-iwa.json",
     "boulders/simple-rock.json",
     "boulders/goldfinger.json",
-    "boulders/coral-boulder.json"
+    "boulders/coral-boulder.json",
+    "boulders/kasama-new-boulder.json",
+    "boulders/kasama-new-boulder-2.json",
+    "boulders/kasama-new-boulder-3.json",
+    "boulders/kasama-new-boulder-4.json",
+    "boulders/kasama-new-boulder-5.json",
+    "boulders/kasama-new-boulder-6.json",
+    "boulders/kasama-new-boulder-7.json",
+    "boulders/kasama-new-boulder-8.json",
+    "boulders/kasama-new-boulder-9.json"
   ],
   "summaryEn": "Granite with classic slabs, mantles, cracks, and traverses.",
   "summaryJa": "スラブ、マントル、クラック、トラバースが揃う花崗岩。",

@@ -3,9 +3,13 @@
   "guideLetter": "O",
   "nameJa": "無名岩",
   "nameEn": "Unknown",
+  "coordinates": {
+    "lat": 36.381311,
+    "lng": 140.269004
+  },
   "map": {
-    "x": 50,
-    "y": 50
+    "x": 58.4,
+    "y": 63
   },
   "photos": [
     {
@@ -37,6 +41,33 @@
         [
           80.8,
           32.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-unknown-2",
+      "nameJa": "無名",
+      "nameEn": "Unknown",
+      "grade": "ungraded",
+      "style": "",
+      "landing": "",
+      "photoId": "mumei-iwa-img-2270",
+      "line": [
+        [
+          41.3,
+          58.5
+        ],
+        [
+          62.6,
+          43.5
+        ],
+        [
+          60.5,
+          23.6
         ]
       ],
       "startHolds": [],

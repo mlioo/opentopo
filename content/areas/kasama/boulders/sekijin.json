@@ -113,6 +113,71 @@
       "restrictedHolds": [],
       "restrictedLines": [],
       "restrictionNote": ""
+    },
+    {
+      "id": "new-sekijin-5",
+      "nameJa": "石器人トラバースSD",
+      "nameEn": "Sekkijin traverse sit",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "sekijin-main",
+      "line": [
+        [
+          23.6,
+          70.5
+        ],
+        [
+          25.2,
+          55.1
+        ],
+        [
+          56.5,
+          7.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-sekijin-6",
+      "nameJa": "花粉症",
+      "nameEn": "Hay Fever",
+      "grade": "1級",
+      "style": "slab",
+      "landing": "",
+      "photoId": "sekijin-main",
+      "line": [
+        [
+          60.3,
+          86.2
+        ],
+        [
+          58.3,
+          38.9
+        ],
+        [
+          49.1,
+          2.9
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            74.8,
+            62.2
+          ],
+          [
+            54.3,
+            5.2
+          ]
+        ]
+      ],
+      "restrictionNote": "Arete is off"
     }
   ]
 }

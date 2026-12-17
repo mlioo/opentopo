@@ -1,0 +1,213 @@
+{
+  "id": "kasama-new-boulder-4",
+  "guideLetter": "U",
+  "nameJa": "扇岩",
+  "nameEn": "Fan Boulder",
+  "map": {
+    "x": 54,
+    "y": 55.6
+  },
+  "coordinates": {
+    "lat": 36.381875,
+    "lng": 140.268583
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-4-img-2287",
+      "src": "boulders/kasama-new-boulder-4/kasama-new-boulder-4-img-2287.jpg",
+      "caption": "IMG_2287",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "kasama-new-boulder-4-img-2288",
+      "src": "boulders/kasama-new-boulder-4/kasama-new-boulder-4-img-2288.jpg",
+      "caption": "IMG_2288",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-fan-boulder-1",
+      "nameJa": "ターゲット",
+      "nameEn": "Target",
+      "grade": "3級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-4-img-2287",
+      "line": [
+        [
+          58.6,
+          76.9
+        ],
+        [
+          51.4,
+          19.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "dangerousLanding": true
+    },
+    {
+      "id": "new-fan-boulder-2",
+      "nameJa": "スパークカンテ",
+      "nameEn": "Spark Arete",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-4-img-2288",
+      "line": [
+        [
+          55.7,
+          51.6
+        ],
+        [
+          56,
+          32.3
+        ],
+        [
+          41,
+          19.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-fan-boulder-3",
+      "nameJa": "スパークフェース",
+      "nameEn": "Space Face",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-4-img-2288",
+      "line": [
+        [
+          87.2,
+          48.8
+        ],
+        [
+          71.9,
+          25.9
+        ]
+      ],
+      "startHolds": [
+        [
+          87.2,
+          48.8
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-fan-boulder-4",
+      "nameJa": "スパークトラ",
+      "nameEn": "Spark Traverse ",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-4-img-2288",
+      "line": [
+        [
+          38.5,
+          51.6
+        ],
+        [
+          17.9,
+          42.1
+        ],
+        [
+          20.3,
+          16
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-fan-boulder-5",
+      "nameJa": "スパークトラバース",
+      "nameEn": "Spark Traverse 2",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-4-img-2288",
+      "line": [
+        [
+          76.4,
+          63.7
+        ],
+        [
+          37.9,
+          52.5
+        ],
+        [
+          17,
+          42.5
+        ],
+        [
+          19.5,
+          12.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-fan-boulder-6",
+      "nameJa": "スパークトラバースSD",
+      "nameEn": "Spark Traverse SD",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-4-img-2288",
+      "line": [
+        [
+          56.8,
+          70.4
+        ],
+        [
+          56,
+          58.1
+        ],
+        [
+          36.9,
+          51.1
+        ],
+        [
+          16.6,
+          42.5
+        ],
+        [
+          19.9,
+          12.9
+        ]
+      ],
+      "startHolds": [
+        [
+          76.7,
+          63.2
+        ],
+        [
+          36.8,
+          77.6
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

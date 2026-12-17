@@ -1,0 +1,113 @@
+{
+  "id": "kasama-new-boulder-9",
+  "guideLetter": "Z",
+  "nameJa": "ハングマン",
+  "nameEn": "Hangman",
+  "map": {
+    "x": 57.8,
+    "y": 63.5
+  },
+  "coordinates": {
+    "lat": 36.381274,
+    "lng": 140.268953
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-9-img-2272",
+      "src": "boulders/kasama-new-boulder-9/kasama-new-boulder-9-img-2272.jpg",
+      "caption": "IMG_2272",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-hangman-1",
+      "nameJa": "ファックマン",
+      "nameEn": "F *ckman",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-9-img-2272",
+      "line": [
+        [
+          53.7,
+          29.7
+        ],
+        [
+          52.6,
+          19.4
+        ]
+      ],
+      "startHolds": [
+        [
+          53.7,
+          29.7,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            21.5,
+            22.4
+          ],
+          [
+            38.2,
+            15.8
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-hangman-2",
+      "nameJa": "ファックマンlow",
+      "nameEn": "F*ckman low",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-9-img-2272",
+      "line": [
+        [
+          37.7,
+          57.1
+        ],
+        [
+          52.8,
+          29.3
+        ],
+        [
+          52.8,
+          19.3
+        ]
+      ],
+      "startHolds": [
+        [
+          37.7,
+          57.1,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            21.2,
+            26
+          ],
+          [
+            27.1,
+            17.8
+          ],
+          [
+            37.1,
+            16
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    }
+  ]
+}

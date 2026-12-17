@@ -1,0 +1,198 @@
+{
+  "id": "kasama-new-boulder-3",
+  "guideLetter": "T",
+  "nameJa": "ゴールドフィンガー",
+  "nameEn": "Gold Finger",
+  "map": {
+    "x": 52.8,
+    "y": 53.4
+  },
+  "coordinates": {
+    "lat": 36.382041,
+    "lng": 140.268467
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-3-img-2246",
+      "src": "boulders/kasama-new-boulder-3/kasama-new-boulder-3-img-2246.jpg",
+      "caption": "IMG_2246",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "kasama-new-boulder-3-img-2247",
+      "src": "boulders/kasama-new-boulder-3/kasama-new-boulder-3-img-2247.jpg",
+      "caption": "IMG_2247",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-gold-finger-1",
+      "nameJa": "ゴールドフィンガー",
+      "nameEn": "Gold Finger",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-3-img-2246",
+      "line": [
+        [
+          41.3,
+          65.7
+        ],
+        [
+          48.5,
+          51.1
+        ],
+        [
+          40,
+          17.2
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-gold-finger-2",
+      "nameJa": "カンテ",
+      "nameEn": "Arete",
+      "grade": "6級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-3-img-2246",
+      "line": [
+        [
+          67.3,
+          62.3
+        ],
+        [
+          62.8,
+          10.9
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-gold-finger-3",
+      "nameJa": "ゴールドフィンガー左カンテ",
+      "nameEn": "Gold Finger Left Arete",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-3-img-2247",
+      "line": [
+        [
+          48.6,
+          62.8
+        ],
+        [
+          56,
+          43.8
+        ],
+        [
+          24,
+          44.8
+        ],
+        [
+          45.6,
+          19.4
+        ]
+      ],
+      "startHolds": [
+        [
+          39.4,
+          68
+        ],
+        [
+          57.9,
+          57.5
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-gold-finger-4",
+      "nameJa": "ゴールドフィンガー左カンテ直上",
+      "nameEn": "Gold Finger Left Arete Direct",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-3-img-2247",
+      "line": [
+        [
+          49,
+          62.4
+        ],
+        [
+          57,
+          42.1
+        ],
+        [
+          66.9,
+          22
+        ],
+        [
+          78.1,
+          14.9
+        ]
+      ],
+      "startHolds": [
+        [
+          39.4,
+          67.4
+        ],
+        [
+          58.5,
+          57.3
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-gold-finger-5",
+      "nameJa": "ゴールドフィンガー左カンテ Var",
+      "nameEn": "Gold Finger Left Arete Var",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-3-img-2247",
+      "line": [
+        [
+          39.8,
+          67.4
+        ],
+        [
+          56.2,
+          43.9
+        ],
+        [
+          24.3,
+          44.9
+        ],
+        [
+          45.4,
+          19.4
+        ]
+      ],
+      "startHolds": [
+        [
+          39.8,
+          67.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

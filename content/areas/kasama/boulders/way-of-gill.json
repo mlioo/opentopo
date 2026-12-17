@@ -1,7 +1,7 @@
 {
   "id": "way-of-gill",
-  "nameJa": "石倉岩 / ギル岩",
-  "nameEn": "Ishikura / Gill Rocks",
+  "nameJa": "ギル岩",
+  "nameEn": "Gill Rock",
   "guideLetter": "B",
   "coordinates": {
     "lat": 36.382043,
@@ -63,7 +63,10 @@
       ],
       "sourceBoulder": "ギル岩",
       "restrictionNote": "",
-      "photoId": "way-of-gill-main"
+      "photoId": "way-of-gill-main",
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": []
     },
     {
       "id": "kasama-005-super-star",

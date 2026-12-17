@@ -287,6 +287,203 @@
         ]
       ],
       "restrictionNote": "The right crack is off"
+    },
+    {
+      "id": "new-subway-5",
+      "nameJa": "トランスファーSD",
+      "nameEn": "Traverse Sit",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "subway-img-2231",
+      "line": [
+        [
+          25.1,
+          67.7
+        ],
+        [
+          34.2,
+          49
+        ],
+        [
+          50.1,
+          21.2
+        ],
+        [
+          64,
+          1.1
+        ]
+      ],
+      "startHolds": [
+        [
+          25.1,
+          67.7,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "segments": [
+        {
+          "photoId": "subway-img-2231",
+          "line": [
+            [
+              25.1,
+              67.7
+            ],
+            [
+              34.2,
+              49
+            ],
+            [
+              50.1,
+              21.2
+            ],
+            [
+              64,
+              1.1
+            ]
+          ]
+        },
+        {
+          "photoId": "subway-img-2230",
+          "line": [
+            [
+              14.2,
+              51.4
+            ],
+            [
+              24.1,
+              32.8
+            ],
+            [
+              38.3,
+              17.5
+            ],
+            [
+              63.3,
+              9.6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-subway-6",
+      "nameJa": "ヒージャー",
+      "nameEn": "Heater",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "subway-img-2232",
+      "line": [
+        [
+          33.8,
+          67.1
+        ],
+        [
+          28.8,
+          43.7
+        ],
+        [
+          32.3,
+          28.8
+        ]
+      ],
+      "startHolds": [
+        [
+          24.2,
+          63.9,
+          4
+        ],
+        [
+          43.4,
+          70.3,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-subway-7",
+      "nameJa": "リップ無しトラバース",
+      "nameEn": "No Lip traverse",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "subway-img-2230",
+      "line": [
+        [
+          95.2,
+          54.2
+        ],
+        [
+          67,
+          53
+        ],
+        [
+          65.1,
+          9.2
+        ]
+      ],
+      "startHolds": [
+        [
+          95.2,
+          54.2
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            95.8,
+            49.6
+          ],
+          [
+            89,
+            45.6
+          ],
+          [
+            83,
+            39.9
+          ],
+          [
+            79.4,
+            29.5
+          ],
+          [
+            73.6,
+            16.3
+          ]
+        ]
+      ],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-subway-8",
+      "nameJa": "無名SD",
+      "nameEn": "No Name SD",
+      "grade": "6級",
+      "style": "",
+      "landing": "",
+      "photoId": "subway-img-2230",
+      "line": [
+        [
+          68.1,
+          78
+        ],
+        [
+          64.9,
+          8.9
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     }
   ]
 }

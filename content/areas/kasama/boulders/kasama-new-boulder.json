@@ -1,0 +1,101 @@
+{
+  "id": "kasama-new-boulder",
+  "guideLetter": "R",
+  "nameJa": "おきつね岩",
+  "nameEn": "Okitsune",
+  "map": {
+    "x": 37.6,
+    "y": 37.5
+  },
+  "coordinates": {
+    "lat": 36.383252,
+    "lng": 140.267011
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-img-2227",
+      "src": "boulders/kasama-new-boulder/kasama-new-boulder-img-2227.jpg",
+      "caption": "IMG_2227",
+      "width": 900,
+      "height": 1200
+    },
+    {
+      "id": "kasama-new-boulder-img-2228",
+      "src": "boulders/kasama-new-boulder/kasama-new-boulder-img-2228.jpg",
+      "caption": "IMG_2228",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-okitsune-1",
+      "nameJa": "おきつねさん(背中)",
+      "nameEn": "Okitsune back",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-img-2227",
+      "line": [
+        [
+          38.8,
+          46.1
+        ],
+        [
+          52.6,
+          39.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-okitsune-2",
+      "nameJa": "おきつねさん(右面)",
+      "nameEn": "Okitsune Left",
+      "grade": "5級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-img-2227",
+      "line": [
+        [
+          62,
+          61
+        ],
+        [
+          58.6,
+          45.3
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-okitsune-3",
+      "nameJa": "おきつねさん(正面)",
+      "nameEn": "Okitsune Face",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-img-2228",
+      "line": [
+        [
+          60.3,
+          58.4
+        ],
+        [
+          53.3,
+          43.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

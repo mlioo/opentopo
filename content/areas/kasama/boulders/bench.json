@@ -25,6 +25,13 @@
       "caption": "IMG_2234",
       "width": 1200,
       "height": 900
+    },
+    {
+      "id": "bench-img-2241",
+      "src": "boulders/bench/bench-img-2241.jpg",
+      "caption": "IMG_2241",
+      "width": 900,
+      "height": 1200
     }
   ],
   "problems": [
@@ -265,6 +272,46 @@
           ]
         }
       ]
+    },
+    {
+      "id": "new-bench-area-6",
+      "nameJa": "LittleGg",
+      "nameEn": "Little Uncle ",
+      "grade": "3級",
+      "style": "",
+      "landing": "",
+      "photoId": "bench-img-2241",
+      "line": [
+        [
+          19.9,
+          51.8
+        ],
+        [
+          26.6,
+          32.5
+        ],
+        [
+          44.4,
+          27.3
+        ],
+        [
+          54.7,
+          19.9
+        ]
+      ],
+      "startHolds": [
+        [
+          37.5,
+          58.1
+        ],
+        [
+          2.4,
+          45.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     }
   ]
 }

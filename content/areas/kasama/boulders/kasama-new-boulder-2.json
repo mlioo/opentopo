@@ -1,0 +1,65 @@
+{
+  "id": "kasama-new-boulder-2",
+  "guideLetter": "S",
+  "nameJa": "ベンチ横周辺2",
+  "nameEn": "Bench Area boulder 2",
+  "map": {
+    "x": 47.9,
+    "y": 47.3
+  },
+  "coordinates": {
+    "lat": 36.382505,
+    "lng": 140.268003
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-2-img-2240",
+      "src": "boulders/kasama-new-boulder-2/kasama-new-boulder-2-img-2240.jpg",
+      "caption": "IMG_2240",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-bench-area-boulder-2-1",
+      "nameJa": "5時57分",
+      "nameEn": "57 past 5",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-2-img-2240",
+      "line": [
+        [
+          34.7,
+          68.3
+        ],
+        [
+          40,
+          48.6
+        ],
+        [
+          70.4,
+          20
+        ],
+        [
+          76.4,
+          0
+        ]
+      ],
+      "startHolds": [
+        [
+          43.7,
+          69.9
+        ],
+        [
+          25.6,
+          66.8
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

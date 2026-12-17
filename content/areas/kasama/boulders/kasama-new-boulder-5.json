@@ -1,0 +1,199 @@
+{
+  "id": "kasama-new-boulder-5",
+  "guideLetter": "V",
+  "nameJa": "インセンスの岩",
+  "nameEn": "Incense",
+  "map": {
+    "x": 55.8,
+    "y": 54.2
+  },
+  "coordinates": {
+    "lat": 36.381983,
+    "lng": 140.268754
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-5-img-2285",
+      "src": "boulders/kasama-new-boulder-5/kasama-new-boulder-5-img-2285.jpg",
+      "caption": "IMG_2285",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "kasama-new-boulder-5-img-2286",
+      "src": "boulders/kasama-new-boulder-5/kasama-new-boulder-5-img-2286.jpg",
+      "caption": "IMG_2286",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-incense-1",
+      "nameJa": "インセンスSD",
+      "nameEn": "New Problem",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-5-img-2285",
+      "line": [
+        [
+          57.3,
+          49.9
+        ],
+        [
+          40.6,
+          34.7
+        ],
+        [
+          20.4,
+          32.4
+        ],
+        [
+          19.5,
+          29.1
+        ]
+      ],
+      "startHolds": [
+        [
+          57.3,
+          49.9,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-incense-2",
+      "nameJa": "フレグランス",
+      "nameEn": "Fragrance",
+      "grade": "3級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-5-img-2285",
+      "line": [
+        [
+          22.5,
+          43.7
+        ],
+        [
+          29,
+          33.1
+        ],
+        [
+          41.2,
+          34.3
+        ],
+        [
+          51.4,
+          28.8
+        ],
+        [
+          54.2,
+          21.5
+        ]
+      ],
+      "startHolds": [
+        [
+          22.5,
+          43.7,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-incense-3",
+      "nameJa": "扇岩下SD",
+      "nameEn": "Below the fan boulder",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-5-img-2285",
+      "line": [
+        [
+          22.3,
+          43.3
+        ],
+        [
+          19.6,
+          29.1
+        ]
+      ],
+      "startHolds": [
+        [
+          22.3,
+          43.3,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-incense-4",
+      "nameJa": "カンテ",
+      "nameEn": "Arete",
+      "grade": "6級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-5-img-2285",
+      "line": [
+        [
+          81.7,
+          46.5
+        ],
+        [
+          83.1,
+          25.2
+        ],
+        [
+          75.6,
+          17.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-incense-5",
+      "nameJa": "千年歩行",
+      "nameEn": "Thousand Year Walk",
+      "grade": "1級",
+      "style": "slab, crimp, highball",
+      "landing": "",
+      "photoId": "kasama-new-boulder-5-img-2286",
+      "line": [
+        [
+          31.1,
+          48.4
+        ],
+        [
+          50.2,
+          33.9
+        ],
+        [
+          49.5,
+          25.2
+        ]
+      ],
+      "startHolds": [
+        [
+          31.1,
+          48.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "The landing is extremely dangerous and the holds are loose. Proceed with caution",
+      "dangerousLanding": true
+    }
+  ]
+}

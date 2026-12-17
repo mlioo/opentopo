@@ -379,6 +379,50 @@
       "restrictedHolds": [],
       "restrictedLines": [],
       "restrictionNote": ""
+    },
+    {
+      "id": "new-simple-rock-13",
+      "nameJa": "夢見月",
+      "nameEn": "Third Lunar Month",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "simple-rock-img-2255",
+      "line": [
+        [
+          42.5,
+          70
+        ],
+        [
+          36.3,
+          56.4
+        ],
+        [
+          31.5,
+          46.6
+        ],
+        [
+          6.7,
+          49.4
+        ],
+        [
+          20.3,
+          38.8
+        ],
+        [
+          29,
+          35.2
+        ]
+      ],
+      "startHolds": [
+        [
+          42.5,
+          70
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     }
   ]
 }

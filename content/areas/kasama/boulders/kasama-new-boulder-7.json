@@ -1,0 +1,80 @@
+{
+  "id": "kasama-new-boulder-7",
+  "guideLetter": "X",
+  "nameJa": "谷渡りの岩",
+  "nameEn": "Valley Rock",
+  "map": {
+    "x": 55.8,
+    "y": 49.6
+  },
+  "coordinates": {
+    "lat": 36.382328,
+    "lng": 140.26876
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-7-img-2380",
+      "src": "boulders/kasama-new-boulder-7/kasama-new-boulder-7-img-2380.jpg",
+      "caption": "IMG_2380",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-valley-rock-1",
+      "nameJa": "谷渡り",
+      "nameEn": "Valley Crossing",
+      "grade": "",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-7-img-2380",
+      "line": [
+        [
+          71.3,
+          65.7
+        ],
+        [
+          54.5,
+          44.3
+        ],
+        [
+          38.4,
+          39.8
+        ],
+        [
+          36.9,
+          30.6
+        ]
+      ],
+      "startHolds": [
+        [
+          84.1,
+          62.3
+        ],
+        [
+          58.6,
+          69
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            82.1,
+            57.3
+          ],
+          [
+            63.8,
+            39.2
+          ],
+          [
+            47.1,
+            32.6
+          ]
+        ]
+      ],
+      "restrictionNote": "Start inverted"
+    }
+  ]
+}

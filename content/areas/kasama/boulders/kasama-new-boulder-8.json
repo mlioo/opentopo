@@ -1,0 +1,115 @@
+{
+  "id": "kasama-new-boulder-8",
+  "guideLetter": "Y",
+  "nameJa": "ハングマンの岩",
+  "nameEn": "Hang Man",
+  "map": {
+    "x": 58.3,
+    "y": 62.1
+  },
+  "coordinates": {
+    "lat": 36.381382,
+    "lng": 140.268996
+  },
+  "photos": [
+    {
+      "id": "kasama-new-boulder-8-img-2265",
+      "src": "boulders/kasama-new-boulder-8/kasama-new-boulder-8-img-2265.jpg",
+      "caption": "IMG_2265",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-hang-man-1",
+      "nameJa": "ハングマン",
+      "nameEn": "Hang Man",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-8-img-2265",
+      "line": [
+        [
+          35,
+          50
+        ],
+        [
+          35.7,
+          37.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-hang-man-2",
+      "nameJa": "q番",
+      "nameEn": "Q-Ban",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-8-img-2265",
+      "line": [
+        [
+          9.4,
+          74.1
+        ],
+        [
+          27.6,
+          59.2
+        ],
+        [
+          35.5,
+          37.1
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-hang-man-3",
+      "nameJa": "ピーマン亭",
+      "nameEn": "Green Pepper Pavilion",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "kasama-new-boulder-8-img-2265",
+      "line": [
+        [
+          83.5,
+          48.4
+        ],
+        [
+          75.6,
+          43.6
+        ],
+        [
+          55.3,
+          45.5
+        ],
+        [
+          34.4,
+          43.5
+        ],
+        [
+          35,
+          37
+        ]
+      ],
+      "startHolds": [
+        [
+          83.5,
+          48.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "Start as far right as possible then traverse over into hangman"
+    }
+  ]
+}
