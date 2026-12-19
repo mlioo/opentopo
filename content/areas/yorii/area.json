@@ -1,0 +1,132 @@
+{
+  "id": "yorii",
+  "nameJa": "寄居ボルダー",
+  "nameEn": "Yorii Boulders",
+  "prefecture": "Saitama",
+  "region": "Kanto",
+  "accessStatus": "sensitive",
+  "season": [
+    "autumn",
+    "winter",
+    "spring"
+  ],
+  "bestSeason": [
+    "autumn",
+    "winter"
+  ],
+  "coordinates": {
+    "lat": 36.1139167,
+    "lng": 139.2010833
+  },
+  "approachMinutes": 5,
+  "trainFriendly": true,
+  "station": {
+    "nameEn": "Yorii Station",
+    "nameJa": "寄居駅"
+  },
+  "parking": "limited",
+  "parkingLots": [
+    {
+      "name": "Suzumenomiya Park parking",
+      "nameJa": "雀宮公園駐車場",
+      "nameEn": "Suzumenomiya Park parking",
+      "type": "free",
+      "capacity": 21,
+      "coordinates": {
+        "lat": 36.1133237,
+        "lng": 139.1985533
+      },
+      "googleMapsUrl": "https://maps.app.goo.gl/CqvKCwd5Je9Fu6DL7",
+      "notes": "Free park lot with a toilet, about 21 cars. Hours follow the park: 9:00–17:00 from April to September, and 9:00–16:00 from October to March. Walk about 5 minutes down to the Arakawa riverbed. Confirm current hours before visiting.",
+      "notesEn": "Free park lot with a toilet, about 21 cars. Hours follow the park: 9:00–17:00 from April to September, and 9:00–16:00 from October to March. Walk about 5 minutes down to the Arakawa riverbed. Confirm current hours before visiting.",
+      "notesJa": "トイレ付きの無料公園駐車場。約21台。利用時間は公園に準じ、4〜9月は9:00〜17:00、10〜3月は9:00〜16:00。荒川の河原まで徒歩約5分。訪問前に最新の利用時間を確認してください。",
+      "warnings": [
+        "The lot closes with the park. Do not leave a car after closing time.",
+        "Do not park on nearby streets, in private lots, or in front of shops.",
+        "This is a public park used by local residents. Park considerately."
+      ],
+      "warningsEn": [
+        "The lot closes with the park. Do not leave a car after closing time.",
+        "Do not park on nearby streets, in private lots, or in front of shops.",
+        "This is a public park used by local residents. Park considerately."
+      ],
+      "warningsJa": [
+        "駐車場は公園の閉園に合わせて閉まります。閉園後に車を残さないでください。",
+        "周辺の路上、私有地、店舗前には駐車しないでください。",
+        "地域住民も使う公園です。配慮して駐車してください。"
+      ]
+    }
+  ],
+  "rockTypes": [
+    "chert"
+  ],
+  "toilets": true,
+  "washrooms": [
+    {
+      "name": "Suzumenomiya Park parking toilet",
+      "nameJa": "雀宮公園駐車場内トイレ",
+      "nameEn": "Suzumenomiya Park parking toilet",
+      "coordinates": {
+        "lat": 36.113099,
+        "lng": 139.198584
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=36.113099,139.198584",
+      "notes": "Public toilet in the park parking lot. Confirm current opening and access.",
+      "notesEn": "Public toilet in the park parking lot. Confirm current opening and access.",
+      "notesJa": "公園駐車場内の公衆トイレ。利用時間や利用可否は最新情報を確認してください。"
+    }
+  ],
+  "styles": [
+    "power",
+    "mantle",
+    "slab",
+    "arete",
+    "traverse"
+  ],
+  "gradeMin": "",
+  "gradeMax": "",
+  "updated": "2026-12-19",
+  "summary": "Small chert bouldering area on the Arakawa riverbed in Yorii. Big Boulder is the main landmark, with a short walk from Suzumenomiya Park.",
+  "summaryEn": "Small chert bouldering area on the Arakawa riverbed in Yorii. Big Boulder is the main landmark, with a short walk from Suzumenomiya Park.",
+  "summaryJa": "寄居の荒川河原にある小さなチャートのボルダーエリア。ビッグボルダーが目印で、雀宮公園からすぐ。",
+  "accessNote": "Park at Suzumenomiya Park and walk about 5 minutes down to the riverbed. From Yorii Station the walk is about 15 minutes; from Tamayodo Station it is about 10 minutes. Houses are close by, so keep noise down and do not climb at night. The riverbed can flood or stay wet after rain. Confirm current parking hours and access before visiting.",
+  "accessNoteEn": "Park at Suzumenomiya Park and walk about 5 minutes down to the riverbed. From Yorii Station the walk is about 15 minutes; from Tamayodo Station it is about 10 minutes. Houses are close by, so keep noise down and do not climb at night. The riverbed can flood or stay wet after rain. Confirm current parking hours and access before visiting.",
+  "accessNoteJa": "雀宮公園に駐車し、河原まで徒歩約5分。寄居駅から徒歩約15分、玉淀駅から徒歩約10分。住宅が近いため、騒音に注意し、夜間のクライミングはしないでください。雨の後は河原が冠水したり濡れたままになったりします。訪問前に駐車場の利用時間と最新のアクセスを確認してください。",
+  "rules": [
+    "No night climbing",
+    "Keep noise low",
+    "Use accepted parking only",
+    "Do not park on streets, private land, or in front of shops",
+    "Leave before the park parking closes",
+    "Pack out trash",
+    "Watch river levels after rain"
+  ],
+  "rulesEn": [
+    "No night climbing",
+    "Keep noise low",
+    "Use accepted parking only",
+    "Do not park on streets, private land, or in front of shops",
+    "Leave before the park parking closes",
+    "Pack out trash",
+    "Watch river levels after rain"
+  ],
+  "rulesJa": [
+    "夜間クライミング禁止",
+    "騒音に注意",
+    "指定の駐車場のみ利用",
+    "路上・私有地・店舗前には駐車しない",
+    "公園駐車場の閉園前に出る",
+    "ゴミは持ち帰る",
+    "雨の後は水位に注意"
+  ],
+  "references": [
+    {
+      "nameEn": "Yorii boulder area guide",
+      "nameJa": "寄居ボルダーガイド",
+      "url": "http://www.honjo.gr.jp/iori/area_guide/yorii.html"
+    }
+  ],
+  "boulders": [
+    "boulders/big-boulder.json"
+  ]
+}

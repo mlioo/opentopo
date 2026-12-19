@@ -205,6 +205,7 @@ const state = {
   topoMapCollapsed: false,
   mobileTopoExpanded: false,
   showAllTopoLines: true,
+  hideSelectedLine: false,
   pdfLayout: ["1", "2", "4"].includes(localStorage.getItem("opentopo-pdf-layout")) ? localStorage.getItem("opentopo-pdf-layout") : "1",
   pdfLanguage: ["en", "ja"].includes(localStorage.getItem("opentopo-pdf-language")) ? localStorage.getItem("opentopo-pdf-language") : "",
   pdfGradeScale: ["jp", "v", "font"].includes(localStorage.getItem("opentopo-pdf-grade-scale")) ? localStorage.getItem("opentopo-pdf-grade-scale") : "",
@@ -574,6 +575,8 @@ const translations = {
     "topo.selectedProblem": "Selected problem",
     "topo.showAllLines": "Show all lines",
     "topo.hideAllLines": "Selected only",
+    "topo.hideLine": "Hide line",
+    "topo.showLine": "Show line",
     "topo.continuesNext": "Continues",
     "topo.continuesPrev": "Continued",
     "topo.continuesNextLabel": "Show the rest of this line on the next photo",
@@ -859,6 +862,8 @@ const translations = {
     "topo.selectedProblem": "選択中の課題",
     "topo.showAllLines": "全ライン表示",
     "topo.hideAllLines": "選択中のみ",
+    "topo.hideLine": "ラインを隠す",
+    "topo.showLine": "ラインを表示",
     "topo.continuesNext": "続く",
     "topo.continuesPrev": "続き",
     "topo.continuesNextLabel": "次の写真でこのラインの続きを表示",
@@ -2880,6 +2885,7 @@ function updateProblemSelectionInPlace(problemId, { stayOnPhoto = false } = {}) 
       refreshAllTopoStages(boulder);
       syncSelectedProblemCaption(nextProblem, boulder);
       syncProblemListSelection(state.selectedProblemId);
+      syncHideLineToggle();
       scrollExpandedPhotoIntoView(nextPhotoId, "smooth");
       const slides = [...els.detail.querySelectorAll(".topo-photo-slide")];
       const index = slides.findIndex((slide) => slide.dataset.photoId === nextPhotoId);
@@ -2892,19 +2898,21 @@ function updateProblemSelectionInPlace(problemId, { stayOnPhoto = false } = {}) 
       replaceTopoPhotoPanel(area, panel.querySelector(".topo-photo-frame"));
     }
     syncProblemListSelection(state.selectedProblemId);
+    syncHideLineToggle();
     requestAnimationFrame(() => syncProblemListSelection(state.selectedProblemId));
     return;
   }
 
   state.selectedProblemId = problemId || null;
   if (!state.selectedProblemId) {
-    state.showAllTopoLines = true;
+    setShowAllTopoLines(true);
     syncLinesToggle();
   }
   const selectedProblem = boulder?.problems.find((problem) => problem.id === state.selectedProblemId) ?? null;
   syncProblemListSelection(state.selectedProblemId);
   refreshAllTopoStages(boulder);
   syncSelectedProblemCaption(selectedProblem, boulder);
+  syncHideLineToggle();
 
   const topoSidebar = els.detail.querySelector(".topo-sidebar");
   const existingNote = topoSidebar?.querySelector(".restriction-note");
@@ -2930,7 +2938,8 @@ function selectNearestProblemFromPhoto(event) {
     ((event.clientX - rect.left) / rect.width) * 100,
     ((event.clientY - rect.top) / rect.height) * 100
   ];
-  const visibleProblemIds = new Set(Array.from(stage.querySelectorAll(".topo-line")).map((line) => line.dataset.problemId));
+  const lineHidden = stage.classList.contains("hide-selected-line");
+  const visibleProblemIds = new Set(Array.from(stage.querySelectorAll(".topo-line")).filter((line) => !(lineHidden && line.classList.contains("active"))).map((line) => line.dataset.problemId));
   const nearest = boulder.problems
     .filter((problem) => visibleProblemIds.has(problem.id))
     .map((problem) => {
@@ -2949,6 +2958,7 @@ function selectNearestProblemFromPhoto(event) {
     return;
   }
 
+  if (lineHidden) return;
   updateProblemSelectionInPlace(null);
 }
 
@@ -3016,11 +3026,19 @@ function topoOverlayProblems(allProblems, photoId) {
   return { selectedProblem, overlayProblems };
 }
 
+function hideSelectedLineActive() {
+  return state.hideSelectedLine && !state.showAllTopoLines && Boolean(state.selectedProblemId);
+}
+
 function renderTopoStageControls() {
+  const hideLineVisible = Boolean(state.selectedProblemId) && !state.showAllTopoLines;
   return `
     <div class="topo-stage-controls">
       <button class="topo-lines-toggle" id="topoLinesToggle" type="button" aria-pressed="${state.showAllTopoLines}">
         ${state.showAllTopoLines ? t("topo.hideAllLines") : t("topo.showAllLines")}
+      </button>
+      <button class="topo-lines-toggle topo-hide-line-toggle" type="button" aria-pressed="${state.hideSelectedLine}" ${hideLineVisible ? "" : "hidden"}>
+        ${state.hideSelectedLine ? t("topo.showLine") : t("topo.hideLine")}
       </button>
     </div>
     <button class="topo-expand-toggle" id="topoExpandToggle" type="button" aria-pressed="${state.mobileTopoExpanded}" aria-label="${state.mobileTopoExpanded ? t("topo.exitExpanded") : t("topo.expandPhoto")}">
@@ -3056,7 +3074,7 @@ function renderTopoPhotoStage(boulder, photo, allProblems, { chrome = false } = 
   const selectedProblem = allProblems.find((problem) => problem.id === state.selectedProblemId) ?? null;
   const priority = photo.id === state.selectedPhotoId ? "high" : "low";
   return `
-    <div class="topo-stage"${chrome ? " id=\"topoStage\"" : ""} data-photo-id="${escapeHtml(photo.id)}"${topoPhotoFrameStyle(photo)}>
+    <div class="topo-stage${hideSelectedLineActive() ? " hide-selected-line" : ""}"${chrome ? " id=\"topoStage\"" : ""} data-photo-id="${escapeHtml(photo.id)}"${topoPhotoFrameStyle(photo)}>
       <img src="${escapeHtml(photoDisplaySrc(photo))}" alt="${escapeHtml(t("topo.boulderPhotoAlt", { name: localName(boulder) }))}" decoding="async" fetchpriority="${priority}" draggable="false">
       <svg class="topo-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="${escapeHtml(t("topo.problemLines"))}">
         ${renderTopoStartAreas(overlayProblems, state.selectedProblemId, photo.id)}
@@ -3121,11 +3139,31 @@ function renderTopoPhotoFrame(boulder, photo, allProblems, selectedProblem) {
   `;
 }
 
+function setShowAllTopoLines(showAll) {
+  state.showAllTopoLines = showAll;
+  if (showAll) state.hideSelectedLine = false;
+}
+
+function syncHideLineToggle() {
+  const visible = Boolean(state.selectedProblemId) && !state.showAllTopoLines;
+  const hidden = hideSelectedLineActive();
+  els.detail.querySelectorAll(".topo-stage").forEach((stage) => {
+    stage.classList.toggle("hide-selected-line", hidden);
+  });
+  els.detail.querySelectorAll(".topo-hide-line-toggle").forEach((button) => {
+    button.hidden = !visible;
+    button.setAttribute("aria-pressed", String(state.hideSelectedLine));
+    button.textContent = state.hideSelectedLine ? t("topo.showLine") : t("topo.hideLine");
+  });
+}
+
 function syncLinesToggle() {
   const button = els.detail.querySelector("#topoLinesToggle");
-  if (!button) return;
-  button.setAttribute("aria-pressed", String(state.showAllTopoLines));
-  button.textContent = state.showAllTopoLines ? t("topo.hideAllLines") : t("topo.showAllLines");
+  if (button) {
+    button.setAttribute("aria-pressed", String(state.showAllTopoLines));
+    button.textContent = state.showAllTopoLines ? t("topo.hideAllLines") : t("topo.showAllLines");
+  }
+  syncHideLineToggle();
 }
 
 function syncSelectedProblemCaption(problem, boulder) {
@@ -3276,7 +3314,7 @@ function settleExpandedPhoto(photoId) {
     return;
   }
   state.selectedProblemId = null;
-  state.showAllTopoLines = true;
+  setShowAllTopoLines(true);
   syncLinesToggle();
   refreshAllTopoStages(boulder);
   syncSelectedProblemCaption(null, boulder);
@@ -3533,7 +3571,7 @@ function bindPhotoTopoEvents() {
       const problem = boulder?.problems?.find((item) => item.id === state.selectedProblemId);
       if (!problem || !problemUsesPhoto(problem, state.selectedPhotoId)) {
         state.selectedProblemId = null;
-        state.showAllTopoLines = true;
+        setShowAllTopoLines(true);
       }
       replaceTopoPhotoPanel(area, button);
     });
@@ -3564,8 +3602,16 @@ function bindPhotoTopoEvents() {
 
   els.detail.querySelector("#topoLinesToggle")?.addEventListener("click", (event) => {
     event.stopPropagation();
-    state.showAllTopoLines = !state.showAllTopoLines;
+    setShowAllTopoLines(!state.showAllTopoLines);
     render();
+  });
+
+  els.detail.querySelectorAll(".topo-hide-line-toggle").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      state.hideSelectedLine = !state.hideSelectedLine;
+      syncHideLineToggle();
+    });
   });
 
   els.detail.querySelectorAll(".topo-stage").forEach((stage) => {
@@ -3901,7 +3947,7 @@ function bindTopoEvents() {
     state.selectedBoulderId = firstVisibleBoulder?.id ?? null;
     state.selectedPhotoId = null;
     state.selectedProblemId = null;
-    state.showAllTopoLines = true;
+    setShowAllTopoLines(true);
     render();
   });
 
@@ -3909,7 +3955,7 @@ function bindTopoEvents() {
     state.selectedGrade = event.target.value || null;
     state.selectedProblemId = null;
     state.selectedPhotoId = null;
-    state.showAllTopoLines = true;
+    setShowAllTopoLines(true);
     render();
   });
 
@@ -3924,7 +3970,7 @@ function bindTopoEvents() {
     state.topoProblemSort = "guide";
     state.selectedProblemId = null;
     state.selectedPhotoId = null;
-    state.showAllTopoLines = true;
+    setShowAllTopoLines(true);
     render();
   });
 
@@ -3992,7 +4038,7 @@ function bindTopoEvents() {
       state.selectedBoulderId = button.dataset.boulderId;
       state.selectedPhotoId = null;
       state.selectedProblemId = button.dataset.problemId ?? null;
-      state.showAllTopoLines = !state.selectedProblemId;
+      setShowAllTopoLines(!state.selectedProblemId);
       state.areaView = "topo";
       if (isMobileViewport()) state.topoMapCollapsed = false;
       state.mobileTopoExpanded = false;
@@ -4026,7 +4072,7 @@ function bindTopoEvents() {
     if (isMobileViewport()) state.topoMapCollapsed = false;
     state.mobileTopoExpanded = false;
     state.selectedProblemId = null;
-    state.showAllTopoLines = true;
+    setShowAllTopoLines(true);
     render();
     scrollToAppShellTop();
   });

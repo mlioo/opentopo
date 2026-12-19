@@ -47,6 +47,7 @@
   --blue: #256f9c;
   --accent: #2563eb;
   --focus: #2563eb;
+  --start-hold: 2 132 199;
   --shadow: 0 12px 28px rgb(23 26 31 / 8%);
   --shadow-soft: 0 8px 18px rgb(23 26 31 / 6%);
   --shadow-chip: 0 4px 10px rgb(23 26 31 / 7%);
@@ -4094,8 +4095,8 @@ body.area-focused .lede {
 }
 
 .topo-start-area.active circle {
-  fill: rgb(47 128 255 / 16%);
-  stroke: rgb(47 128 255 / 88%);
+  fill: rgb(var(--start-hold) / 18%);
+  stroke: rgb(var(--start-hold) / 92%);
   stroke-width: .85;
 }
 
@@ -4109,8 +4110,8 @@ body.area-focused .lede {
 }
 
 .topo-start-area.selected circle {
-  fill: rgb(47 128 255 / 20%);
-  stroke: rgb(96 165 250 / 95%);
+  fill: rgb(var(--start-hold) / 24%);
+  stroke: color-mix(in srgb, rgb(var(--start-hold)) 58%, white);
   stroke-width: .95;
   stroke-dasharray: 1.4 1;
 }
@@ -4131,7 +4132,7 @@ body.area-focused .lede {
   appearance: none;
   border: 2px solid var(--on-color);
   border-radius: 999px;
-  background: rgb(47 128 255 / 95%);
+  background: rgb(var(--start-hold) / 95%);
   box-shadow: 0 0 0 3px rgb(15 23 42 / 35%), 0 2px 7px rgb(0 0 0 / 45%);
   pointer-events: auto;
   cursor: ew-resize;
@@ -4139,7 +4140,7 @@ body.area-focused .lede {
 }
 
 .topo-marker.start.selected {
-  box-shadow: 0 0 0 3px rgb(47 128 255 / 35%), 0 1px 5px rgb(0 0 0 / 42%);
+  box-shadow: 0 0 0 3px rgb(var(--start-hold) / 40%), 0 1px 5px rgb(0 0 0 / 42%);
 }
 
 .topo-line {
@@ -4182,6 +4183,15 @@ body.area-focused .lede {
 .topo-line.draft polyline {
   stroke: rgb(47 128 255 / 72%);
   stroke-width: 0.88;
+}
+
+.topo-stage.hide-selected-line .topo-line.active polyline {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topo-hide-line-toggle[hidden] {
+  display: none !important;
 }
 
 .topo-line.dimmed polyline {
@@ -4281,8 +4291,8 @@ body.area-focused .lede {
   min-height: 15px;
   max-width: 15px;
   max-height: 15px;
-  background: rgb(47 128 255 / 88%);
-  box-shadow: 0 0 0 3px rgb(47 128 255 / 18%), 0 1px 5px rgb(0 0 0 / 42%);
+  background: rgb(var(--start-hold) / 92%);
+  box-shadow: 0 0 0 3px rgb(var(--start-hold) / 24%), 0 1px 5px rgb(0 0 0 / 42%);
 }
 
 .topo-marker.start.area.active {
@@ -4321,7 +4331,7 @@ body.area-focused .lede {
 .topo-marker.start.implied {
   border-style: dashed;
   background: rgb(255 255 255 / 35%);
-  box-shadow: 0 0 0 3px rgb(47 128 255 / 18%);
+  box-shadow: 0 0 0 3px rgb(var(--start-hold) / 24%);
 }
 
 .topo-marker.start.is-erase,
@@ -4510,12 +4520,12 @@ body.area-focused .lede {
 }
 
 .legend-start.active {
-  background: #2f80ff;
+  background: rgb(var(--start-hold));
   color: var(--on-color);
   font-size: 8px;
   font-weight: 900;
   line-height: 1;
-  box-shadow: 0 0 0 1px rgb(47 128 255 / 36%), 0 1px 4px rgb(15 23 42 / 18%);
+  box-shadow: 0 0 0 1px rgb(var(--start-hold) / 36%), 0 1px 4px rgb(15 23 42 / 18%);
 }
 
 .legend-start-area {
@@ -4523,9 +4533,9 @@ body.area-focused .lede {
   width: 18px;
   height: 18px;
   place-items: center;
-  border: 2px solid #94a3b8;
+  border: 2px solid rgb(var(--start-hold) / 78%);
   border-radius: 999px;
-  background: rgb(148 163 184 / 22%);
+  background: rgb(var(--start-hold) / 18%);
   box-shadow: 0 0 0 1px var(--line-strong), 0 1px 4px rgb(15 23 42 / 14%);
 }
 

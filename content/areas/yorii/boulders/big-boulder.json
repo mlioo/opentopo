@@ -1,0 +1,339 @@
+{
+  "id": "big-boulder",
+  "nameJa": "ビッグボルダー",
+  "nameEn": "Big Boulder",
+  "landing": "rocky",
+  "coordinates": {
+    "lat": 36.1139167,
+    "lng": 139.2010833
+  },
+  "guideLetter": "A",
+  "photos": [
+    {
+      "id": "big-boulder-3",
+      "src": "boulders/big-boulder/big-boulder-3.jpg",
+      "caption": "River side of Big Boulder, with the Arakawa beside the landing.",
+      "width": 769,
+      "height": 1024,
+      "captionEn": "River side of Big Boulder, with the Arakawa beside the landing.",
+      "captionJa": "ビッグボルダーの川側。着地の横を荒川が流れる。"
+    },
+    {
+      "id": "big-boulder-2",
+      "src": "boulders/big-boulder/big-boulder-2.jpg",
+      "caption": "Steep face of Big Boulder above the rocky landing.",
+      "width": 769,
+      "height": 1024,
+      "captionEn": "Steep face of Big Boulder above the rocky landing.",
+      "captionJa": "岩の多い着地の上に立つビッグボルダーの急なフェイス。"
+    },
+    {
+      "id": "big-boulder-1",
+      "src": "boulders/big-boulder/big-boulder-1.jpg",
+      "caption": "Big Boulder from the riverbed, showing the long sloping skyline.",
+      "width": 769,
+      "height": 1024,
+      "captionEn": "Big Boulder from the riverbed, showing the long sloping skyline.",
+      "captionJa": "河原から見たビッグボルダー。長く傾斜した稜線。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-big-boulder-1",
+      "nameJa": "YUMEGIWA",
+      "nameEn": "YUMEGIWA",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-3",
+      "line": [
+        [
+          61.4,
+          82.5
+        ],
+        [
+          64.2,
+          71.8
+        ],
+        [
+          66.5,
+          61.4
+        ],
+        [
+          74.4,
+          59.5
+        ],
+        [
+          72.8,
+          44.2
+        ]
+      ],
+      "startHolds": [
+        [
+          61.4,
+          82.5,
+          3.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-big-boulder-2",
+      "nameJa": "MIZUGIAWA",
+      "nameEn": "MIZUGIAWA",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-3",
+      "line": [
+        [
+          31.8,
+          83.1
+        ],
+        [
+          16.4,
+          64.6
+        ],
+        [
+          18.5,
+          43
+        ]
+      ],
+      "startHolds": [
+        [
+          39.9,
+          83.1
+        ],
+        [
+          23.6,
+          83.1
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-big-boulder-3",
+      "nameJa": "MIZUGIAWA Var",
+      "nameEn": "MIZUGIAWA Var",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-3",
+      "line": [
+        [
+          31.4,
+          83.3
+        ],
+        [
+          25.4,
+          67.9
+        ],
+        [
+          31.2,
+          60.9
+        ],
+        [
+          30.9,
+          43.3
+        ]
+      ],
+      "startHolds": [
+        [
+          23.1,
+          83.4
+        ],
+        [
+          39.8,
+          83.1
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-big-boulder-4",
+      "nameJa": "ハイエロファントグリーン",
+      "nameEn": "Hierophant Green",
+      "grade": "2段+",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-3",
+      "line": [
+        [
+          61.2,
+          82.3
+        ],
+        [
+          61,
+          62.4
+        ],
+        [
+          32.4,
+          61.8
+        ],
+        [
+          30.3,
+          43.5
+        ]
+      ],
+      "startHolds": [
+        [
+          61.2,
+          82.3,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-big-boulder-5",
+      "nameJa": "エメラルドスプラッシュ",
+      "nameEn": "Emerald Splash",
+      "grade": "3段",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-3",
+      "line": [
+        [
+          30.7,
+          83.2
+        ],
+        [
+          25.4,
+          67.4
+        ],
+        [
+          46.9,
+          62.3
+        ],
+        [
+          73.4,
+          59.8
+        ],
+        [
+          72.4,
+          43.6
+        ]
+      ],
+      "startHolds": [
+        [
+          39.2,
+          83
+        ],
+        [
+          22.1,
+          83.4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-big-boulder-6",
+      "nameJa": "たまよど",
+      "nameEn": "Tamayodo",
+      "grade": "1級",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-1",
+      "line": [
+        [
+          78.6,
+          55.9
+        ],
+        [
+          24.2,
+          28.5
+        ],
+        [
+          27.7,
+          25.7
+        ]
+      ],
+      "startHolds": [
+        [
+          78.6,
+          55.9
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "dangerousLanding": true
+    },
+    {
+      "id": "new-big-boulder-7",
+      "nameJa": "たまよど２",
+      "nameEn": "Tamayodo2",
+      "grade": "1段",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-1",
+      "line": [
+        [
+          94.7,
+          70.2
+        ],
+        [
+          78.6,
+          55.6
+        ],
+        [
+          23.7,
+          28.5
+        ],
+        [
+          27,
+          25.4
+        ]
+      ],
+      "startHolds": [
+        [
+          94.7,
+          70.2
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "",
+      "dangerousLanding": true
+    },
+    {
+      "id": "new-big-boulder-8",
+      "nameJa": "FLAGSHIP",
+      "nameEn": "FLAGSHIP",
+      "grade": "2段",
+      "style": "",
+      "landing": "",
+      "photoId": "big-boulder-2",
+      "line": [
+        [
+          31.8,
+          80.2
+        ],
+        [
+          17.1,
+          43.1
+        ]
+      ],
+      "startHolds": [
+        [
+          31.8,
+          80.2,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

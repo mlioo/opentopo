@@ -832,6 +832,181 @@ function pdfFitPhoto(image, slot) {
   };
 }
 
+function pdfSamplePolyline(points, step) {
+  const out = [];
+  const push = (x, y, tx, ty) => {
+    const prev = out[out.length - 1];
+    if (prev && Math.hypot(prev.x - x, prev.y - y) < 0.2) {
+      prev.tx = tx;
+      prev.ty = ty;
+      return;
+    }
+    out.push({ x, y, tx, ty });
+  };
+  for (let i = 1; i < points.length; i += 1) {
+    const a = points[i - 1];
+    const b = points[i];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy);
+    if (len < 0.01) continue;
+    const tx = dx / len;
+    const ty = dy / len;
+    if (!out.length) push(a.x, a.y, tx, ty);
+    const pieces = Math.max(1, Math.ceil(len / step));
+    for (let piece = 1; piece <= pieces; piece += 1) {
+      const t = piece / pieces;
+      push(a.x + dx * t, a.y + dy * t, tx, ty);
+    }
+  }
+  if (out.length >= 2) return out;
+  return points.map((point) => ({ x: point.x, y: point.y, tx: 1, ty: 0 }));
+}
+
+function pdfClosestOnPath(points, x, y) {
+  let best = null;
+  for (let i = 1; i < points.length; i += 1) {
+    const a = points[i - 1];
+    const b = points[i];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len2 = dx * dx + dy * dy;
+    if (len2 < 1e-4) continue;
+    let t = ((x - a.x) * dx + (y - a.y) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    const px = a.x + dx * t;
+    const py = a.y + dy * t;
+    const dist = Math.hypot(x - px, y - py);
+    if (!best || dist < best.dist) {
+      const len = Math.sqrt(len2);
+      best = { dist, x: px, y: py, tx: dx / len, ty: dy / len };
+    }
+  }
+  return best;
+}
+
+function pdfPathNormal(tx, ty) {
+  let nx = -ty;
+  let ny = tx;
+  const len = Math.hypot(nx, ny) || 1;
+  nx /= len;
+  ny /= len;
+  if (nx < -1e-6 || (Math.abs(nx) <= 1e-6 && ny > 0)) {
+    nx = -nx;
+    ny = -ny;
+  }
+  return { nx, ny };
+}
+
+function pdfSmoothOffsetRuns(samples, offsets, radius) {
+  const dist = [0];
+  for (let i = 1; i < samples.length; i += 1) {
+    dist[i] = dist[i - 1] + Math.hypot(samples[i].x - samples[i - 1].x, samples[i].y - samples[i - 1].y);
+  }
+  const active = offsets.map((offset) => Math.hypot(offset.x, offset.y) > 0.35);
+  let start = 0;
+  while (start < active.length) {
+    if (!active[start]) {
+      start += 1;
+      continue;
+    }
+    let end = start;
+    while (end + 1 < active.length && active[end + 1]) end += 1;
+    const touchesTip = start === 0 || end === active.length - 1;
+    if (!touchesTip && dist[end] - dist[start] < radius) {
+      for (let i = start; i <= end; i += 1) offsets[i] = { x: 0, y: 0 };
+    }
+    start = end + 1;
+  }
+  return offsets.map((_, index) => {
+    let sx = 0;
+    let sy = 0;
+    let weight = 0;
+    for (let k = 0; k < offsets.length; k += 1) {
+      const delta = Math.abs(dist[k] - dist[index]);
+      if (delta > radius) continue;
+      const w = 1 - delta / radius;
+      sx += offsets[k].x * w;
+      sy += offsets[k].y * w;
+      weight += w;
+    }
+    return weight ? { x: sx / weight, y: sy / weight } : offsets[index];
+  });
+}
+
+function pdfSeparateSharedPaths(routes, gap) {
+  if (routes.length < 2) return routes.map((points) => points.map((point) => ({ x: point.x, y: point.y })));
+  const tolerance = Math.max(3.5, gap * 0.92);
+  const step = Math.max(4, gap * 0.75);
+  const samples = routes.map((points) => pdfSamplePolyline(points, step));
+  let moved = false;
+  const separated = samples.map((pts, routeIndex) => {
+    const raw = pts.map((point) => {
+      const normal = pdfPathNormal(point.tx, point.ty);
+      const group = [{ index: routeIndex, s: point.x * normal.nx + point.y * normal.ny }];
+      for (let other = 0; other < routes.length; other += 1) {
+        if (other === routeIndex) continue;
+        const hit = pdfClosestOnPath(routes[other], point.x, point.y);
+        if (!hit || hit.dist > tolerance) continue;
+        if (Math.abs(point.tx * hit.tx + point.ty * hit.ty) < 0.8) continue;
+        group.push({ index: other, s: hit.x * normal.nx + hit.y * normal.ny });
+      }
+      if (group.length < 2) return { x: 0, y: 0 };
+      group.sort((a, b) => a.s - b.s || a.index - b.index);
+      const span = group[group.length - 1].s - group[0].s;
+      if (span < gap * 0.45) group.sort((a, b) => a.index - b.index);
+      const lane = group.findIndex((item) => item.index === routeIndex);
+      const center = group.reduce((sum, item) => sum + item.s, 0) / group.length;
+      const target = center + (lane - (group.length - 1) / 2) * gap;
+      const shift = target - group[lane].s;
+      if (Math.abs(shift) > 0.35) moved = true;
+      return { x: normal.nx * shift, y: normal.ny * shift };
+    });
+    const smooth = pdfSmoothOffsetRuns(pts, raw, Math.max(12, gap * 2));
+    return pts.map((point, index) => ({
+      x: point.x + smooth[index].x,
+      y: point.y + smooth[index].y
+    }));
+  });
+  if (!moved) return routes.map((points) => points.map((point) => ({ x: point.x, y: point.y })));
+  return separated;
+}
+
+function pdfSpreadFinishBadges(badges, spacing) {
+  const parent = badges.map((_, index) => index);
+  const find = (index) => {
+    let root = index;
+    while (parent[root] !== root) root = parent[root];
+    let cursor = index;
+    while (parent[cursor] !== root) {
+      const next = parent[cursor];
+      parent[cursor] = root;
+      cursor = next;
+    }
+    return root;
+  };
+  for (let i = 0; i < badges.length; i += 1) {
+    for (let j = i + 1; j < badges.length; j += 1) {
+      if (Math.hypot(badges[i].x - badges[j].x, badges[i].y - badges[j].y) <= spacing) parent[find(i)] = find(j);
+    }
+  }
+  const groups = new Map();
+  badges.forEach((badge, index) => {
+    const root = find(index);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(badge);
+  });
+  for (const items of groups.values()) {
+    if (items.length < 2) continue;
+    items.sort((a, b) => a.x - b.x || a.y - b.y);
+    const mid = (items.length - 1) / 2;
+    const center = items.reduce((sum, item) => sum + item.x, 0) / items.length;
+    items.forEach((badge, index) => {
+      badge.x = center + (index - mid) * spacing;
+    });
+  }
+}
+
 function pdfDrawContinuation(ctx, points) {
   if (points.length < 2) return;
   const from = points[points.length - 2];
@@ -872,12 +1047,33 @@ function pdfDrawPhoto(ctx, image, boulder, problems, slot) {
   const halo = stroke + (2.4 - crowd * 0.7);
   const routeAlpha = 0.78 - crowd * 0.16;
   const haloAlpha = 0.36 - crowd * 0.14;
-  for (const problem of lined) {
+  const originals = lined.map((problem) => pdfLineCoords(problem).map(([x, y]) => ({
+    x: placed.image.x + (Number(x) / 100) * placed.image.w,
+    y: placed.image.y + (Number(y) / 100) * placed.image.h
+  })));
+  const gap = Math.max(stroke * 1.85, (stroke + halo) / 2 + 2);
+  const paths = pdfSeparateSharedPaths(originals, gap);
+  const radius = Math.max(13, Math.min(18, placed.image.w * 0.02));
+  const badges = lined.map((problem, index) => {
+    const end = paths[index][paths[index].length - 1];
+    const number = pdfProblemNumber(boulder, problem);
+    return {
+      label: String(number),
+      color: pdfLineColor(number),
+      r: radius,
+      x: end.x,
+      y: end.y - radius - 2
+    };
+  });
+  pdfSpreadFinishBadges(badges, radius * 2.2);
+  for (const badge of badges) {
+    badge.x = Math.max(placed.image.x + badge.r + 2, Math.min(placed.image.x + placed.image.w - badge.r - 2, badge.x));
+    badge.y = Math.max(placed.image.y + badge.r + 2, Math.min(placed.image.y + placed.image.h - badge.r - 2, badge.y));
+  }
+  for (let index = 0; index < lined.length; index += 1) {
+    const problem = lined[index];
     const color = pdfLineColor(pdfProblemNumber(boulder, problem));
-    const points = pdfLineCoords(problem).map(([x, y]) => ({
-      x: placed.image.x + (Number(x) / 100) * placed.image.w,
-      y: placed.image.y + (Number(y) / 100) * placed.image.h
-    }));
+    const points = paths[index];
     if (showAreas && !problem.spanContinuesBefore) {
       for (const hold of problemStartHolds(problem)) {
         if (!(hold.r > 1.2)) continue;
@@ -897,7 +1093,7 @@ function pdfDrawPhoto(ctx, image, boulder, problems, slot) {
       }
     }
     ctx.beginPath();
-    points.forEach((point, index) => (index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y)));
+    points.forEach((point, pointIndex) => (pointIndex === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y)));
     ctx.strokeStyle = `rgba(255,255,255,${haloAlpha.toFixed(3)})`;
     ctx.lineWidth = halo;
     ctx.stroke();
@@ -907,43 +1103,17 @@ function pdfDrawPhoto(ctx, image, boulder, problems, slot) {
     if (problem.spanContinuesAfter) pdfDrawContinuation(ctx, points);
   }
 
-  const radius = Math.max(13, Math.min(18, placed.image.w * 0.02));
   const starts = lined.filter((problem) => !problem.spanContinuesBefore).map((problem) => {
-    const coords = pdfLineCoords(problem);
+    const points = paths[lined.indexOf(problem)];
     const number = pdfProblemNumber(boulder, problem);
     return {
       number,
       color: pdfLineColor(number),
-      ...pdfImagePoint(coords[0], placed.image)
+      x: points[0].x,
+      y: points[0].y
     };
   });
-  const badges = lined.map((problem) => {
-    const points = pdfLineCoords(problem);
-    const end = points[points.length - 1];
-    return {
-      label: String(pdfProblemNumber(boulder, problem)),
-      color: pdfLineColor(pdfProblemNumber(boulder, problem)),
-      r: radius,
-      x: placed.image.x + (Number(end[0]) / 100) * placed.image.w,
-      y: placed.image.y + (Number(end[1]) / 100) * placed.image.h - radius - 2
-    };
-  });
-  const groups = [];
   for (const badge of badges) {
-    const group = groups.find((item) => Math.hypot(item.x - badge.x, item.y - badge.y) <= radius * 2.4);
-    if (group) group.items.push(badge);
-    else groups.push({ x: badge.x, y: badge.y, items: [badge] });
-  }
-  for (const group of groups) {
-    if (group.items.length < 2) continue;
-    const mid = (group.items.length - 1) / 2;
-    group.items.forEach((badge, index) => {
-      badge.x += (index - mid) * radius * 2.2;
-    });
-  }
-  for (const badge of badges) {
-    badge.x = Math.max(placed.image.x + badge.r + 2, Math.min(placed.image.x + placed.image.w - badge.r - 2, badge.x));
-    badge.y = Math.max(placed.image.y + badge.r + 2, Math.min(placed.image.y + placed.image.h - badge.r - 2, badge.y));
     pdfDrawBadge(ctx, badge.x, badge.y, badge.label, badge.color, badge.r);
   }
   pdfDrawStartMarks(ctx, starts, placed.image, radius, stroke);
