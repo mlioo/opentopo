@@ -422,6 +422,39 @@ const translations = {
     "detail.gps": "GPS",
     "detail.seasons": "Seasons",
     "detail.station": "Station",
+    "weather.eyebrow": "Conditions",
+    "weather.yesterday": "Yesterday",
+    "weather.today": "Today",
+    "weather.tomorrow": "Tomorrow",
+    "weather.now": "Now",
+    "weather.rain": "Rain",
+    "weather.noRain": "None",
+    "weather.humidity": "Humidity",
+    "weather.chartOpen": "Show hourly chart",
+    "weather.chartLabel": "Hourly temperature",
+    "weather.chartTemp": "Temperature",
+    "weather.chartRain": "Rain",
+    "weather.chartClose": "Close chart",
+    "weather.loading": "Loading…",
+    "weather.error": "Weather forecast is unavailable right now.",
+    "weather.retry": "Retry",
+    "weather.wetNote": "Rain is in the forecast. Rock may stay wet.",
+    "weather.wetYesterdayNote": "It rained yesterday. Rock may still be wet.",
+    "weather.wetBothNote": "It rained yesterday and rain is in the forecast. Rock may stay wet.",
+    "weather.referenceNote": "Nearby forecast for planning. Check the rock before climbing.",
+    "weather.map": "Weather map",
+    "weather.source": "Weather data by Open-Meteo.com",
+    "weather.kind.clear": "Clear",
+    "weather.kind.mainlyClear": "Mainly clear",
+    "weather.kind.partlyCloudy": "Partly cloudy",
+    "weather.kind.overcast": "Cloudy",
+    "weather.kind.fog": "Fog",
+    "weather.kind.drizzle": "Drizzle",
+    "weather.kind.rain": "Rain",
+    "weather.kind.showers": "Showers",
+    "weather.kind.snow": "Snow",
+    "weather.kind.thunder": "Thunderstorm",
+    "weather.kind.unknown": "Forecast",
     "matRental.eyebrow": "Gear",
     "matRental.title": "Mat rentals",
     "matRental.link": "Rental info",
@@ -709,6 +742,39 @@ const translations = {
     "detail.gps": "GPS",
     "detail.seasons": "シーズン",
     "detail.station": "最寄り駅",
+    "weather.eyebrow": "天気",
+    "weather.yesterday": "昨日",
+    "weather.today": "今日",
+    "weather.tomorrow": "明日",
+    "weather.now": "現在",
+    "weather.rain": "雨",
+    "weather.noRain": "なし",
+    "weather.humidity": "湿度",
+    "weather.chartOpen": "1時間ごとのグラフを表示",
+    "weather.chartLabel": "1時間ごとの気温",
+    "weather.chartTemp": "気温",
+    "weather.chartRain": "雨",
+    "weather.chartClose": "グラフを閉じる",
+    "weather.loading": "読み込み中…",
+    "weather.error": "天気予報を取得できませんでした。",
+    "weather.retry": "再試行",
+    "weather.wetNote": "雨の予報があります。岩が濡れている可能性があります。",
+    "weather.wetYesterdayNote": "昨日雨が降りました。岩が濡れている可能性があります。",
+    "weather.wetBothNote": "昨日雨が降り、雨の予報もあります。岩が濡れている可能性があります。",
+    "weather.referenceNote": "計画用の付近の予報です。登る前に岩の状態を確認してください。",
+    "weather.map": "天気マップ",
+    "weather.source": "Weather data by Open-Meteo.com",
+    "weather.kind.clear": "晴れ",
+    "weather.kind.mainlyClear": "晴れ",
+    "weather.kind.partlyCloudy": "晴れ時々くもり",
+    "weather.kind.overcast": "くもり",
+    "weather.kind.fog": "霧",
+    "weather.kind.drizzle": "霧雨",
+    "weather.kind.rain": "雨",
+    "weather.kind.showers": "にわか雨",
+    "weather.kind.snow": "雪",
+    "weather.kind.thunder": "雷雨",
+    "weather.kind.unknown": "予報",
     "matRental.eyebrow": "ギア",
     "matRental.title": "マットレンタル",
     "matRental.link": "レンタル情報",
@@ -3839,6 +3905,7 @@ function renderDetail() {
       <div class="season-list">${renderSeasonChips(area)}</div>
     </section>` : ""}
 
+    ${window.OpenTopoWeather?.renderAreaWeatherSection(area, t) ?? ""}
     ${renderParkingInfo(area)}
     ${renderMatRentalInfo(area)}
 
@@ -3917,6 +3984,12 @@ function renderDetail() {
   `;
 
   bindTopoEvents();
+  window.OpenTopoWeather?.hydrateAreaWeather({
+    area,
+    root: els.detail,
+    t,
+    isCurrent: () => state.selectedId === area.id && state.areaView === "overview"
+  });
 }
 
 function bindTopoEvents() {

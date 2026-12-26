@@ -600,7 +600,65 @@ function pdfClusterStarts(starts, close) {
   return [...groups.values()];
 }
 
-function pdfDrawStartMarks(ctx, starts, image, radius, stroke) {
+function pdfClampBadge(badge, image) {
+  badge.x = Math.max(image.x + badge.r + 2, Math.min(image.x + image.w - badge.r - 2, badge.x));
+  badge.y = Math.max(image.y + badge.r + 2, Math.min(image.y + image.h - badge.r - 2, badge.y));
+}
+
+function pdfSeparateStartBadges(badges, finishBadges, image) {
+  for (let pass = 0; pass < 16; pass += 1) {
+    let moved = false;
+    for (const badge of badges) {
+      const others = finishBadges.concat(badges);
+      for (const other of others) {
+        if (other === badge) continue;
+        let dx = badge.x - other.x;
+        let dy = badge.y - other.y;
+        let dist = Math.hypot(dx, dy);
+        if (dist < 0.01) {
+          dx = 1;
+          dy = 0.2;
+          dist = Math.hypot(dx, dy);
+        }
+        const min = badge.r + other.r + 4;
+        if (dist >= min) continue;
+        const push = (min - dist) * (finishBadges.includes(other) ? 1 : 0.5);
+        badge.x += (dx / dist) * push;
+        badge.y += (dy / dist) * push;
+        moved = true;
+      }
+      pdfClampBadge(badge, image);
+    }
+    if (!moved) break;
+  }
+}
+
+function pdfStartBadgeLayout(starts, finishBadges, image, radius) {
+  const close = Math.max(radius * 2.6, Math.min(image.w, image.h) * 0.055);
+  const badges = [];
+  for (const group of pdfClusterStarts(starts, close)) {
+    if (group.length < 2) continue;
+    group.sort((a, b) => a.number - b.number);
+    const anchorX = group.reduce((sum, item) => sum + item.x, 0) / group.length;
+    const anchorY = group.reduce((sum, item) => sum + item.y, 0) / group.length;
+    const spacing = radius * 2.35;
+    const mid = (group.length - 1) / 2;
+    group.forEach((start, index) => {
+      badges.push({
+        label: `${start.number}S`,
+        color: start.color,
+        r: radius,
+        x: anchorX + (index - mid) * spacing,
+        y: anchorY + radius + 8
+      });
+    });
+  }
+  for (const badge of badges) pdfClampBadge(badge, image);
+  pdfSeparateStartBadges(badges, finishBadges, image);
+  return badges;
+}
+
+function pdfDrawStartMarks(ctx, starts, image, radius, stroke, finishBadges) {
   const dotR = Math.max(3.6, stroke * 0.65);
   for (const start of starts) {
     ctx.beginPath();
@@ -611,29 +669,39 @@ function pdfDrawStartMarks(ctx, starts, image, radius, stroke) {
     ctx.strokeStyle = start.color;
     ctx.stroke();
   }
-
-  const close = Math.max(radius * 2.5, Math.min(image.w, image.h) * 0.05);
-  const badges = [];
-  for (const group of pdfClusterStarts(starts, close)) {
-    if (group.length < 2) continue;
-    group.sort((a, b) => a.number - b.number);
-    const anchorX = group.reduce((sum, item) => sum + item.x, 0) / group.length;
-    const anchorY = Math.min(...group.map((item) => item.y));
-    const mid = (group.length - 1) / 2;
-    group.forEach((start, index) => {
-      badges.push({
-        label: `${start.number}S`,
-        color: start.color,
-        r: radius,
-        x: anchorX + (index - mid) * radius * 2.2,
-        y: anchorY - radius - 3
-      });
-    });
-  }
-  for (const badge of badges) {
-    badge.x = Math.max(image.x + badge.r + 2, Math.min(image.x + image.w - badge.r - 2, badge.x));
-    badge.y = Math.max(image.y + badge.r + 2, Math.min(image.y + image.h - badge.r - 2, badge.y));
+  for (const badge of pdfStartBadgeLayout(starts, finishBadges, image, radius)) {
     pdfDrawBadge(ctx, badge.x, badge.y, badge.label, badge.color, badge.r);
+  }
+}
+
+function pdfPointInStartArea(x, y, area) {
+  const dx = (x - area.x) / Math.max(1, area.rx);
+  const dy = (y - area.y) / Math.max(1, area.ry);
+  return dx * dx + dy * dy <= 1;
+}
+
+function pdfStrokeTopoLine(ctx, points, foreignAreas, color, stroke, halo, routeAlpha, haloAlpha) {
+  const samples = pdfSamplePolyline(points, 3);
+  if (samples.length < 2) return;
+  const dimmed = samples.map((point) => foreignAreas.some((area) => pdfPointInStartArea(point.x, point.y, area)));
+  let index = 0;
+  while (index < samples.length - 1) {
+    const dim = dimmed[index] || dimmed[index + 1];
+    let end = index + 1;
+    while (end < samples.length - 1 && (dimmed[end] || dimmed[end + 1]) === dim) end += 1;
+    ctx.beginPath();
+    samples.slice(index, end + 1).forEach((point, pointIndex) => {
+      if (pointIndex === 0) ctx.moveTo(point.x, point.y);
+      else ctx.lineTo(point.x, point.y);
+    });
+    const fade = dim ? 0.28 : 1;
+    ctx.strokeStyle = `rgba(255,255,255,${(haloAlpha * fade).toFixed(3)})`;
+    ctx.lineWidth = halo;
+    ctx.stroke();
+    ctx.strokeStyle = pdfHexAlpha(color, routeAlpha * fade);
+    ctx.lineWidth = stroke;
+    ctx.stroke();
+    index = end;
   }
 }
 
@@ -1007,6 +1075,64 @@ function pdfSpreadFinishBadges(badges, spacing) {
   }
 }
 
+function pdfFinishBadgeGap(radius) {
+  return Math.max(radius * 2.2, radius * 2 + 6);
+}
+
+function pdfFinishBadgesOverlap(a, b, gap) {
+  return Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r + gap - 0.5;
+}
+
+function pdfSeparateFinishBadges(badges, image) {
+  if (badges.length < 2) return;
+  const gap = pdfFinishBadgeGap(badges[0].r) - badges[0].r * 2;
+  const minDistance = (a, b) => a.r + b.r + gap;
+  const separate = (allowVertical) => {
+    for (let pass = 0; pass < 32; pass += 1) {
+      let moved = false;
+      for (let i = 0; i < badges.length; i += 1) {
+        for (let j = i + 1; j < badges.length; j += 1) {
+          const a = badges[i];
+          const b = badges[j];
+          let dx = b.x - a.x;
+          let dy = b.y - a.y;
+          let dist = Math.hypot(dx, dy);
+          const min = minDistance(a, b);
+          if (dist >= min - 0.5) continue;
+          if (dist < 0.01) {
+            dx = b.label.localeCompare(a.label, undefined, { numeric: true }) || 1;
+            dy = 0;
+            dist = Math.abs(dx) || 1;
+          }
+          const horizontal = !allowVertical || Math.abs(dx) >= Math.abs(dy) * 0.35;
+          const ux = horizontal ? (dx < 0 ? -1 : 1) : dx / dist;
+          const uy = horizontal ? 0 : dy / dist;
+          const push = (min - dist) / 2 + 0.2;
+          a.x -= ux * push;
+          a.y -= uy * push;
+          b.x += ux * push;
+          b.y += uy * push;
+          moved = true;
+        }
+      }
+      for (const badge of badges) pdfClampBadge(badge, image);
+      if (!moved) break;
+    }
+  };
+  separate(false);
+  const stuck = badges.some((badge, index) => badges.slice(index + 1).some((other) => pdfFinishBadgesOverlap(badge, other, gap)));
+  if (!stuck) return;
+  for (let i = 0; i < badges.length; i += 1) {
+    for (let j = i + 1; j < badges.length; j += 1) {
+      if (!pdfFinishBadgesOverlap(badges[i], badges[j], gap)) continue;
+      const lower = badges[i].x >= badges[j].x ? badges[i] : badges[j];
+      lower.y += lower.r * 2 + gap;
+      pdfClampBadge(lower, image);
+    }
+  }
+  separate(true);
+}
+
 function pdfDrawContinuation(ctx, points) {
   if (points.length < 2) return;
   const from = points[points.length - 2];
@@ -1039,19 +1165,18 @@ function pdfDrawPhoto(ctx, image, boulder, problems, slot) {
   ctx.clip();
   ctx.drawImage(image, placed.image.x, placed.image.y, placed.image.w, placed.image.h);
   const lined = problems.filter((problem) => pdfLineCoords(problem).length >= 2);
-  const showAreas = lined.length > 0 && lined.length <= 8;
   const crowd = Math.min(1, Math.max(0, (lined.length - 5) / 10));
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  const stroke = Math.max(2.6, placed.image.w * (0.0082 - crowd * 0.0018));
-  const halo = stroke + (2.4 - crowd * 0.7);
-  const routeAlpha = 0.78 - crowd * 0.16;
-  const haloAlpha = 0.36 - crowd * 0.14;
+  const stroke = Math.max(1.7, placed.image.w * (0.0051 - crowd * 0.0011));
+  const halo = stroke + (1.35 - crowd * 0.35);
+  const routeAlpha = 0.58 - crowd * 0.08;
+  const haloAlpha = 0.24 - crowd * 0.08;
   const originals = lined.map((problem) => pdfLineCoords(problem).map(([x, y]) => ({
     x: placed.image.x + (Number(x) / 100) * placed.image.w,
     y: placed.image.y + (Number(y) / 100) * placed.image.h
   })));
-  const gap = Math.max(stroke * 1.85, (stroke + halo) / 2 + 2);
+  const gap = Math.max(stroke * 2.35, halo + stroke * 0.4);
   const paths = pdfSeparateSharedPaths(originals, gap);
   const radius = Math.max(13, Math.min(18, placed.image.w * 0.02));
   const badges = lined.map((problem, index) => {
@@ -1065,42 +1190,45 @@ function pdfDrawPhoto(ctx, image, boulder, problems, slot) {
       y: end.y - radius - 2
     };
   });
-  pdfSpreadFinishBadges(badges, radius * 2.2);
-  for (const badge of badges) {
-    badge.x = Math.max(placed.image.x + badge.r + 2, Math.min(placed.image.x + placed.image.w - badge.r - 2, badge.x));
-    badge.y = Math.max(placed.image.y + badge.r + 2, Math.min(placed.image.y + placed.image.h - badge.r - 2, badge.y));
+  for (const badge of badges) pdfClampBadge(badge, placed.image);
+  pdfSpreadFinishBadges(badges, pdfFinishBadgeGap(radius));
+  pdfSeparateFinishBadges(badges, placed.image);
+  const startAreas = [];
+  lined.forEach((problem) => {
+    if (problem.spanContinuesBefore) return;
+    const color = pdfLineColor(pdfProblemNumber(boulder, problem));
+    for (const hold of problemStartHolds(problem)) {
+      if (!(hold.r > 1.2)) continue;
+      startAreas.push({
+        problemId: problem.id,
+        color,
+        x: placed.image.x + (hold.x / 100) * placed.image.w,
+        y: placed.image.y + (hold.y / 100) * placed.image.h,
+        rx: (hold.r / 100) * placed.image.w,
+        ry: (hold.r / 100) * placed.image.h
+      });
+    }
+  });
+  for (const area of startAreas) {
+    ctx.beginPath();
+    ctx.ellipse(area.x, area.y, area.rx, area.ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `${area.color}33`;
+    ctx.fill();
   }
   for (let index = 0; index < lined.length; index += 1) {
     const problem = lined[index];
     const color = pdfLineColor(pdfProblemNumber(boulder, problem));
     const points = paths[index];
-    if (showAreas && !problem.spanContinuesBefore) {
-      for (const hold of problemStartHolds(problem)) {
-        if (!(hold.r > 1.2)) continue;
-        ctx.beginPath();
-        ctx.ellipse(
-          placed.image.x + (hold.x / 100) * placed.image.w,
-          placed.image.y + (hold.y / 100) * placed.image.h,
-          (hold.r / 100) * placed.image.w,
-          (hold.r / 100) * placed.image.h,
-          0, 0, Math.PI * 2
-        );
-        ctx.fillStyle = `${color}33`;
-        ctx.fill();
-        ctx.lineWidth = 1.75;
-        ctx.strokeStyle = pdfHexAlpha(color, 0.72);
-        ctx.stroke();
-      }
-    }
-    ctx.beginPath();
-    points.forEach((point, pointIndex) => (pointIndex === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y)));
-    ctx.strokeStyle = `rgba(255,255,255,${haloAlpha.toFixed(3)})`;
-    ctx.lineWidth = halo;
-    ctx.stroke();
-    ctx.strokeStyle = pdfHexAlpha(color, routeAlpha);
-    ctx.lineWidth = stroke;
-    ctx.stroke();
+    const foreignAreas = startAreas.filter((area) => area.problemId !== problem.id);
+    pdfStrokeTopoLine(ctx, points, foreignAreas, color, stroke, halo, routeAlpha, haloAlpha);
     if (problem.spanContinuesAfter) pdfDrawContinuation(ctx, points);
+  }
+  for (const area of startAreas) {
+    ctx.beginPath();
+    ctx.ellipse(area.x, area.y, area.rx, area.ry, 0, 0, Math.PI * 2);
+    ctx.lineWidth = 1.75;
+    ctx.strokeStyle = pdfHexAlpha(area.color, 0.82);
+    ctx.stroke();
   }
 
   const starts = lined.filter((problem) => !problem.spanContinuesBefore).map((problem) => {
@@ -1116,7 +1244,7 @@ function pdfDrawPhoto(ctx, image, boulder, problems, slot) {
   for (const badge of badges) {
     pdfDrawBadge(ctx, badge.x, badge.y, badge.label, badge.color, badge.r);
   }
-  pdfDrawStartMarks(ctx, starts, placed.image, radius, stroke);
+  pdfDrawStartMarks(ctx, starts, placed.image, radius, stroke, badges);
   ctx.restore();
   pdfRoundRect(ctx, placed.frame.x, placed.frame.y, placed.frame.w, placed.frame.h, 14);
   ctx.lineWidth = 2;
