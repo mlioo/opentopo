@@ -1,0 +1,78 @@
+{
+  "id": "kante",
+  "guideLetter": "AH",
+  "nameJa": "カンテ",
+  "nameEn": "Kante",
+  "map": {
+    "x": 47.9,
+    "y": 62.2
+  },
+  "coordinates": {
+    "lat": 36.38137,
+    "lng": 140.267998
+  },
+  "photos": [
+    {
+      "id": "kante-img-2262",
+      "src": "boulders/kante/kante-img-2262.jpg",
+      "caption": "IMG_2262",
+      "width": 768,
+      "height": 1024
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-049-kante",
+      "guideNumber": 49,
+      "nameJa": "カンテ",
+      "nameEn": "Arete",
+      "grade": "5級",
+      "style": "arete",
+      "landing": "",
+      "photoId": "kante-img-2262",
+      "line": [
+        [
+          23.8,
+          52.8
+        ],
+        [
+          31.6,
+          46.2
+        ],
+        [
+          39.8,
+          38.8
+        ],
+        [
+          47.6,
+          31.6
+        ],
+        [
+          55.2,
+          24.8
+        ],
+        [
+          61,
+          19.2
+        ],
+        [
+          64.2,
+          15.4
+        ]
+      ],
+      "startHolds": [
+        [
+          23.8,
+          52.8
+        ],
+        [
+          26.4,
+          50.8
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

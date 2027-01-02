@@ -1,0 +1,291 @@
+{
+  "id": "kimochii-slab",
+  "guideLetter": "AC",
+  "nameJa": "気持ちのいいスラブ",
+  "nameEn": "Pleasant Slab",
+  "map": {
+    "x": 95.6,
+    "y": 43
+  },
+  "coordinates": {
+    "lat": 36.382829,
+    "lng": 140.272582
+  },
+  "photos": [
+    {
+      "id": "kimochii-slab-1",
+      "src": "boulders/kimochii-slab/kimochii-slab-1.jpg",
+      "caption": "Front face of 気持ちのいいスラブ.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Front face of 気持ちのいいスラブ.",
+      "captionJa": "気持ちのいいスラブの正面。"
+    },
+    {
+      "id": "kimochii-slab-2",
+      "src": "boulders/kimochii-slab/kimochii-slab-2.jpg",
+      "caption": "Right face of 気持ちのいいスラブ.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Right face of 気持ちのいいスラブ.",
+      "captionJa": "気持ちのいいスラブの右面。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "kimochii-kante-traverse",
+      "guideNumber": 1,
+      "nameJa": "カンテ・トラバース",
+      "nameEn": "Arete Traverse",
+      "grade": "7級",
+      "style": "arete, traverse",
+      "landing": "",
+      "photoId": "kimochii-slab-1",
+      "line": [
+        [
+          4,
+          58.7
+        ],
+        [
+          4.2,
+          41.6
+        ],
+        [
+          9.2,
+          25.5
+        ],
+        [
+          20.8,
+          23.3
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-slab-left",
+      "guideNumber": 2,
+      "nameJa": "スラブ左",
+      "nameEn": "Left Slab",
+      "grade": "5級",
+      "style": "slab",
+      "landing": "",
+      "photoId": "kimochii-slab-1",
+      "line": [
+        [
+          34.8,
+          63.2
+        ],
+        [
+          7.5,
+          32
+        ],
+        [
+          20.3,
+          23.3
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-slab-direct",
+      "guideNumber": 3,
+      "nameJa": "スラブ直上",
+      "nameEn": "Direct Slab",
+      "grade": "4級",
+      "style": "slab",
+      "landing": "",
+      "photoId": "kimochii-slab-1",
+      "line": [
+        [
+          52.4,
+          66.1
+        ],
+        [
+          39.4,
+          27.3
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-slab-right",
+      "guideNumber": 4,
+      "nameJa": "スラブ右",
+      "nameEn": "Right Slab",
+      "grade": "7級",
+      "style": "slab",
+      "landing": "",
+      "photoId": "kimochii-slab-1",
+      "line": [
+        [
+          58,
+          65.1
+        ],
+        [
+          64.4,
+          46.3
+        ],
+        [
+          57.8,
+          29.3
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-heel-hook-arete",
+      "guideNumber": 5,
+      "nameJa": "ヒールフック・カンテ",
+      "nameEn": "Heel Hook Arete",
+      "grade": "4級",
+      "style": "arete",
+      "landing": "",
+      "photoId": "kimochii-slab-2",
+      "line": [
+        [
+          63.8,
+          46.6
+        ],
+        [
+          63.2,
+          13.8
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-sd-left",
+      "guideNumber": 6,
+      "nameJa": "SD左抜け",
+      "nameEn": "Sit Start Left Exit",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "kimochii-slab-2",
+      "line": [
+        [
+          56.4,
+          73.6
+        ],
+        [
+          64,
+          46.4
+        ],
+        [
+          63.2,
+          13.4
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-right-arete",
+      "guideNumber": 7,
+      "nameJa": "カンテ右",
+      "nameEn": "Right Arete",
+      "grade": "7級",
+      "style": "arete",
+      "landing": "",
+      "photoId": "kimochii-slab-2",
+      "line": [],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-sd-right",
+      "guideNumber": 8,
+      "nameJa": "SD右抜け",
+      "nameEn": "Sit Start Right Exit",
+      "grade": "2級",
+      "style": "",
+      "landing": "",
+      "photoId": "kimochii-slab-2",
+      "line": [],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "kimochii-9kyu",
+      "guideNumber": 9,
+      "nameJa": "9級",
+      "nameEn": "9-kyu",
+      "grade": "9級",
+      "style": "slab",
+      "landing": "",
+      "photoId": "kimochii-slab-2",
+      "line": [],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-pleasant-slab-10",
+      "nameJa": "うだうだ",
+      "nameEn": "Uda Uda",
+      "grade": "1級",
+      "style": "slab, technical",
+      "landing": "",
+      "photoId": "kimochii-slab-1",
+      "line": [
+        [
+          52.4,
+          65.7
+        ],
+        [
+          68,
+          56.7
+        ],
+        [
+          80,
+          55.3
+        ],
+        [
+          89.3,
+          48.5
+        ],
+        [
+          70.7,
+          33.5
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            49.4,
+            40.3
+          ],
+          [
+            74.4,
+            42.5
+          ]
+        ]
+      ],
+      "restrictionNote": "Traverse the slab as low as possible until you can reach the right arete then climb to the lip"
+    }
+  ]
+}

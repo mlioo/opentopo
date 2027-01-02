@@ -176,7 +176,6 @@ function resolveTheme() {
 }
 
 function initialLanguage() {
-  if (document.documentElement.dataset.crawlerLang === "ja") return "ja";
   return localStorage.getItem("opentopo-language") === "ja" ? "ja" : "en";
 }
 
@@ -3334,6 +3333,23 @@ function placeExpandedPhotoNav(slide) {
   next.style.right = "auto";
   prev.style.top = `${centerY}px`;
   next.style.top = `${centerY}px`;
+  placeExpandedPhotoChrome(slide);
+}
+
+function placeExpandedPhotoChrome(slide) {
+  const frame = slide?.closest(".topo-photo-frame");
+  const stage = slide?.querySelector(".topo-stage");
+  const chrome = frame?.querySelector(".topo-expanded-chrome");
+  if (!frame || !stage || !chrome) return;
+  const frameRect = frame.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  if (stageRect.width < 8 || stageRect.height < 8) return;
+  chrome.style.left = `${stageRect.left - frameRect.left}px`;
+  chrome.style.top = `${stageRect.top - frameRect.top}px`;
+  chrome.style.width = `${stageRect.width}px`;
+  chrome.style.height = `${stageRect.height}px`;
+  chrome.style.right = "auto";
+  chrome.style.bottom = "auto";
 }
 
 function scrollExpandedPhotoIntoView(photoId, behavior = "auto") {
@@ -3418,10 +3434,10 @@ function bindExpandedPhotoScroller() {
     const { slides, index } = expandedSlideIndex(scroller);
     const slide = slides[index];
     if (!slide) return;
+    placeExpandedPhotoNav(slide);
     if (index !== pagerIndex) {
       pagerIndex = index;
       updateExpandedPhotoPager(index, slides.length);
-      placeExpandedPhotoNav(slide);
       state.selectedPhotoId = slide.dataset.photoId;
     }
     window.clearTimeout(settleTimer);

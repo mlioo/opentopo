@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(repoRoot, "public");
 const siteUrl = (process.env.OPENTOPO_SITE_URL || "https://opentopo.rocks").replace(/\/$/, "");
-const crawlerTest = "/googlebot|google-inspectiontool|storebot-google|bingbot|duckduckbot|baiduspider|yandex|slurp|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|anthropic-ai|perplexitybot|applebot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|embedly|bytespider|petalbot|semrush|ahrefs|mj12bot|dotbot|sogou|ia_archiver|ccbot|cohere-ai|meta-externalagent|diffbot/i";
 const sitePitchEn = "OpenTopo Japan is a GitHub community project.";
 const sitePitchJa = "OpenTopo Japan は、GitHubのコミュニティプロジェクトです。";
 const cloudflareAnalytics = `<!-- Cloudflare Web Analytics -->
@@ -192,7 +191,7 @@ function compareJa(a, b) {
 
 function withBrand(title) {
   const branded = `${title} · OpenTopo`;
-  return Array.from(branded).length <= 32 ? branded : title;
+  return Array.from(branded).length <= 60 ? branded : title;
 }
 
 function eyebrowJa(area) {
@@ -219,14 +218,15 @@ function introEn(area) {
 }
 
 function pageTitle(area) {
-  const place = prefectureShort(jaPlace(area));
-  const tail = place ? `${place}岩場` : "ボルダー岩場";
-  return withBrand(`${jaBoulderLabel(area)}トポ | ${tail}`);
+  const en = searchName(area);
+  const ja = `${jaBoulderLabel(area)}トポ`;
+  const title = en && en !== jaBoulderLabel(area) ? `${en} ${ja}` : ja;
+  return withBrand(title);
 }
 
 function pageDescription(area) {
-  const summary = clean(area.summaryJa || "");
-  return clip([introJa(area), summary].filter(Boolean).join(""), 160);
+  const summaryJa = clean(area.summaryJa || "");
+  return clip([introEn(area), introJa(area), summaryJa].filter(Boolean).join(" "), 160);
 }
 
 function keywordsFor(area, boulders) {
@@ -260,10 +260,14 @@ function keywordsFor(area, boulders) {
     jaRegion(area),
     named(area.nameJa),
     searchName(area),
+    `${searchName(area)} topo`,
+    `${searchName(area)} bouldering`,
+    `${searchName(area)} bouldering guide`,
     area.prefecture,
+    area.prefecture ? `${area.prefecture} bouldering` : "",
     ...jaRocks(area),
     ...boulders.flatMap((item) => [item.nameJa, item.nameEn])
-  ]).slice(0, 36).join(", ");
+  ]).slice(0, 40).join(", ");
 }
 
 function featuredAreas(areas, count = 3) {
@@ -318,7 +322,7 @@ function areaArticle(area, areas) {
   const siblings = areas
     .filter((item) => item.id !== area.id && item.prefecture && item.prefecture === area.prefecture)
     .sort((a, b) => compareJa(jaBoulderLabel(a), jaBoulderLabel(b)));
-  const siblingItems = siblings.map((item) => `<li><a href="/areas/${item.id}/">${escapeHtml(jaBoulderLabel(item))}トポ</a></li>`).join("");
+  const siblingItems = siblings.map((item) => `<li><a href="/areas/${item.id}/">${escapeHtml(searchName(item))} ${escapeHtml(jaBoulderLabel(item))}トポ</a></li>`).join("");
   const siblingPlace = prefectureShort(jaPlace(area));
 
   const boulderHtml = publishProblems
@@ -347,6 +351,7 @@ function areaArticle(area, areas) {
       </nav>
       <p class="eyebrow">${escapeHtml(eyebrowJa(area))}</p>
       <h1>${escapeHtml(boulderLabel)}トポ</h1>
+      <p class="seo-en-title" lang="en">${escapeHtml(searchName(area))} topo</p>
       <p class="lede" lang="ja">${escapeHtml(intro)}</p>
       ${summaryJa && summaryJa !== intro ? `<p lang="ja">${escapeHtml(summaryJa)}</p>` : ""}
       <p lang="en">${escapeHtml(introEn(area))}</p>
@@ -355,6 +360,7 @@ function areaArticle(area, areas) {
       ${accessEn ? `<p lang="en">${escapeHtml(accessEn)}</p>` : ""}
       <p class="seo-disclaimer" lang="ja">登攀は自己責任です。訪問前に最新のアクセスを確認してください。地域のガイドブックの代わりにはなりません。</p>
       <div class="seo-actions">
+        <a class="secondary-action primary-lite" href="/?area=${encodeURIComponent(area.id)}">写真トポを開く · Open interactive topo</a>
         ${(area.references ?? []).filter((item) => item?.url).map((item) => `<a class="secondary-action" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(named(item.nameJa) || named(item.nameEn) || item.url)}</a>`).join("")}
         <a class="secondary-action" href="/areas/">ボルダー岩場トポ一覧</a>
         <a class="secondary-action" href="/">地図から探す</a>
@@ -439,15 +445,6 @@ function structuredData(area, canonical, description) {
   };
 }
 
-function humanRedirect(destination) {
-  return `<script>
-      (function () {
-        var ua = navigator.userAgent || "";
-        if (!${crawlerTest}.test(ua)) location.replace(${JSON.stringify(destination)});
-      })();
-    </script>`;
-}
-
 function themeScript() {
   return `<script>
       (function () {
@@ -481,7 +478,6 @@ function areaPage(area, areas) {
     <meta property="og:locale" content="ja_JP">
     <meta property="og:site_name" content="OpenTopo Japan">
     <script type="application/ld+json">${jsonScript(structuredData(area, canonical, description))}</script>
-    ${humanRedirect(`/?area=${area.id}`)}
     ${themeScript()}
     <link rel="stylesheet" href="/src/styles.css">
   </head>
@@ -494,11 +490,12 @@ function areaPage(area, areas) {
 }
 
 function indexPage(areas) {
-  const examples = featuredAreas(areas).map(jaBoulderLabel);
-  const description = examples.length
-    ? `${examples.join("、")}など、岩場トポ。ボルダー、岩場、課題、グレード、アクセスを県別に確認できます。`
-    : "日本ボルダー岩場とトポ。外岩、課題、グレード、アクセスを県別に確認できます。";
-  const title = "日本ボルダー岩場トポ一覧 | OpenTopo";
+  const examplesJa = featuredAreas(areas).map(jaBoulderLabel);
+  const examplesEn = featuredAreas(areas).map(searchName);
+  const description = examplesJa.length
+    ? `${examplesJa.join("、")}など、岩場トポ。ボルダー、岩場、課題、グレード、アクセスを県別に確認できます。 ${examplesEn.join(", ")} and other bouldering topos in Japan.`
+    : "日本ボルダー岩場とトポ。外岩、課題、グレード、アクセスを県別に確認できます。 Bouldering topos in Japan.";
+  const title = "Bouldering topos in Japan 日本ボルダー岩場トポ一覧 | OpenTopo";
   const listed = [...areas].sort((a, b) => compareJa(jaBoulderLabel(a), jaBoulderLabel(b)));
   const keywords = uniqueTerms([
     "岩場",
@@ -520,11 +517,14 @@ function indexPage(areas) {
         `${boulder} トポ`,
         `${stem} 岩場`,
         `${stem} トポ`,
+        searchName(area),
+        `${searchName(area)} topo`,
+        `${searchName(area)} bouldering`,
         place ? `${place} ボルダー` : "",
         place ? `${place} 岩場` : ""
       ];
     })
-  ]).slice(0, 48).join(", ");
+  ]).slice(0, 80).join(", ");
   const groups = new Map();
   for (const area of listed) {
     const prefecture = jaPlace(area) || "日本";
@@ -536,7 +536,7 @@ function indexPage(areas) {
       const summary = clean(area.summaryJa || area.summaryEn || area.summary || "");
       const meta = [`${prefectureShort(prefecture) || prefecture}岩場`, searchName(area), summary].filter(Boolean).join(" · ");
       return `<li>
-        <a href="/areas/${area.id}/">${escapeHtml(jaBoulderLabel(area))}トポ</a>
+        <a href="/areas/${area.id}/">${escapeHtml(searchName(area))} ${escapeHtml(jaBoulderLabel(area))}トポ</a>
         ${meta ? `<p>${escapeHtml(meta)}</p>` : ""}
       </li>`;
     }).join("");
@@ -560,7 +560,7 @@ function indexPage(areas) {
       itemListElement: listed.map((area, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: jaBoulderLabel(area),
+        name: `${searchName(area)} ${jaBoulderLabel(area)}`,
         url: `${siteUrl}/areas/${area.id}/`
       }))
     }
@@ -582,7 +582,6 @@ function indexPage(areas) {
     <meta property="og:locale" content="ja_JP">
     <meta property="og:site_name" content="OpenTopo Japan">
     <script type="application/ld+json">${jsonScript(itemList)}</script>
-    ${humanRedirect("/")}
     ${themeScript()}
     <link rel="stylesheet" href="/src/styles.css">
   </head>
@@ -591,11 +590,13 @@ function indexPage(areas) {
       <div class="hero-copy">
         <p class="eyebrow">OpenTopo Japan</p>
         <h1>日本ボルダー岩場トポ</h1>
+        <p class="seo-en-title" lang="en">Bouldering topos in Japan</p>
         <p class="lede" lang="ja">岩場とボルダートポを、県ごとにまとめています。外岩、課題、グレード、アクセスを確認できます。</p>
+        <p lang="en">Area topos for every published bouldering area, with problems, grades, approach, and access notes.</p>
         <p lang="ja">掲載しているボルダー岩場: ${escapeHtml(catalog)}。</p>
       </div>
       <div class="hero-actions">
-        <a class="secondary-action" href="/">地図から探す</a>
+        <a class="secondary-action primary-lite" href="/">地図から探す · Open the map</a>
       </div>
     </header>
     <main class="area-index">

@@ -1,0 +1,74 @@
+{
+  "id": "etsuko-iwa",
+  "guideLetter": "AG",
+  "nameJa": "恵津子岩",
+  "nameEn": "Etsuko Rock",
+  "map": {
+    "x": 46.8,
+    "y": 63.7
+  },
+  "coordinates": {
+    "lat": 36.381257,
+    "lng": 140.267896
+  },
+  "photos": [
+    {
+      "id": "etsuko-iwa-img-2260",
+      "src": "boulders/etsuko-iwa/etsuko-iwa-img-2260.jpg",
+      "caption": "IMG_2260",
+      "width": 768,
+      "height": 1024
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-050-etsuko",
+      "guideNumber": 50,
+      "nameJa": "恵津子の××××",
+      "nameEn": "Etsuko's ××××",
+      "grade": "5級",
+      "style": "face",
+      "landing": "",
+      "photoId": "etsuko-iwa-img-2260",
+      "line": [
+        [
+          46.2,
+          70.8
+        ],
+        [
+          47.4,
+          54.5
+        ],
+        [
+          48.6,
+          38
+        ],
+        [
+          49.6,
+          22
+        ],
+        [
+          50.2,
+          5.4
+        ]
+      ],
+      "startHolds": [
+        [
+          38.8,
+          65.8
+        ],
+        [
+          44.6,
+          67.6
+        ],
+        [
+          46.2,
+          70.8
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

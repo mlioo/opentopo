@@ -1,0 +1,73 @@
+{
+  "id": "kasaman",
+  "guideLetter": "AI",
+  "nameJa": "かさまん",
+  "nameEn": "Kasaman",
+  "map": {
+    "x": 55.6,
+    "y": 60.9
+  },
+  "coordinates": {
+    "lat": 36.38147,
+    "lng": 140.26874
+  },
+  "photos": [
+    {
+      "id": "kasaman-img-2257",
+      "src": "boulders/kasaman/kasaman-img-2257.jpg",
+      "caption": "IMG_2257",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "kasama-kasaman",
+      "nameJa": "かさまん",
+      "nameEn": "Kasaman",
+      "grade": "2級",
+      "style": "mantle",
+      "landing": "",
+      "photoId": "kasaman-img-2257",
+      "line": [
+        [
+          33.2,
+          66.4
+        ],
+        [
+          30.4,
+          54.2
+        ],
+        [
+          28.6,
+          42.8
+        ],
+        [
+          31.4,
+          33.2
+        ],
+        [
+          38.8,
+          26.6
+        ],
+        [
+          45.6,
+          23.4
+        ]
+      ],
+      "startHolds": [
+        [
+          33.2,
+          66.4
+        ],
+        [
+          37.4,
+          64.6
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

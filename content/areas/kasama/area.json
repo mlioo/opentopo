@@ -44,17 +44,21 @@
     "arete"
   ],
   "gradeMin": "10級",
-  "gradeMax": "2段",
-  "problemCount": 118,
+  "gradeMax": "2段+",
+  "problemCount": 151,
   "map": {
     "x": 72,
     "y": 57
   },
-  "updated": "2026-12-17",
+  "updated": "2027-01-02",
   "summary": "Granite with classic slabs, mantles, cracks, and traverses.",
   "accessNote": "Use accepted parking only and confirm current approach details locally before visiting.",
   "rules": [
-    "NO OPEN FLAMES/CIGARETTES",
+    "No fire, burners, or tobacco",
+    "Do not leave crash pads",
+    "Do not leave gear or other items",
+    "Brush after climbing",
+    "Leave the area cleaner than you found it",
     "Use accepted parking only",
     "Keep noise low",
     "Pack out trash"
@@ -64,6 +68,8 @@
     "boulders/way-of-gill.json",
     "boulders/love-touch.json",
     "boulders/sekijin.json",
+    "boulders/hop-iwa.json",
+    "boulders/horidashi-iwa.json",
     "boulders/hip-iwa.json",
     "boulders/subway.json",
     "boulders/slab-rock.json",
@@ -85,20 +91,35 @@
     "boulders/kasama-new-boulder-6.json",
     "boulders/kasama-new-boulder-7.json",
     "boulders/kasama-new-boulder-8.json",
-    "boulders/kasama-new-boulder-9.json"
+    "boulders/kasama-new-boulder-9.json",
+    "boulders/udauda-ishi.json",
+    "boulders/udauda-ishi-west.json",
+    "boulders/kimochii-slab.json",
+    "boulders/udauda-area-rock.json",
+    "boulders/etsuko-iwa.json",
+    "boulders/kante.json",
+    "boulders/kasaman.json"
   ],
   "summaryEn": "Granite with classic slabs, mantles, cracks, and traverses.",
   "summaryJa": "スラブ、マントル、クラック、トラバースが揃う花崗岩。",
   "accessNoteEn": "Use accepted parking only and confirm current approach details locally before visiting.",
   "accessNoteJa": "指定の駐車場のみを利用し、訪問前に現地で最新のアプローチ情報を確認してください。",
   "rulesEn": [
-    "NO OPEN FLAMES/CIGARETTES",
+    "No fire, burners, or tobacco",
+    "Do not leave crash pads",
+    "Do not leave gear or other items",
+    "Brush after climbing",
+    "Leave the area cleaner than you found it",
     "Use accepted parking only",
     "Keep noise low",
     "Pack out trash"
   ],
   "rulesJa": [
-    "火気・タバコ禁止",
+    "火器（バーナー・タバコ）禁止。火気厳禁",
+    "マットを残置しない",
+    "残置しない",
+    "登ったらブラッシング",
+    "来た時よりキレイに",
     "指定の駐車場のみ利用",
     "騒音に注意",
     "ゴミは持ち帰る"

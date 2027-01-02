@@ -127,6 +127,7 @@
     }
   ],
   "boulders": [
-    "boulders/big-boulder.json"
+    "boulders/big-boulder.json",
+    "boulders/yorii-new-boulder.json"
   ]
 }

@@ -96,6 +96,37 @@
       "restrictedHolds": [],
       "restrictedLines": [],
       "restrictionNote": ""
+    },
+    {
+      "id": "new-boston-rock-4",
+      "nameJa": "ワシントンGoGo SD",
+      "nameEn": "Washington GoGo Sit",
+      "grade": "4級",
+      "style": "",
+      "landing": "",
+      "photoId": "boston-rock-img-2264",
+      "line": [
+        [
+          1.7,
+          49.2
+        ],
+        [
+          46.6,
+          27.2
+        ],
+        [
+          73.2,
+          26.8
+        ],
+        [
+          79.3,
+          24.3
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
     }
   ]
 }

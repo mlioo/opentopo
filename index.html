@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>日本ボルダー岩場トポ | OpenTopo Japan</title>
-    <meta name="description" content="日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。">
-    <meta name="keywords" content="岩場, ボルダー, トポ, 岩場 トポ, ボルダー トポ, ボルダリング トポ, ボルダリング 岩場, 外岩 トポ, 外岩 ボルダー, 大日ボルダー, 笠間ボルダー, 御岳ボルダー, 大日 岩場, 笠間 岩場, 大日 トポ, 笠間 トポ, bouldering, topo, Japan, OpenTopo">
+    <meta name="description" content="日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダー、御岳ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。 Free bouldering topos for Japan.">
+    <meta name="keywords" content="岩場, ボルダー, トポ, 岩場 トポ, ボルダー トポ, ボルダリング トポ, ボルダリング 岩場, 外岩 トポ, 外岩 ボルダー, 大日ボルダー, 笠間ボルダー, 御岳ボルダー, 大日 岩場, 笠間 岩場, 大日 トポ, 笠間 トポ, bouldering, topo, Japan, OpenTopo, Kasama Boulder, Dainichi Boulder, Mitake Boulder, bouldering topo Japan">
     <link rel="canonical" href="https://opentopo.rocks/">
     <meta property="og:title" content="日本ボルダー岩場トポ | OpenTopo Japan">
-    <meta property="og:description" content="日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。">
+    <meta property="og:description" content="日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダー、御岳ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。 Free bouldering topos for Japan.">
     <meta property="og:url" content="https://opentopo.rocks/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ja_JP">
@@ -20,21 +20,10 @@
         "name": "OpenTopo Japan",
         "alternateName": "日本ボルダー岩場トポ",
         "url": "https://opentopo.rocks/",
-        "description": "日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。",
+        "description": "日本ボルダリング岩場、無料トポ。大日ボルダー、笠間ボルダー、御岳ボルダーなど、岩場、ボルダー、課題、グレード、アクセスを検索できます。 Free bouldering topos for Japan.",
         "inLanguage": ["ja", "en"],
         "isAccessibleForFree": true
       }
-    </script>
-    <script>
-      (() => {
-        const ua = navigator.userAgent || "";
-        const crawler = /googlebot|google-inspectiontool|storebot-google|bingbot|duckduckbot|baiduspider|yandex|slurp|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|anthropic-ai|perplexitybot|applebot|amazonbot|facebookexternalhit|twitterbot|linkedinbot|embedly|bytespider|petalbot|semrush|ahrefs|mj12bot|dotbot|sogou|ia_archiver|ccbot|cohere-ai|meta-externalagent|diffbot/i;
-        if (!crawler.test(ua)) return;
-        document.documentElement.dataset.crawlerLang = "ja";
-        document.documentElement.lang = "ja";
-        const area = new URLSearchParams(location.search).get("area") || "";
-        location.replace(/^[a-z0-9-]+$/i.test(area) ? `/areas/${area}/` : "/areas/");
-      })();
     </script>
     <script>
       (() => {
@@ -43,10 +32,6 @@
           ? stored
           : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.dataset.theme = theme;
-        if (document.documentElement.dataset.crawlerLang === "ja") {
-          document.documentElement.lang = "ja";
-          return;
-        }
         const ja = localStorage.getItem("opentopo-language") === "ja";
         document.documentElement.lang = ja ? "ja" : "en";
         if (!ja) document.title = "Bouldering topos in Japan | OpenTopo";
@@ -59,7 +44,7 @@
     <header class="hero home-hero">
       <div class="hero-copy">
         <h1 data-i18n="site.title">OpenTopo Japan</h1>
-        <noscript><p class="home-areas-link"><a href="/areas/">ボルダー岩場トポ一覧</a></p></noscript>
+        <p class="home-areas-link"><a href="/areas/">ボルダー岩場トポ一覧 · Area topos</a></p>
       </div>
       <div class="hero-actions">
         <div class="hero-toolbar">

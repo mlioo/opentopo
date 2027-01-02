@@ -1,0 +1,51 @@
+{
+  "id": "udauda-ishi-west",
+  "guideLetter": "AB",
+  "nameJa": "うだうだ石西側の岩",
+  "nameEn": "Udauda-ishi West Rock",
+  "map": {
+    "x": 95.1,
+    "y": 41.6
+  },
+  "coordinates": {
+    "lat": 36.382935,
+    "lng": 140.272528
+  },
+  "photos": [
+    {
+      "id": "udauda-ishi-west-1",
+      "src": "boulders/udauda-ishi-west/udauda-ishi-west-1.jpg",
+      "caption": "West face of うだうだ石西側の岩.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "West face of うだうだ石西側の岩.",
+      "captionJa": "うだうだ石西側の岩の西面。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "udauda-west-crack",
+      "nameJa": "クラック",
+      "nameEn": "Crack",
+      "grade": "1段",
+      "style": "slab, technical, crack",
+      "landing": "",
+      "photoId": "udauda-ishi-west-1",
+      "line": [
+        [
+          50.8,
+          72.7
+        ],
+        [
+          33.8,
+          19.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "The large jugs on the right are off for hands. Follow the crack up.",
+      "dangerousLanding": true
+    }
+  ]
+}

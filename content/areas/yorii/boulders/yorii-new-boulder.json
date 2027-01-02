@@ -1,0 +1,49 @@
+{
+  "id": "yorii-new-boulder",
+  "guideLetter": "B",
+  "nameJa": "リトルボルダー",
+  "nameEn": "Little boulder",
+  "map": {
+    "x": 49.7,
+    "y": 49.4
+  },
+  "coordinates": {
+    "lat": 36.113963,
+    "lng": 139.201058
+  },
+  "photos": [
+    {
+      "id": "yorii-new-boulder-957153518-1742343334111893-9136494694745887756-n",
+      "src": "boulders/yorii-new-boulder/yorii-new-boulder-957153518-1742343334111893-9136494694745887756-n.jpg",
+      "caption": "957153518_1742343334111893_9136494694745887756_n",
+      "width": 902,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-little-boulder-1",
+      "nameJa": "ふくらしり",
+      "nameEn": "Plump Butt",
+      "grade": "3級",
+      "firstAscensionist": "ミゾ（溝内政樹）@masakimizouchi",
+      "style": "",
+      "landing": "",
+      "photoId": "yorii-new-boulder-957153518-1742343334111893-9136494694745887756-n",
+      "line": [
+        [
+          63.4,
+          58.5
+        ],
+        [
+          64.6,
+          39.8
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "Start feet first using pockets deep in the overhang"
+    }
+  ]
+}

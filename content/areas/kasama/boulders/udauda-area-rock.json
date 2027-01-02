@@ -1,0 +1,105 @@
+{
+  "id": "udauda-area-rock",
+  "guideLetter": "AD",
+  "nameJa": "うだうだ石周辺の岩",
+  "nameEn": "Udauda Area Rock",
+  "map": {
+    "x": 96.2,
+    "y": 41.4
+  },
+  "coordinates": {
+    "lat": 36.38295,
+    "lng": 140.272636
+  },
+  "photos": [
+    {
+      "id": "udauda-area-rock-1",
+      "src": "boulders/udauda-area-rock/udauda-area-rock-1.jpg",
+      "caption": "Rounded boulder near うだうだ石.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Rounded boulder near うだうだ石.",
+      "captionJa": "うだうだ石近くの丸い岩。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-udauda-area-rock-1",
+      "nameJa": "紅梅SD",
+      "nameEn": "Red Plum Sit",
+      "grade": "1段",
+      "style": "power, technical",
+      "landing": "",
+      "photoId": "udauda-area-rock-1",
+      "line": [
+        [
+          23.4,
+          56
+        ],
+        [
+          27.4,
+          39.8
+        ]
+      ],
+      "startHolds": [
+        [
+          8.6,
+          56.5,
+          4
+        ],
+        [
+          38.3,
+          55.6,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-udauda-area-rock-2",
+      "nameJa": "白梅香ＳＤ",
+      "nameEn": "Fragrance of White Plum Sit",
+      "grade": "2段+",
+      "style": "power, technical",
+      "landing": "",
+      "photoId": "udauda-area-rock-1",
+      "line": [
+        [
+          38.1,
+          55.4
+        ],
+        [
+          92.4,
+          42.6
+        ],
+        [
+          97.9,
+          26.2
+        ]
+      ],
+      "startHolds": [
+        [
+          38.1,
+          55.4,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            42.6,
+            37.9
+          ],
+          [
+            90.9,
+            25.1
+          ]
+        ]
+      ],
+      "restrictionNote": "The top lip is off. Traverse the boulder to the far right and wrap around and mantle."
+    }
+  ]
+}

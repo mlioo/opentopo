@@ -1,0 +1,149 @@
+{
+  "id": "udauda-ishi",
+  "guideLetter": "AA",
+  "nameJa": "うだうだ石",
+  "nameEn": "Udauda-ishi",
+  "map": {
+    "x": 96,
+    "y": 41.1
+  },
+  "coordinates": {
+    "lat": 36.38298,
+    "lng": 140.272615
+  },
+  "photos": [
+    {
+      "id": "udauda-ishi-1",
+      "src": "boulders/udauda-ishi/udauda-ishi-1.jpg",
+      "caption": "East face of うだうだ石.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "East face of うだうだ石.",
+      "captionJa": "うだうだ石の東面。"
+    },
+    {
+      "id": "udauda-ishi-2",
+      "src": "boulders/udauda-ishi/udauda-ishi-2.jpg",
+      "caption": "Southwest face of うだうだ石.",
+      "width": 768,
+      "height": 1024,
+      "captionEn": "Southwest face of うだうだ石.",
+      "captionJa": "うだうだ石の南西面。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "udauda-maboroshi-edge",
+      "guideNumber": 1,
+      "nameJa": "幻のエッジ",
+      "nameEn": "Phantom Edge",
+      "grade": "ungraded",
+      "style": "arete, highball",
+      "landing": "",
+      "photoId": "udauda-ishi-2",
+      "line": [
+        [
+          76.7,
+          74.7
+        ],
+        [
+          68.8,
+          31.2
+        ],
+        [
+          56.2,
+          23.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "High ball with a very dangerous landing. Climb at your own risk. Lead grade is 11b/c",
+      "dangerousLanding": true
+    },
+    {
+      "id": "udauda-chokuto",
+      "guideNumber": 2,
+      "nameJa": "直答",
+      "nameEn": "Direct Answer",
+      "grade": "1級",
+      "style": "slab, technical",
+      "landing": "",
+      "photoId": "udauda-ishi-1",
+      "line": [
+        [
+          46.8,
+          64.4
+        ],
+        [
+          44.4,
+          25
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "udauda-escape",
+      "guideNumber": 3,
+      "nameJa": "エスケープ",
+      "nameEn": "Escape",
+      "grade": "3級",
+      "style": "",
+      "landing": "",
+      "photoId": "udauda-ishi-1",
+      "line": [
+        [
+          47.2,
+          65
+        ],
+        [
+          45.6,
+          41.9
+        ],
+        [
+          63.4,
+          29.2
+        ],
+        [
+          62,
+          24.7
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "udauda-6kyu",
+      "guideNumber": 4,
+      "nameJa": "6級",
+      "nameEn": "6-kyu",
+      "grade": "6級",
+      "style": "",
+      "landing": "",
+      "photoId": "udauda-ishi-1",
+      "line": [
+        [
+          75.6,
+          57.8
+        ],
+        [
+          82.8,
+          44.2
+        ],
+        [
+          80.2,
+          28.6
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    }
+  ]
+}

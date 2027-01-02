@@ -1362,6 +1362,7 @@ body.topo-expanded .theme-toggle {
 
 .results-panel,
 .detail-panel {
+  min-width: 0;
   min-height: 0;
   max-height: 100%;
   overflow-y: auto;
@@ -2009,7 +2010,10 @@ input[type="radio"] {
 .topo-screen {
   display: grid;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
   min-height: 100%;
+  container-type: inline-size;
 }
 
 .topo-screen-head {
@@ -2017,6 +2021,8 @@ input[type="radio"] {
   align-items: start;
   justify-content: space-between;
   gap: 16px;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .topo-screen-head h2 {
@@ -2028,6 +2034,7 @@ input[type="radio"] {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
+  min-width: 0;
 }
 
 .topo-map-head {
@@ -2043,6 +2050,8 @@ input[type="radio"] {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) minmax(112px, .16fr) minmax(130px, .2fr) minmax(150px, .22fr) minmax(130px, .2fr) auto;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--overlay-panel);
@@ -2051,11 +2060,31 @@ input[type="radio"] {
   backdrop-filter: blur(14px);
 }
 
+.topo-filterbar input[type="search"],
+.topo-filterbar select,
+.topo-filterbar .secondary-action {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container (max-width: 820px) {
+  .topo-filterbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topo-filterbar input[type="search"],
+  .topo-filterbar .secondary-action {
+    grid-column: 1 / -1;
+  }
+}
+
 .topo-layout {
   display: grid;
   grid-template-columns: minmax(320px, .68fr) minmax(0, 1fr);
   gap: 10px;
   align-items: start;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
 }
 
@@ -3587,6 +3616,7 @@ body.area-focused .lede {
 .attractions-focused .detail-panel {
   grid-column: 2;
   grid-row: 1 / span 2;
+  min-width: 0;
   max-height: none;
   overflow: visible;
 }
@@ -8067,6 +8097,13 @@ body.area-index-page {
 .seo-snapshot h1,
 .area-index h1 {
   max-width: none;
+}
+
+.seo-en-title {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 750;
 }
 
 .seo-ja,

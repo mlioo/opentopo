@@ -1,0 +1,191 @@
+{
+  "id": "horidashi-iwa",
+  "guideLetter": "AF",
+  "nameJa": "掘り出し岩",
+  "nameEn": "Horidashi Iwa",
+  "map": {
+    "x": 58.3,
+    "y": 59.3
+  },
+  "coordinates": {
+    "lat": 36.381594,
+    "lng": 140.268996
+  },
+  "photos": [
+    {
+      "id": "horidashi-iwa-img-2283",
+      "src": "boulders/horidashi-iwa/horidashi-iwa-img-2283.jpg",
+      "caption": "IMG_2283",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "id": "horidashi-iwa-img-2284",
+      "src": "boulders/horidashi-iwa/horidashi-iwa-img-2284.jpg",
+      "caption": "IMG_2284",
+      "width": 1024,
+      "height": 768
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-horidashi-1",
+      "guideNumber": 1,
+      "nameJa": "掘り出し物",
+      "nameEn": "Horidashimono",
+      "grade": "2級",
+      "style": "traverse, arete",
+      "landing": "",
+      "photoId": "horidashi-iwa-img-2284",
+      "line": [
+        [
+          66.9,
+          48.3
+        ],
+        [
+          60.7,
+          32.4
+        ],
+        [
+          48.7,
+          24.7
+        ],
+        [
+          29.7,
+          23.1
+        ],
+        [
+          22.8,
+          18.6
+        ]
+      ],
+      "startHolds": [
+        [
+          66.9,
+          48.3,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": "Sit start. Traverse the lip left, then finish up the left arete."
+    },
+    {
+      "id": "new-horidashi-2",
+      "guideNumber": 2,
+      "nameJa": "トラバース",
+      "nameEn": "Traverse",
+      "grade": "3級",
+      "style": "traverse",
+      "landing": "",
+      "photoId": "horidashi-iwa-img-2283",
+      "line": [
+        [
+          78.8,
+          44.6
+        ],
+        [
+          68,
+          51
+        ],
+        [
+          58,
+          49
+        ],
+        [
+          49,
+          47
+        ],
+        [
+          44,
+          40
+        ],
+        [
+          42,
+          30
+        ],
+        [
+          44,
+          22
+        ]
+      ],
+      "startHolds": [
+        [
+          68.9,
+          38.5,
+          4
+        ],
+        [
+          88.8,
+          50.7,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [],
+      "restrictionNote": ""
+    },
+    {
+      "id": "new-horidashi-3",
+      "guideNumber": 3,
+      "nameJa": "カンテ無しSD",
+      "nameEn": "Arete-off Sit",
+      "grade": "3級",
+      "style": "sit start",
+      "landing": "",
+      "photoId": "horidashi-iwa-img-2283",
+      "line": [
+        [
+          26.5,
+          66.3
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          45,
+          38
+        ],
+        [
+          47,
+          24
+        ]
+      ],
+      "startHolds": [
+        [
+          37.3,
+          55.8,
+          4
+        ],
+        [
+          15.7,
+          76.7,
+          4
+        ]
+      ],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            16,
+            80
+          ],
+          [
+            20,
+            64
+          ],
+          [
+            30,
+            46
+          ],
+          [
+            42,
+            28
+          ]
+        ]
+      ],
+      "restrictionNote": "Arete is off."
+    }
+  ]
+}
