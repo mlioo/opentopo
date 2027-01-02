@@ -1,0 +1,71 @@
+{
+  "id": "slab-rock-2",
+  "guideLetter": "AJ",
+  "nameJa": "スラブ岩",
+  "nameEn": "Slab",
+  "map": {
+    "x": 49.9,
+    "y": 49.6
+  },
+  "coordinates": {
+    "lat": 36.382333,
+    "lng": 140.268191
+  },
+  "photos": [
+    {
+      "id": "slab-rock-2-img-2239",
+      "src": "boulders/slab-rock-2/slab-rock-2-img-2239.jpg",
+      "caption": "IMG_2239",
+      "width": 900,
+      "height": 1200
+    }
+  ],
+  "problems": [
+    {
+      "id": "new-slab-1",
+      "nameJa": "桜吹雪",
+      "nameEn": "Cherry blossom snow",
+      "grade": "3級",
+      "style": "",
+      "landing": "",
+      "photoId": "slab-rock-2-img-2239",
+      "line": [
+        [
+          24.4,
+          72.2
+        ],
+        [
+          49.6,
+          40.7
+        ],
+        [
+          51,
+          22.7
+        ],
+        [
+          46.7,
+          9.3
+        ]
+      ],
+      "startHolds": [],
+      "restrictedHolds": [],
+      "restrictedLines": [
+        [
+          [
+            77.2,
+            47
+          ],
+          [
+            55.6,
+            11.7
+          ],
+          [
+            52.3,
+            6
+          ]
+        ]
+      ],
+      "restrictionNote": "Both aretes are off"
+    }
+  ]
+}

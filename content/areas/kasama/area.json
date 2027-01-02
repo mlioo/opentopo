@@ -45,7 +45,7 @@
   ],
   "gradeMin": "10級",
   "gradeMax": "2段+",
-  "problemCount": 151,
+  "problemCount": 152,
   "map": {
     "x": 72,
     "y": 57
@@ -73,6 +73,7 @@
     "boulders/hip-iwa.json",
     "boulders/subway.json",
     "boulders/slab-rock.json",
+    "boulders/slab-rock-2.json",
     "boulders/boston-rock.json",
     "boulders/sunshine-boulder.json",
     "boulders/boss-iwa.json",
