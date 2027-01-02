@@ -2637,11 +2637,72 @@ function selectEditorProblemFromPhoto(event, point) {
   return true;
 }
 
+const EDITOR_SCROLL_SELECTORS = [
+  ".editor-stage-column",
+  ".editor-nav",
+  ".editor-inspector",
+  ".editor-boulder-list",
+  ".topo-problems",
+  ".editor-map-side",
+  ".editor-workspace.is-area"
+];
+
+let lastEditorRenderKey = { areaId: null, boulderId: null, workspace: null };
+
+function captureEditorScroll() {
+  return {
+    areaId: lastEditorRenderKey.areaId,
+    boulderId: lastEditorRenderKey.boulderId,
+    workspace: lastEditorRenderKey.workspace,
+    windowX: window.scrollX,
+    windowY: window.scrollY,
+    tops: EDITOR_SCROLL_SELECTORS.map((selector) => {
+      const element = app.querySelector(selector);
+      return [selector, element?.scrollTop ?? 0];
+    })
+  };
+}
+
+function rememberEditorRenderKey() {
+  lastEditorRenderKey = {
+    areaId: editorState.area?.id ?? null,
+    boulderId: editorState.boulder?.id ?? null,
+    workspace: editorState.workspace
+  };
+}
+
+function editorScrollTop(saved, selector) {
+  return saved.tops.find(([item]) => item === selector)?.[1] ?? 0;
+}
+
+function restoreEditorScroll(saved) {
+  if (!saved) return;
+  const sameArea = saved.areaId === (editorState.area?.id ?? null);
+  const sameWorkspace = saved.workspace === editorState.workspace;
+  if (!sameArea || !sameWorkspace) return;
+
+  const sameBoulder = saved.boulderId === (editorState.boulder?.id ?? null);
+  const selectors = sameBoulder
+    ? EDITOR_SCROLL_SELECTORS
+    : [".editor-nav", ".editor-boulder-list"];
+
+  selectors.forEach((selector) => {
+    const element = app.querySelector(selector);
+    if (element) element.scrollTop = editorScrollTop(saved, selector);
+  });
+
+  window.scrollTo(saved.windowX, saved.windowY);
+}
+
 function scrollEditorProblemIntoView(problemId = editorState.selectedProblemId) {
   if (!problemId) return;
   const list = app.querySelector(".topo-problems");
   const row = list?.querySelector(`.problem-select[data-problem-id="${CSS.escape(problemId)}"]`);
-  row?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (!list || !row) return;
+  const listRect = list.getBoundingClientRect();
+  const rowRect = row.getBoundingClientRect();
+  if (rowRect.top < listRect.top) list.scrollTop -= listRect.top - rowRect.top;
+  else if (rowRect.bottom > listRect.bottom) list.scrollTop += rowRect.bottom - listRect.bottom;
 }
 
 function activateStartHold(index) {
@@ -3228,6 +3289,7 @@ function renderEditorPhotoPane(photo, { allProblems, activeProblem, showMarks })
 }
 
 function renderEditor() {
+  const savedScroll = captureEditorScroll();
   if (!editorState.area) {
     app.innerHTML = `<section class="editor-card editor-load-error"><h2>Editor target not found</h2><p class="summary">The area list did not load. Reload the editor from the site.</p></section>`;
     return;
@@ -3245,14 +3307,18 @@ function renderEditor() {
     `;
     bindEditorEvents();
     initEditorAreaMap();
+    restoreEditorScroll(savedScroll);
     finishEditorRender();
+    rememberEditorRenderKey();
     return;
   }
 
   if (!editorState.boulder) {
     app.innerHTML = renderEditorFrame(renderEmptyStage(), null);
     bindEditorEvents();
+    restoreEditorScroll(savedScroll);
     finishEditorRender();
+    rememberEditorRenderKey();
     return;
   }
 
@@ -3408,8 +3474,10 @@ function renderEditor() {
   bindEditorEvents();
   applyCanvasToolsPosition();
   initEditorBoulderMap();
+  restoreEditorScroll(savedScroll);
   scrollEditorProblemIntoView();
   finishEditorRender();
+  rememberEditorRenderKey();
 }
 
 function syncEditorUrl() {
